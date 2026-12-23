@@ -1,0 +1,45 @@
+# qlib environment for the yukaCTA crypto CTA workflow.
+#
+# Install (venv OUTSIDE the repo -- the repo mount does not support symlinks):
+#
+#   export UV_CACHE_DIR=/home/da/.cache/uv
+#   uv python install 3.11
+#   uv venv --python 3.11 /home/da/.cache/venvs/qlib
+#   UV_CACHE_DIR=/home/da/.cache/uv uv pip install --python /home/da/.cache/venvs/qlib/bin/python -r qlib_workflow/requirements.txt
+#
+# The pins below are the ones that actually matter for this project (qlib itself
+# plus the versions it is known to work with).  The full freeze of the working
+# venv (190 packages, mostly mlflow/jupyter transitive deps) can be reproduced with:
+#
+#   UV_CACHE_DIR=/home/da/.cache/uv uv pip freeze --python /home/da/.cache/venvs/qlib/bin/python
+#
+# Verified working combination (see qlib_workflow/README.md):
+#   qlib 0.9.7 | numpy 1.26.4 | pandas 2.1.4 | pyarrow 16.1.0 | python 3.11.15
+
+# --- qlib itself ------------------------------------------------------------
+pyqlib==0.9.7
+
+# --- qlib's hard requirements ----------------------------------------------
+numpy==1.26.4          # qlib 0.9.7 does not work with numpy 2.x
+pandas==2.1.4
+scipy==1.17.1
+scikit-learn==1.9.1
+pyyaml==6.0.4
+lightgbm==4.7.0
+matplotlib==3.11.2
+tqdm==4.70.1
+fire==0.7.1
+joblib==1.6.0
+redis==8.2.0
+requests==2.34.2
+packaging==26.4
+
+# --- mlflow: qlib's Recorder backend ----------------------------------------
+mlflow==3.18.1
+
+# --- parquet support for dump_crypto_data.py --------------------------------
+# pyarrow >= 17 pulls numpy >= 2 (breaks qlib) -> keep 16.1.0
+pyarrow==16.1.0
+
+# Optional: qlib's HDF5 dataset cache (we run with dataset_cache=None, so it is
+# not needed).  Install with:  uv pip install "tables==3.9.2"

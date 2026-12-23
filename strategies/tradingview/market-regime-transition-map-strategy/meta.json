@@ -1,0 +1,22 @@
+{
+  "slug": "market-regime-transition-map-strategy",
+  "title": "Market Regime Transition Map Strategy [BOSWaves/PineIndicators]",
+  "author": "PineIndicators",
+  "author_url": "/u/PineIndicators/",
+  "url": "https://www.tradingview.com/script/sC964a3T-Market-Regime-Transition-Map-Strategy-BOSWaves-PineIndicators/",
+  "canonical_chart_url": "/script/sC964a3T-Market-Regime-Transition-Map-Strategy-BOSWaves-PineIndicators/",
+  "script_id_part": "PUB;c938303e82834a28921440409d2fa303",
+  "script_type": "strategy",
+  "source_file": "market-regime-transition-map-strategy.pine",
+  "source_sha256": "f5baf4f5da504d14875d0a1f1ef6a9c03c07d5119be77e17f8e8d16afc17dee1",
+  "source_bytes": 34325,
+  "source_lines": 470,
+  "script_access": "open_no_auth",
+  "last_version_maj": "1.0",
+  "created": "2026-12-18T09:36:33.212996Z",
+  "fetched_at_utc": "2026-12-22T15:18:00.915284Z",
+  "license": "TradingView public script; no license field in page metadata; TradingView Terms of Use apply",
+  "script_terms": "",
+  "description": "A strategy version of Market Regime Transition Map by BOSWaves. Full credit for the original indicator goes to BOSWaves. The original sorts the market into six regimes and shows how often one turns into the next. This version trades one of those changes: it buys when Bull Expansion begins and leaves when the bull regimes are over. All code is our own.\n\nIn short: it made money on 4-hour XRP, Ethereum and Bitcoin, long only. Bitcoin is the weakest of the three. On 1-hour charts almost nothing is left after costs, and shorts add nothing.\n\n[b]Six regimes from three readings[/b]\nEvery closed bar is measured in three ways:\n- [b]Volatility:[/b] the 14-bar ATR as a share of price.\n- [b]Path efficiency:[/b] the net move over 14 bars divided by the distance price travelled to get there. A straight climb is close to 1.\n- [b]EMA gap:[/b] the distance between the 12 and the 34 EMA, measured in ATR. Its sign gives the direction.\nEach reading is then ranked from 0 to 100 against its own last 200 bars. A rank of 80 means: higher than or equal to 80 % of the recent bars. So the same limits work on a calm and on a wild market.\n\nThe ranks decide the regime, in this order:\n1. Low volatility (28 or less) and low efficiency (45 or less): Compression.\n2. High volatility (72 or more) and low efficiency (42 or less): Volatile Balance.\n3. EMA gap of 0.1 ATR or less: no direction, so one of these two sideways regimes, depending on volatility.\n4. Everything else is a trend. It is an Expansion if efficiency ranks at least 62, the gap at least 60 and volatility at least 45. Otherwise it is a Decay.\n\n[b]How it works as a strategy[/b]\n- [b]Entry:[/b] a bar closes in Bull Expansion and the bar before was in any other regime. The order fills at the next bar's open.\n- [b]Stop:[/b] 3 ATR below the signal close.\n- [b]Size:[/b] 1 % of equity is at risk at that stop.\n- [b]Exit:[/b] the first close in a regime that is neither Bull Expansion nor Bull Decay. A trend may cool down to Decay without ending the",
+  "status": "fetched"
+}

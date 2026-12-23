@@ -1,0 +1,77 @@
+{
+  "schema_version": "yuka.credal.round-record/1",
+  "round_id": "r-2025-overfit-0042",
+  "source": "rd-agent",
+  "created_at": "2025-06-18T22:41:07Z",
+  "notes": "Best of 5000 RD-Agent candidate factor sets. In-sample Sharpe 5.4 looks spectacular, OOS Sharpe 2.9 on a 29-day window, gross 6.1 collapses to net 1.35 once the (optimistic) fee model is applied. Purge/embargo were declared in the config but the split was cut back to one bar; the signal executes on the same bar's close with a 1.35/bar turnover.",
+  "strategy": {
+    "name": "yuka_cta_v7_microstructure_ladder",
+    "description": "RD-Agent co-optimised factor/model pair with per-hour ladder entries; signal lag 0.",
+    "bar_interval_minutes": 60,
+    "signal_lag_bars": 0,
+    "execution_price": "close",
+    "signal_change_rate_per_bar": 0.28
+  },
+  "data": {
+    "is_period": {
+      "start": "2023-01-01T00:00:00Z",
+      "end": "2024-12-01T00:00:00Z"
+    },
+    "oos_period": {
+      "start": "2024-12-02T01:00:00Z",
+      "end": "2024-12-31T00:00:00Z"
+    },
+    "n_bars_is": 8040,
+    "n_bars_oos": 695,
+    "purge_horizon_bars": 48,
+    "embargo_horizon_bars": 24,
+    "purge_applied": false,
+    "symbols": ["BTCUSDT"]
+  },
+  "performance": {
+    "sharpe_is_annual": 5.40,
+    "sharpe_oos_annual": 2.90,
+    "gross_sharpe_annual": 6.10,
+    "net_sharpe_annual": 1.35,
+    "oos_skew": 0.4,
+    "oos_kurtosis_excess": 9.0,
+    "turnover_per_bar": 1.35,
+    "cost_sensitivity": [
+      {"cost_multiple": 0.5, "net_sharpe": 3.90},
+      {"cost_multiple": 1.0, "net_sharpe": 1.35},
+      {"cost_multiple": 1.5, "net_sharpe": 0.42},
+      {"cost_multiple": 2.0, "net_sharpe": -0.35}
+    ],
+    "subwindows": [
+      {"label": "2024-12-02/05", "net_return": 0.012},
+      {"label": "2024-12-06/09", "net_return": -0.008},
+      {"label": "2024-12-10/13", "net_return": 0.004},
+      {"label": "2024-12-14/17", "net_return": -0.021},
+      {"label": "2024-12-18/21", "net_return": -0.011},
+      {"label": "2024-12-22/25", "net_return": -0.006},
+      {"label": "2024-12-26/28", "net_return": 0.002},
+      {"label": "2024-12-29/31", "net_return": -0.013}
+    ],
+    "is_regime_stats": [
+      {"name": "low_vol", "vol_per_bar": 0.0030, "mean_return_per_bar": 0.00004, "n_bars": 4000},
+      {"name": "mid_vol", "vol_per_bar": 0.0062, "mean_return_per_bar": 0.00006, "n_bars": 2500},
+      {"name": "high_vol", "vol_per_bar": 0.0110, "mean_return_per_bar": 0.00002, "n_bars": 1540}
+    ],
+    "oos_regime_stats": [
+      {"name": "low_vol", "vol_per_bar": 0.0031, "mean_return_per_bar": 0.00005, "n_bars": 300},
+      {"name": "mid_vol", "vol_per_bar": 0.0060, "mean_return_per_bar": 0.00003, "n_bars": 250},
+      {"name": "high_vol", "vol_per_bar": 0.0319, "mean_return_per_bar": -0.00040, "n_bars": 145}
+    ]
+  },
+  "hypothesis_search": {
+    "n_trials": 5000,
+    "n_factor_expressions_tried": 1200,
+    "n_thresholds_tuned": 12,
+    "n_rounds_on_same_data": 6,
+    "n_features_selected": 60,
+    "same_bars_reused_across_rounds": true,
+    "selection_used_oos": false,
+    "preregistered": false,
+    "trial_sharpes": [-1.2, 0.6, 1.4, -0.3, 0.9, 2.1, -0.8, 0.2, 1.7, -1.5, 0.05, 1.05, -0.55, 0.75, -0.95, 1.25, 0.35, -0.15, 0.45, -1.05]
+  }
+}

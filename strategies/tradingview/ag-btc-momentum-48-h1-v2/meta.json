@@ -1,0 +1,17 @@
+{
+  "slug": "ag-btc-momentum-48-h1-v2",
+  "title": "AG | BTC Momentum-48 | H1 | v2",
+  "author": "TheGoldenCircle",
+  "author_url": "/u/TheGoldenCircle/",
+  "url": "https://in.tradingview.com/script/tzuBDghI-AG-BTC-Momentum-48-H1-v2/",
+  "canonical_chart_url": "/script/tzuBDghI-AG-BTC-Momentum-48-H1-v2/",
+  "script_id_part": "PUB;0d1ca2a7fa2a471494e6f1a730815cb6",
+  "script_type": "strategy",
+  "source_file": null,
+  "fetched_at_utc": "2026-12-22T15:18:07.837824Z",
+  "license": "TradingView public page; source not accessible without authorization",
+  "script_terms": "",
+  "description": "AG | BTC Momentum-48 | H1\n\nA selective momentum-threshold-crossing strategy for BTCUSD H1. Highly filtered to capture only the cleanest momentum bursts in confirmed regimes. Bidirectional, validated on 11+ years of Coinbase data (2015-2026).\n\nCORE LOGIC\n\nThe strategy measures 48-bar return (close vs close 48 bars ago) and triggers when this measure crosses thresholds.\n\nLong Entry:\n1. 48-bar return crosses above +3.5% (momentum threshold breach)\n2. Close above D1 EMA-200 (daily uptrend confirmed)\n3. Price at least 4x D1 ATR above D1 EMA-200 (strong extension)\n4. H4 RSI is at or above 56 (momentum aligned on H4)\n5. H4 Bollinger Band width is at or below 0.083 (tight volatility compression)\n\nShort Entry (mirrored):\n1. 48-bar return crosses below -3.5%\n2. Close below D1 EMA-200\n3. Price at least 4x D1 ATR below D1 EMA-200\n4. H4 RSI is at or below 41\n5. H4 BB width is at or below 0.07\n\nThis is the most selective of the four AsliGold BTC strategies. The combination of momentum threshold, deep trend confirmation, distance, RSI, and volatility compression yields only 269 trades over 11+ years, roughly 25 per year. Quality over quantity is the explicit design choice.\n\nEXIT MODEL\n\nStop Loss: 1.0x H1 ATR\nTake Profit: 10.0x H1 ATR (10:1 reward:risk)\nTime Stop: 120 bars (5 days)\nPessimistic exit precedence\n\nVALIDATED PERFORMANCE (TV backtest, BTCUSD H1, 2015-01 to 2026-05)\n\nProfit Factor: 1.517\nNet Profit: +330% on $10K initial capital\nMax Drawdown: 32.84%\nTrades: 269\nWin Rate: 21.93%\nCAGR: 13.61%\nSortino Ratio: 0.440\n9 of 9 historical regimes positive\n\nDESIGN PHILOSOPHY\n\nMomentum is one of the most-studied factors in academic finance and one of the most over-fitted in retail trading. The signal here uses a simple threshold-crossing definition (no acceleration, no rate-of-change derivatives, no neural networks) but applies it only when multiple independent confirmations agree.\n\nThe 4x D1 ATR distance filter is the most important component. It prevents the strategy from chasing l",
+  "status": "unavailable",
+  "error": "fetch failed for https://pine-facade.tradingview.com/pine-facade/get/PUB;0d1ca2a7fa2a471494e6f1a730815cb6/last: HTTP Error 401: Unauthorized"
+}

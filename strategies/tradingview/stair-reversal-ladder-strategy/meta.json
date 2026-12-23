@@ -1,0 +1,22 @@
+{
+  "slug": "stair-reversal-ladder-strategy",
+  "title": "Stair Reversal Ladder Strategy [BullByte X PineIndicators]",
+  "author": "PineIndicators",
+  "author_url": "/u/PineIndicators/",
+  "url": "https://www.tradingview.com/script/iyNAS66o-Stair-Reversal-Ladder-Strategy-BullByte-X-PineIndicators/",
+  "canonical_chart_url": "/script/iyNAS66o-Stair-Reversal-Ladder-Strategy-BullByte-X-PineIndicators/",
+  "script_id_part": "PUB;e08da67389734bccbafe18b1749a9c1a",
+  "script_type": "strategy",
+  "source_file": "stair-reversal-ladder-strategy.pine",
+  "source_sha256": "a23f17b5d1f44a543cd10a3406e0dcbce5ff9f58bc32786eeb6b20546708e9b9",
+  "source_bytes": 36346,
+  "source_lines": 521,
+  "script_access": "open_no_auth",
+  "last_version_maj": "1.0",
+  "created": "2026-12-17T08:47:17.707904Z",
+  "fetched_at_utc": "2026-12-22T15:39:07.986084Z",
+  "license": "TradingView public script; no license field in page metadata; TradingView Terms of Use apply",
+  "script_terms": "",
+  "description": "A strategy version of Stair Reversal Ladder by BullByte. Full credit for the original indicator goes to BullByte. This is our own code for the same idea, written to answer one question: the original shows when a move runs out of breath, so what happens if you climb along from the first step and only get off when it does?\n\nShort answer: it made money on 4-hour Bitcoin and Ethereum, long only. It lost on the 1-hour chart. About six out of ten trades lose, and a few long climbs pay for the rest.\n\n[b]What a ladder is[/b]\nSome breakouts keep climbing at a steady pace, others stall. The original measures that pace: it cuts the move into steps of equal height, called rungs, and counts how many bars each one takes. A ladder is judged only against its own start.\n\n[b]How it works, from start to TURN[/b]\n1. Start: a bar closes above the highest high of the previous 20 bars (or below the lowest low). The ladder counts from that broken level.\n2. Rung height: 0.75 ATR, measured on the starting bar and then fixed.\n3. Pace: the average number of bars the first two rungs took.\n4. Tiring: the current rung has taken at least twice that pace, and at least 3 bars. A quick new rung makes the ladder fresh again.\n5. TURN: while the ladder is tiring, a bar closes back through the base of the last completed rung.\n6. The same close on a ladder that is not tiring only ends it. So does a breakout the other way, 40 bars without a new rung, or rung 30.\nThe script calculates once per bar close, not on every tick and not after fills, and orders fill at the next bar's open. No look-ahead.\n\n[b]From ladder to trade[/b]\n- [b]Entry:[/b] buy when a rising ladder starts and no trade is open.\n- [b]Stop:[/b] 3 ATR below the signal close. It does not move.\n- [b]Exit:[/b] the TURN of a rising ladder. No profit target, and a falling ladder in between does not close the trade.\n- [b]Size:[/b] 1 % of equity is at risk at the stop, so a wild market gets a smaller position.\nWhy these parts belong together: the brea",
+  "status": "fetched"
+}

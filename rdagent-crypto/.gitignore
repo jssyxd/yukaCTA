@@ -1,0 +1,29 @@
+# 密钥与本机覆盖
+env/90-local.env
+.env
+*.key
+*.pem
+*_private_key*
+
+# RD-Agent / Qlib 产物
+git_ignore_folder/
+logs/
+cache/
+chd_data/
+hl_archive/
+qlib_csv/
+*.parquet
+*.bin
+*.h5
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store

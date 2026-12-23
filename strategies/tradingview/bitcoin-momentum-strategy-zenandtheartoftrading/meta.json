@@ -1,0 +1,22 @@
+{
+  "slug": "bitcoin-momentum-strategy-zenandtheartoftrading",
+  "title": "Bitcoin Momentum Strategy",
+  "author": "ZenAndTheArtOfTrading",
+  "author_url": "/u/ZenAndTheArtOfTrading/",
+  "url": "https://www.tradingview.com/script/Tce7SnL7-Bitcoin-Momentum-Strategy/",
+  "canonical_chart_url": "/script/Tce7SnL7-Bitcoin-Momentum-Strategy/",
+  "script_id_part": "PUB;1e81f693c012455087d8f264614b6f35",
+  "script_type": "strategy",
+  "source_file": "bitcoin-momentum-strategy-zenandtheartoftrading.pine",
+  "source_sha256": "5b3d33f70bade3751ec4a672c6aff86c5ea46abaa37fee89fc830f06094e904d",
+  "source_bytes": 4660,
+  "source_lines": 78,
+  "script_access": "open_no_auth",
+  "last_version_maj": "2.0",
+  "created": "2024-11-09T03:49:17.804904Z",
+  "fetched_at_utc": "2026-12-22T15:38:37.594515Z",
+  "license": "TradingView public script; no license field in page metadata; TradingView Terms of Use apply",
+  "script_terms": "",
+  "description": "This is a very simple long-only strategy I've used since December 2022 to manage my Bitcoin position. \n\nI'm sharing it as an open-source script for other traders to learn from the code and adapt it to their liking if they find the system concept interesting.\n\n[b]General Overview[/b]\nAlways do your own research and backtesting - this script is not intended to be traded blindly (no script should be) and I've done limited testing on other markets beyond Ethereum and BTC, it's just a template to tweak and play with and make into one's own.\n\nThe results shown in the strategy tester are from Bitcoin's inception so as to get a large sample size of trades, and potential returns have diminished significantly as BTC has grown to become a mega cap asset, but the script includes a date filter for backtesting and it has still performed solidly in recent years (speaking from personal experience using it myself - DYOR with the date filter).\n\nThe main advantage of this system in my opinion is in limiting the max drawdown significantly versus buy & hodl. Theoretically much better returns can be made by just holding, but that's also a good way to lose 70%+ of your capital in the inevitable bear markets (also speaking from experience).\n\nIn saying all of that, the future is fundamentally unknowable and past results in no way guarantee future performance.\n\n[b]System Concept:[/b]\nCapture as much Bitcoin upside volatility as possible while side-stepping downside volatility as quickly as possible.\n\nThe system uses a simple but clever momentum-style trailing stop technique I learned from one of my trading mentors who uses this approach on momentum/trend-following stock market systems.\n\nBasically, the system \"ratchets\" up the stop-loss to be much tighter during high bearish volatility to protect open profits from downside moves, but loosens the stop loss during sustained bullish momentum to let the position ride.\n\nIt is invested most of the time, unless BTC is trading below its 20-week EMA i",
+  "status": "fetched"
+}

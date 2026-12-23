@@ -1,0 +1,41 @@
+# RD-Agent environment for the yukaCTA crypto factor loop.
+#
+# This is the *minimal* set the qlib factor scenario actually imports
+# (rdagent/app/qlib_rd_loop/factor.py and everything it pulls in).  We do NOT
+# install RD-Agent's full requirements.txt: it drags in mlflow, prefect,
+# langchain, selenium, the Azure SDKs, datasets and friends, none of which the
+# factor loop touches -- and on this machine (2.7 GB free on /) they do not fit.
+#
+# Notes / pins:
+#   pandas==2.2.3  pandarallel 1.6.5 imports pandas.core.window.expanding.
+#                   ExpandingGroupby, which pandas 3.x removed -> ImportError.
+#   litellm>=1.73  RD-Agent imports `get_valid_models` from litellm.
+#   tables         the factor data folder is HDF5 (qlib's daily_pv layout).
+#   scipy          used by the project's harness (src/yuka/validation.py).
+pydantic-settings>=2
+pydantic>=2
+loguru
+fire
+filelock
+rich
+typer
+tqdm
+numpy
+pandas==2.2.3
+pyarrow
+pandarallel
+scikit-learn
+scipy
+tiktoken
+openai
+litellm>=1.73
+python-Levenshtein
+fuzzywuzzy
+tables
+jinja2
+pyyaml
+docker
+matplotlib
+pymupdf
+pypdf
+pytz

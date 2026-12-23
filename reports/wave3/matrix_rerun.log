@@ -1,0 +1,25 @@
+ok bitcoin-momentum-strategy-zenandtheartoftrading__BTCUSDT__1h__rule__latest_fold sharpe=-2.336400670864012 trades=90 recon=True
+ok bitcoin-momentum-strategy-zenandtheartoftrading__BTCUSDT__4h__rule__latest_fold sharpe=1.1230630757656135 trades=18 recon=True
+ok bitcoin-momentum-strategy-zenandtheartoftrading__ETHUSDT__1h__rule__latest_fold sharpe=-1.2240184405989774 trades=120 recon=True
+ok bitcoin-momentum-strategy-zenandtheartoftrading__ETHUSDT__4h__rule__latest_fold sharpe=-2.647211297598954 trades=26 recon=True
+ok btc-4h-volume-breakout-momentum-atr-trail__BTCUSDT__1h__rule__latest_fold sharpe=0.36845211138558936 trades=20 recon=True
+ok btc-4h-volume-breakout-momentum-atr-trail__BTCUSDT__4h__rule__latest_fold sharpe=0.8081017774558916 trades=20 recon=True
+ok btc-4h-volume-breakout-momentum-atr-trail__ETHUSDT__1h__rule__latest_fold sharpe=1.357451429280362 trades=18 recon=True
+ok btc-4h-volume-breakout-momentum-atr-trail__ETHUSDT__4h__rule__latest_fold sharpe=2.5961732924029377 trades=18 recon=True
+ok btc-mean-reversion-rsi-bollinger__BTCUSDT__1h__rule__latest_fold sharpe=-0.8749110887394803 trades=78 recon=True
+ok btc-mean-reversion-rsi-bollinger__BTCUSDT__4h__rule__latest_fold sharpe=1.8089240657545786 trades=24 recon=True
+ok btc-mean-reversion-rsi-bollinger__ETHUSDT__1h__rule__latest_fold sharpe=0.39954130549718253 trades=78 recon=True
+ok btc-mean-reversion-rsi-bollinger__ETHUSDT__4h__rule__latest_fold sharpe=4.177717254649558 trades=20 recon=True
+ok market-regime-transition-map-strategy__BTCUSDT__1h__rule__latest_fold sharpe=-0.09006232250179358 trades=22 recon=True
+ok market-regime-transition-map-strategy__BTCUSDT__4h__rule__latest_fold sharpe=4.077465102307767 trades=4 recon=True
+ok market-regime-transition-map-strategy__ETHUSDT__1h__rule__latest_fold sharpe=1.027464261896364 trades=21 recon=True
+ok market-regime-transition-map-strategy__ETHUSDT__4h__rule__latest_fold sharpe=-0.27788727792722767 trades=4 recon=True
+ok smart-trend-candles-strategy__BTCUSDT__1h__rule__latest_fold sharpe=-3.153982991171523 trades=69 recon=True
+ok smart-trend-candles-strategy__BTCUSDT__4h__rule__latest_fold sharpe=-1.7142155006797124 trades=18 recon=True
+ok smart-trend-candles-strategy__ETHUSDT__1h__rule__latest_fold sharpe=-3.7193264263934154 trades=67 recon=True
+ok smart-trend-candles-strategy__ETHUSDT__4h__rule__latest_fold sharpe=-2.2028836411111063 trades=16 recon=True
+ok stair-reversal-ladder-strategy__BTCUSDT__1h__rule__latest_fold sharpe=-2.094826215651982 trades=50 recon=True
+ok stair-reversal-ladder-strategy__BTCUSDT__4h__rule__latest_fold sharpe=-4.977440291143774 trades=16 recon=True
+ok stair-reversal-ladder-strategy__ETHUSDT__1h__rule__latest_fold sharpe=-2.559674703257496 trades=54 recon=True
+ok stair-reversal-ladder-strategy__ETHUSDT__4h__rule__latest_fold sharpe=-4.248097489151155 trades=16 recon=True
+wrote /home/da/桌面/iflow/yukaCTA/reports/wave3/matrix/stage_table.csv (24 rows)

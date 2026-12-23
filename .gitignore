@@ -1,0 +1,38 @@
+# --- data and generated artifacts -------------------------------------------
+data/
+*.parquet
+*.csv
+!reports/wave3/matrix/stage_table*.csv
+*.zip
+qlib_workflow/records/
+qlib_workflow/home/
+qlib_workflow/signals/
+
+# --- worker / dispatch scratch ----------------------------------------------
+# .herd-dispatch/ holds the dispatch briefs, job records and the worker
+# worktrees.  The briefs are provenance; the worktrees are transient.
+.herd-dispatch/
+.pi/
+worktrees/
+home/
+field_guide/
+log/
+rdagent/runs/
+
+# --- local credentials / private notes ---------------------------------------
+可能用到的资源和可能用到的工作流.md
+.env
+*.secret
+secrets/
+
+# --- python ------------------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.pyc
+node_modules/
+
+# --- editors ----------------------------------------------------------------
+.vscode/
+.idea/
+.DS_Store

@@ -1,0 +1,103 @@
+{
+  "updated_at_utc": "2026-12-22T15:39:42.350965Z",
+  "now_ms": 1797953982350,
+  "source": "Bybit V5 /v5/market/kline linear",
+  "symbols": {
+    "BTCUSDT": {
+      "1h": {
+        "path": "/home/da/桌面/iflow/database/03_governed_lake/v2_parquet_lake/crypto/bybit_perpetuals/BTCUSDT/1h/BTCUSDT_1h.parquet",
+        "before_last_open_ms": 1797876000000,
+        "after_last_open_ms": 1797948000000,
+        "before_rows": 43823,
+        "after_rows": 43843,
+        "added": 20,
+        "added_first_utc": "2026-12-22 14:00:00+00:00",
+        "added_last_utc": "2026-12-21 19:00:00+00:00",
+        "last_complete_close_utc": "2026-12-22 15:00:00+00:00"
+      },
+      "4h": {
+        "path": "/home/da/桌面/iflow/database/03_governed_lake/v2_parquet_lake/crypto/bybit_perpetuals/BTCUSDT/4h/BTCUSDT_4h.parquet",
+        "before_last_open_ms": 1797854400000,
+        "after_last_open_ms": 1797926400000,
+        "before_rows": 10955,
+        "after_rows": 10960,
+        "added": 5,
+        "added_first_utc": "2026-12-22 08:00:00+00:00",
+        "added_last_utc": "2026-12-21 16:00:00+00:00",
+        "last_complete_close_utc": "2026-12-22 12:00:00+00:00"
+      }
+    },
+    "ETHUSDT": {
+      "1h": {
+        "path": "/home/da/桌面/iflow/database/03_governed_lake/v2_parquet_lake/crypto/bybit_perpetuals/ETHUSDT/1h/ETHUSDT_1h.parquet",
+        "before_last_open_ms": 1797876000000,
+        "after_last_open_ms": 1797948000000,
+        "before_rows": 43823,
+        "after_rows": 43843,
+        "added": 20,
+        "added_first_utc": "2026-12-22 14:00:00+00:00",
+        "added_last_utc": "2026-12-21 19:00:00+00:00",
+        "last_complete_close_utc": "2026-12-22 15:00:00+00:00"
+      },
+      "4h": {
+        "path": "/home/da/桌面/iflow/database/03_governed_lake/v2_parquet_lake/crypto/bybit_perpetuals/ETHUSDT/4h/ETHUSDT_4h.parquet",
+        "before_last_open_ms": 1797854400000,
+        "after_last_open_ms": 1797926400000,
+        "before_rows": 10955,
+        "after_rows": 10960,
+        "added": 5,
+        "added_first_utc": "2026-12-22 08:00:00+00:00",
+        "added_last_utc": "2026-12-21 16:00:00+00:00",
+        "last_complete_close_utc": "2026-12-22 12:00:00+00:00"
+      }
+    },
+    "BNBUSDT": {
+      "1h": {
+        "path": "/home/da/桌面/iflow/database/03_governed_lake/v2_parquet_lake/crypto/bybit_perpetuals/BNBUSDT/1h/BNBUSDT_1h.parquet",
+        "before_last_open_ms": 1797876000000,
+        "after_last_open_ms": 1797948000000,
+        "before_rows": 43823,
+        "after_rows": 43843,
+        "added": 20,
+        "added_first_utc": "2026-12-22 14:00:00+00:00",
+        "added_last_utc": "2026-12-21 19:00:00+00:00",
+        "last_complete_close_utc": "2026-12-22 15:00:00+00:00"
+      },
+      "4h": {
+        "path": "/home/da/桌面/iflow/database/03_governed_lake/v2_parquet_lake/crypto/bybit_perpetuals/BNBUSDT/4h/BNBUSDT_4h.parquet",
+        "before_last_open_ms": 1797854400000,
+        "after_last_open_ms": 1797926400000,
+        "before_rows": 10955,
+        "after_rows": 10960,
+        "added": 5,
+        "added_first_utc": "2026-12-22 08:00:00+00:00",
+        "added_last_utc": "2026-12-21 16:00:00+00:00",
+        "last_complete_close_utc": "2026-12-22 12:00:00+00:00"
+      }
+    },
+    "SOLUSDT": {
+      "1h": {
+        "path": "/home/da/桌面/iflow/database/03_governed_lake/v2_parquet_lake/crypto/bybit_perpetuals/SOLUSDT/1h/SOLUSDT_1h.parquet",
+        "before_last_open_ms": 1797876000000,
+        "after_last_open_ms": 1797948000000,
+        "before_rows": 43823,
+        "after_rows": 43843,
+        "added": 20,
+        "added_first_utc": "2026-12-22 14:00:00+00:00",
+        "added_last_utc": "2026-12-21 19:00:00+00:00",
+        "last_complete_close_utc": "2026-12-22 15:00:00+00:00"
+      },
+      "4h": {
+        "path": "/home/da/桌面/iflow/database/03_governed_lake/v2_parquet_lake/crypto/bybit_perpetuals/SOLUSDT/4h/SOLUSDT_4h.parquet",
+        "before_last_open_ms": 1797854400000,
+        "after_last_open_ms": 1797926400000,
+        "before_rows": 10955,
+        "after_rows": 10960,
+        "added": 5,
+        "added_first_utc": "2026-12-22 08:00:00+00:00",
+        "added_last_utc": "2026-12-21 16:00:00+00:00",
+        "last_complete_close_utc": "2026-12-22 12:00:00+00:00"
+      }
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+ "schema_version": "yuka.credal.round-record/1",
+ "round_id": "alphagpt-20261213-045415",
+ "source": "harness",
+ "created_at": "2026-12-13T04:54:28.595777Z",
+ "notes": "AlphaGPT factor-mining round. The strategy is a single mined symbolic expression over the ported F0..F59 feature layer, scored with the project's own backtest (fee/slippage charged on turnover). n_factor_expressions_tried is the effective hypothesis count.",
+ "strategy": {
+  "name": "alphagpt_mined_BTCUSDT",
+  "description": "AlphaGPT expression: SIGN(f15)",
+  "bar_interval_minutes": 60,
+  "signal_lag_bars": 1,
+  "execution_price": "next_open",
+  "signal_change_rate_per_bar": 0.018854511207600864
+ },
+ "data": {
+  "is_period": {
+   "start": "2019-09-08T18:00:00Z",
+   "end": "2024-01-16T05:00:00Z"
+  },
+  "oos_period": {
+   "start": "2024-01-18T06:00:00Z",
+   "end": "2025-06-29T17:00:00Z"
+  },
+  "n_bars_is": 38172,
+  "n_bars_oos": 12684,
+  "purge_horizon_bars": 24,
+  "embargo_horizon_bars": 24,
+  "purge_applied": true,
+  "symbols": [
+   "BTCUSDT"
+  ],
+  "oos_returns": []
+ },
+ "performance": {
+  "sharpe_is_annual": 0.5770862043407472,
+  "sharpe_oos_annual": -0.28865711374447756,
+  "gross_sharpe_annual": 1.6616311812778535,
+  "net_sharpe_annual": 0.5770862043407472,
+  "oos_skew": null,
+  "oos_kurtosis_excess": null,
+  "wins_oos": null,
+  "turnover_per_bar": 0.018854511207600864,
+  "cost_sensitivity": [],
+  "subwindows": []
+ },
+ "hypothesis_search": {
+  "n_trials": 30,
+  "n_factor_expressions_tried": 29,
+  "n_thresholds_tuned": 0,
+  "n_rounds_on_same_data": 5,
+  "trial_sharpes": [
+   -2.799159796832789,
+   -2.3303144074692757,
+   -1.9986185215732704,
+   0.8762203405665573,
+   0.0,
+   -1.3789287519423659,
+   -1.5897250714377054,
+   -2.009053469732085,
+   0.5770862043407472,
+   -1.4984781976189294,
+   -0.3463045111506628,
+   -0.09665655492198097,
+   -1.8148510051025646,
+   0.05826572046702092,
+   0.06280657059949377,
+   -1.1066320103125327,
+   -3.711439575855756,
+   0.031333013775309684,
+   0.5770862043407472,
+   0.46873021033541695,
+   -1.654694301185602,
+   -2.004829262813794,
+   -0.9160138179575025,
+   -0.09665655492198097,
+   -1.0919602354215863,
+   -0.6453669206952652,
+   -1.9929798610623697,
+   0.4422037557837869,
+   0.0,
+   -0.9751310971059572
+  ],
+  "search_space": "AlphaGPT DSL over F0..F59 (11 causal operators), LLM-proposed expressions"
+ },
+ "diagnostics": {}
+}

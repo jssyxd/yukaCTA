@@ -1,0 +1,43 @@
+{
+ "symbol": "BTCUSDT",
+ "n_factors": 29,
+ "expressions": [
+  "SIGN(f15)",
+  "SIGN(f0)",
+  "SIGN(f22)",
+  "MAX3(f25)",
+  "SIGN(f24)",
+  "DECAY(f29)",
+  "SUB(f44,f45)",
+  "DECAY(f20)",
+  "DECAY(f21)",
+  "SUB(f23,f52)",
+  "SUB(f46,f47)",
+  "ADD(f46,f47)",
+  "MAX3(f7)",
+  "DECAY(f13)",
+  "SUB(f33,f32)",
+  "DIV(f43,f45)",
+  "SIGN(f14)",
+  "GATE(f10,f13,f7)",
+  "ADD(f42,f44)",
+  "SUB(f36,f37)",
+  "SUB(f14,f4)",
+  "SUB(f52,f53)",
+  "ADD(f47,f46)",
+  "SUB(f4,f2)",
+  "DIV(f17,f30)",
+  "MUL(f7,f11)",
+  "SUB(f35,f34)",
+  "ADD(f28,f29)",
+  "MUL(f19,f24)"
+ ],
+ "format": "parquet, index=(datetime, instrument), column=factor",
+ "hdf5_note": [
+  "to produce RD-Agent's result.h5 (needs pytables):",
+  "  import pandas as pd",
+  "  from crypto_factor_io import save_result",
+  "  df = pd.read_parquet('factors/<slug>.parquet')",
+  "  save_result(df, path='result.h5')"
+ ]
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "btc-mean-reversion-rsi-bollinger",
+  "title": "BTC Mean Reversion - RSI + Bollinger",
+  "author": "connorgeary150",
+  "author_url": "/u/connorgeary150/",
+  "url": "https://www.tradingview.com/script/95JBkzXV-BTC-Mean-Reversion-RSI-Bollinger/",
+  "canonical_chart_url": "/script/95JBkzXV-BTC-Mean-Reversion-RSI-Bollinger/",
+  "script_id_part": "PUB;7d567f640600420d997840a880808d35",
+  "script_type": "strategy",
+  "source_file": "btc-mean-reversion-rsi-bollinger.pine",
+  "source_sha256": "d9c8052789ed0dbbe6eda6e4e1b60c943eee31610e7d4eac9ac08b08f491db66",
+  "source_bytes": 1846,
+  "source_lines": 55,
+  "script_access": "open_no_auth",
+  "last_version_maj": "1.0",
+  "created": "2026-02-23T18:32:43.268391Z",
+  "fetched_at_utc": "2026-12-22T15:39:16.543381Z",
+  "license": "TradingView public script; no license field in page metadata; TradingView Terms of Use apply",
+  "script_terms": "",
+  "description": "I built a mean-reversion strategy on BTCUSD in TradingView using Pine Script.\n\nFor entries I used two IF/THEN conditions with technical indicators:\n\nIF RSI(14) < 30 AND price is below the lower Bollinger Band\n→ THEN enter a long position.\n\nIF RSI(14) > 70 AND price is above the upper Bollinger Band\n→ THEN enter a short position.\n\nFor exits I used:\n\nIF I’m long and RSI > 50 OR price crosses back above the middle Bollinger Band\n→ THEN close the long.\n\nIF I’m short and RSI < 50 OR price crosses back below the middle Bollinger Band\n→ THEN close the short.\n\nTo meet the requirement of at least 500 trades, I ran the strategy on BTCUSD, 10-second timeframe, over the available data window (Feb 16–23, 2026). That produced:\n\nTotal trades: 1,181\n\nProfitable trades: 710 / 1,181 (≈ 60.1%)",
+  "status": "fetched"
+}

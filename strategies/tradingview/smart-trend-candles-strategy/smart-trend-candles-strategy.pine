@@ -1,0 +1,491 @@
+// This Pine Script® code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
+// © tradewsamet
+// © PineIndicators - own code: trend engine in mirrored price space, orders, stop and exit handling, risk-based
+//   sizing, trend filter, raw-vs-managed test mode, alerts, results panel, monthly returns table, visuals.
+// Concept credit: "Smart Trend Candles [tradewsamet]" by tradewsamet (Mozilla Public License 2.0): a trend holds until
+//   a close moves a volatility-scaled flip distance away from the trend extreme, and that distance adapts to the
+//   largest pullback of the running trend. The sensitivity presets and the pullback memory settings are the original's
+//   defaults. The original's reversal-evidence model, its candle colouring and its chart look are not used here.
+// Costs scale with price: commission 0.15 % per side (0.1 % fee + 0.05 % slippage), slippage 0 ticks. A fixed tick
+//   slippage would cost several % per fill on early, very low prices (BITSTAMP:BTCUSD moves in 1 USD ticks).
+
+//@version=6
+strategy("Smart Trend Candles Strategy [tradewsamet X PineIndicators]", shorttitle = "Smart Trend Candles Strategy [tradewsamet X PineIndicators]",
+     overlay = true, behind_chart = false,
+     initial_capital = 10000,
+     default_qty_type = strategy.percent_of_equity, default_qty_value = 90,
+     commission_type = strategy.commission.percent, commission_value = 0.15,
+     slippage = 0,
+     pyramiding = 0,
+     margin_long = 100, margin_short = 100,
+     max_labels_count = 500)
+
+// ─────────── INPUTS ───────────
+// Inputs are hidden from the status line (display.none) so the chart shows only the symbol, the timeframe and the name.
+const string G_STRAT = "1 · Strategy"
+const string G_TREND = "2 · Trend engine"
+const string G_RISK  = "3 · Risk"
+const string G_FILT  = "4 · Filters"
+const string G_VIS   = "5 · Visuals"
+const string G_ALERT = "6 · Alerts"
+const string T_ORIG  = "Same default as the original Smart Trend Candles. "
+
+string dirOpt = input.string("Long only", "Direction", options = ["Long only", "Long & Short", "Short only"], group = G_STRAT, display = display.none, tooltip = "Long only is the tested default. The short side lost or only broke even on most markets in our tests.")
+string mode   = input.string("Managed", "Mode", options = ["Managed", "Raw signals"], group = G_STRAT, display = display.none, tooltip = "Managed (default): a stop at the invalidation level on every trade, size by risk.\nRaw signals: flip to flip at the full order size, without a stop. Use it only to see what the flips do on their own.")
+
+string sensOpt = input.string("Balanced", "Sensitivity", options = ["Fast", "Balanced", "Smooth", "Swing"], group = G_TREND, display = display.none, tooltip = T_ORIG + "How far a close must move against the trend extreme before the trend flips, in ATR.\nFast 2.62-3.12 · Balanced 3.39-3.89 · Smooth 3.99-4.49 · Swing 5.04-5.54.\nInside its range the distance follows the trend's largest pullback.")
+float memMult  = input.float(1.2, "Pullback memory (x largest pullback)", minval = 0.5, maxval = 3.0, step = 0.1, group = G_TREND, display = display.none, tooltip = T_ORIG + "The flip distance is this multiple of the largest pullback the trend has made so far, kept inside the Sensitivity range. 1.0 to 1.4 gave similar results in our tests.")
+float memDecay = input.float(0.85, "Memory decay per new extreme", minval = 0.5, maxval = 1.0, step = 0.05, group = G_TREND, display = display.none, tooltip = T_ORIG + "Each new trend extreme shrinks the remembered pullback by this factor, so an old deep pullback slowly matters less.")
+const float NEW_MEM = 1.2   // a new trend starts its memory at 1.2 x the move that flipped it (original's default)
+const int   WARM    = 210   // bars before the engine starts, as in the original
+
+float riskPct = input.float(1.0, "Risk per trade %", minval = 0.1, maxval = 10.0, step = 0.1, group = G_RISK, display = display.none, tooltip = "Equity lost if the stop is hit (before gaps and costs). The position is capped by the Order size in Properties (default 90 % of equity, no leverage).")
+float minStop = input.float(0.5, "Minimum stop distance (ATR)", minval = 0.1, maxval = 5.0, step = 0.1, group = G_RISK, display = display.none, tooltip = "The stop sits at the invalidation level of the flip bar. When that level is closer than this, the stop is moved out to this distance, so one trade can never get an oversized position.")
+
+bool useTrend = input.bool(false, "Trade only with the trend EMA", group = G_FILT, display = display.none, tooltip = "Off by default. On: longs only above the EMA, shorts only below it. In our tests it raised the profit factor but cut the number of trades about in half.")
+int  trendLen = input.int(200, "Trend EMA length", minval = 10, maxval = 500, group = G_FILT, display = display.none, active = useTrend)
+
+bool  showLine   = input.bool(true, "Invalidation line", group = G_VIS, display = display.none, tooltip = "A step line at the price a close must reach to flip the trend: violet in an uptrend, grey in a downtrend. A faint band runs up to the trend extreme, so the room left before a flip reads at a glance.")
+bool  showFlips  = input.bool(true, "Flip marks", group = G_VIS, display = display.none, tooltip = "A small square on the invalidation line where each new trend starts, final on bar close.")
+bool  showLevels = input.bool(true, "Stop line", group = G_VIS, display = display.none)
+bool  showTags   = input.bool(true, "Exit tags (reason and result)", group = G_VIS, display = display.none, tooltip = "A tag at every exit bar: Flip or Stop, and the trade's result after commission and slippage. Hover for entry, exit and holding time.")
+bool  showPanel  = input.bool(true, "Results panel", group = G_VIS, display = display.none)
+string panelPos  = input.string("Top right", "Panel position", options = ["Top right", "Top left", "Bottom left"], group = G_VIS, display = display.none, active = showPanel)
+bool  showTable  = input.bool(false, "Monthly returns table", group = G_VIS, display = display.none, tooltip = "Bottom right. Monthly and yearly returns of the strategy's equity, last 6 years.\nEntry marks, trade zones and lines can also be recoloured or hidden in the Style tab.")
+
+string alertTarget = input.string("Plain text", "Send alerts to", options = ["Plain text", "Webhook (JSON)", "TradersPost", "Custom"], group = G_ALERT, display = display.none, tooltip = "Create ONE alert on this strategy: condition 'Order fills only', message {{strategy.order.alert_message}}.\nPlain text: readable messages for phone, e-mail or manual trading.\nWebhook (JSON): most automation services.\nTradersPost: TradersPost's own format.\nCustom: your own messages below.\nAfter changing any setting, delete the alert and create it again.")
+string brokerSym   = input.string("", "Broker symbol (blank = chart symbol)", group = G_ALERT, display = display.none, active = alertTarget != "Custom", tooltip = "Only if your broker or service uses another symbol name, for example BTCUSDT.")
+string entryTpl    = input.text_area('{"event":"entry","side":"{side}","ticker":"{{ticker}}","qty":{qty},"stop":{stop},"price":{{strategy.order.price}}}', "Entry message", group = G_ALERT, active = alertTarget == "Custom", tooltip = "Only used with 'Send alerts to' = Custom. TradingView placeholders such as {{ticker}} and {{strategy.order.price}} work. The script fills {side} (long/short), {SIDE} (LONG/SHORT), {qty} (order size) and {stop} (first stop).")
+string exitTpl     = input.text_area('{"event":"exit","side":"{side}","reason":"{reason}","ticker":"{{ticker}}","price":{{strategy.order.price}}}', "Exit message", group = G_ALERT, active = alertTarget == "Custom", tooltip = "Only used with 'Send alerts to' = Custom. {side} / {SIDE} = the side that is closed, {reason} = stop or flip.")
+
+bool isRaw  = mode == "Raw signals"
+bool allowL = dirOpt != "Short only"
+bool allowS = dirOpt != "Long only"
+
+// ─────────── TREND ENGINE ───────────
+// The engine works in "trend space": every price is multiplied by the trend direction (+1 up, -1 down), so one set of
+// rules serves both sides. In trend space the extreme is always the highest point and a pullback always goes down.
+// 1. Extreme: a new high in trend space (a new high in an uptrend, a new low in a downtrend). The pullback that ended
+//    there is measured in ATR and kept as the trend's memory: the deepest one so far, shrunk by the decay factor at
+//    every new extreme.
+// 2. Flip distance: memory x Pullback memory, held inside the Sensitivity range (in ATR).
+// 3. Flip: a close that is the flip distance or more below the extreme (in trend space). The new trend's extreme is
+//    the far end of the counter move, its memory starts at 1.2 x the move that flipped it.
+// 4. Invalidation line: the extreme minus the flip distance, back in real prices.
+// Everything uses closed bars only (no calc_on_every_tick): a flip is final when it is acted on, orders fill at the
+// next bar's open. No look-ahead.
+[dLo, dHi] = switch sensOpt
+    "Fast"   => [2.62, 3.12]
+    "Smooth" => [3.986, 4.486]
+    "Swing"  => [5.04, 5.54]
+    => [3.391, 3.891]
+
+float atrRaw  = ta.atr(14)
+float trendMa = ta.ema(close, trendLen)
+
+var int   tDir  = 0      // 1 uptrend, -1 downtrend, 0 not started
+var float tTop  = na     // trend extreme (trend space)
+var float tDip  = na     // deepest point since the extreme (trend space)
+var float tBack = na     // best recovery after that dip (trend space)
+var float tMem  = 0.0    // remembered pullback, in ATR
+var int   tSince = na    // bar of the last flip
+int   flipNow = 0
+float lineLvl = na
+float topLvl  = na
+
+f_dist(float mem) => math.min(math.max(memMult * mem, dLo), dHi)
+
+if bar_index >= WARM and atrRaw > 0
+    float a = atrRaw
+    if tDir == 0
+        tDir   := close >= close[1] ? 1 : -1
+        tTop   := tDir * (tDir == 1 ? high : low)
+        tDip   := tDir * (tDir == 1 ? low : high)
+        tBack  := tDir * close
+        tMem   := 0.0
+        tSince := bar_index
+    else
+        float up = tDir == 1 ? high : -low     // the bar's extreme in trend space
+        float dn = tDir == 1 ? low : -high     // the bar's opposite end in trend space
+        float cl = tDir * close
+        if up > tTop
+            float pb = (tTop - tDip) / a
+            tMem  := pb > 0 ? math.max(tMem * memDecay, pb) : tMem * memDecay
+            tTop  := up
+            tDip  := dn
+            tBack := cl
+        else if dn < tDip
+            tDip  := dn
+            tBack := cl
+        else if up > tBack
+            tBack := up
+        float depth = (tTop - cl) / a
+        if depth >= f_dist(tMem)
+            float farEnd = math.min(tDip, dn)
+            float nextDip = tDip < dn ? math.max(tBack, cl) : cl
+            tMem   := NEW_MEM * depth
+            tDir   := -tDir
+            tTop   := -farEnd
+            tDip   := -nextDip
+            tBack  := -cl
+            tSince := bar_index
+            flipNow := tDir
+    lineLvl := tDir * (tTop - f_dist(tMem) * a)
+    topLvl  := tDir * tTop
+
+// Entry signals: the confirmed flip, optionally only on the side of the trend EMA.
+bool upSig = flipNow == 1 and (not useTrend or close > trendMa)
+bool dnSig = flipNow == -1 and (not useTrend or close < trendMa)
+
+// ─────────── STOP DISTANCE AND SIZE ───────────
+// The stop is the invalidation level of the flip bar, at least minStop x ATR from the close. Size = equity x risk % /
+// that distance, so a wide stop gets a smaller position.
+float atr = math.max(nz(atrRaw, high - low), syminfo.mintick)
+// Maximum position = the Order Size in Properties (90 % of equity by default, no leverage).
+float capQty = strategy.default_entry_qty(close)
+f_qty(float r) =>
+    r > 0 ? math.min(strategy.equity * riskPct / 100 / r, capQty) : capQty
+
+// ─────────── ALERT MESSAGES (text only, they never change a trade) ───────────
+const string NAME = "Smart Trend Candles Strategy"
+f_sym() => brokerSym == "" ? syminfo.ticker : brokerSym
+f_num(float v) => na(v) ? "null" : str.tostring(v, "#.########")
+f_px(float v) => na(v) ? "none" : str.tostring(v, format.mintick)
+f_fill(string t, string sd, float q, float stp, string why) =>
+    string m = str.replace_all(t, "{side}", sd)
+    m := str.replace_all(m, "{SIDE}", str.upper(sd))
+    m := str.replace_all(m, "{qty}", f_num(q))
+    m := str.replace_all(m, "{stop}", f_num(stp))
+    str.replace_all(m, "{reason}", why)
+f_entryMsg(bool isLong, float q, float stp) =>
+    string sd = isLong ? "long" : "short"
+    switch alertTarget
+        "Webhook (JSON)" => '{"strategy":"' + NAME + '","event":"entry","side":"' + sd + '","action":"{{strategy.order.action}}","ticker":"' + f_sym() + '","qty":' + f_num(q) + ',"price":{{strategy.order.price}},"stop":' + f_num(stp) + ',"position_after":"{{strategy.market_position}}","time":"{{timenow}}"}'
+        "TradersPost"    => '{"ticker":"' + f_sym() + '","action":"' + (isLong ? "buy" : "sell") + '","sentiment":"' + sd + '","quantity":' + f_num(q) + ',"price":{{strategy.order.price}}' + (na(stp) ? "" : ',"stopLoss":{"type":"stop","stopPrice":' + f_num(stp) + '}') + '}'
+        "Custom"         => f_fill(entryTpl, sd, q, stp, "entry")
+        => NAME + ": TREND FLIPPED " + (isLong ? "UP - go LONG " : "DOWN - go SHORT ") + f_num(q) + " " + f_sym() + " at {{strategy.order.price}}" + (na(stp) ? "" : ", stop " + f_px(stp))
+f_exitMsg(bool wasLong, string why) =>
+    string sd = wasLong ? "long" : "short"
+    switch alertTarget
+        "Webhook (JSON)" => '{"strategy":"' + NAME + '","event":"exit","reason":"' + why + '","side":"' + sd + '","action":"{{strategy.order.action}}","ticker":"' + f_sym() + '","qty":{{strategy.order.contracts}},"price":{{strategy.order.price}},"position_after":"{{strategy.market_position}}","time":"{{timenow}}"}'
+        "TradersPost"    => '{"ticker":"' + f_sym() + '","action":"exit","sentiment":"flat","price":{{strategy.order.price}}}'
+        "Custom"         => f_fill(exitTpl, sd, na, na, why)
+        => NAME + ": " + (why == "stop" ? "STOP hit - " : "TREND FLIPPED against the trade - ") + "close the " + str.upper(sd) + " " + f_sym() + " position at {{strategy.order.price}}"
+
+// ─────────── ORDERS ───────────
+var float stopLvl    = na
+var int   side       = 0
+var int   tinyOrders = 0   // signals whose risk-based size is below the symbol's smallest order (no fill): panel notice
+bool newEntry = false
+bool inPos = side != 0 and strategy.position_size * side > 0
+
+// What ends a trade besides its stop: a flip against it.
+bool leaveFlip = inPos and flipNow == -side
+bool freeNow   = not inPos or leaveFlip
+bool goLong  = upSig and allowL and freeNow
+bool goShort = dnSig and allowS and freeNow
+// Without a new trade in the other direction: just close. Otherwise the new entry order reverses the position.
+if leaveFlip and not goLong and not goShort
+    strategy.close(side > 0 ? "Long" : "Short", comment = "Flip", alert_message = f_exitMsg(side > 0, "flip"))
+    side := 0
+
+if goLong or goShort
+    int   d = goLong ? 1 : -1
+    float r = math.max(d * (close - lineLvl), minStop * atr)
+    float q = isRaw ? capQty : f_qty(r)
+    if q < syminfo.mincontract
+        tinyOrders += 1
+    float stp = isRaw ? na : close - d * r
+    strategy.entry(d > 0 ? "Long" : "Short", d > 0 ? strategy.long : strategy.short, qty = q, comment = d > 0 ? "Long" : "Short", alert_message = f_entryMsg(d > 0, q, stp))
+    newEntry := true
+    side     := d
+    stopLvl  := stp
+
+if strategy.position_size == 0 and not newEntry
+    side := 0
+
+// The stop works from the bar the entry fills on and does not move.
+if not isRaw and side != 0
+    strategy.exit("Exit", side > 0 ? "Long" : "Short", stop = stopLvl, comment_loss = "Stop", alert_loss = f_exitMsg(side > 0, "stop"))
+
+// ─────────── VISUALS (display only) ───────────
+bool  isDark = (color.r(chart.bg_color) * 0.299 + color.g(chart.bg_color) * 0.587 + color.b(chart.bg_color) * 0.114) < 128
+color cUp    = isDark ? #0dc79b : #089e7b
+color cDown  = isDark ? #f43f5e : #e11d48
+color cBrand = isDark ? #8b67f8 : #5a2be8
+color cFg    = isDark ? color.white : color.black
+color cCard  = isDark ? #121214 : #ffffff
+f_a(color c, int transp) => color.new(c, transp)
+
+// The invalidation line as a step line (violet in an uptrend, grey in a downtrend) with a faint band up to the trend
+// extreme. Each trend draws its own line from the flip bar on, so a new trend never joins the old one.
+bool  lineUp  = showLine and tDir == 1
+bool  lineDn  = showLine and tDir == -1
+color upCol   = f_a(cBrand, 15)
+color dnCol   = f_a(cFg, 55)
+pUpL = plot(lineUp ? lineLvl : na, "Uptrend invalidation", color = upCol, linewidth = 2, style = plot.style_steplinebr, display = display.pane)
+pUpT = plot(lineUp ? topLvl : na, "Uptrend extreme", color = f_a(cBrand, 75), linewidth = 1, style = plot.style_steplinebr, display = display.pane)
+pDnL = plot(lineDn ? lineLvl : na, "Downtrend invalidation", color = dnCol, linewidth = 2, style = plot.style_steplinebr, display = display.pane)
+pDnT = plot(lineDn ? topLvl : na, "Downtrend extreme", color = f_a(cFg, 82), linewidth = 1, style = plot.style_steplinebr, display = display.pane)
+fill(pUpL, pUpT, f_a(cBrand, 93), "Uptrend room")
+fill(pDnL, pDnT, f_a(cFg, 95), "Downtrend room")
+plotshape(showFlips and flipNow == 1 ? lineLvl : na, "Flip up", shape.square, location.absolute, cBrand, size = size.tiny, display = display.pane)
+plotshape(showFlips and flipNow == -1 ? lineLvl : na, "Flip down", shape.square, location.absolute, f_a(cFg, 35), size = size.tiny, display = display.pane)
+
+// Trade bookkeeping for next-open fills: a new position shows at the bar where the position changes,
+// a closed trade at the bar where the closed-trade count rises (exact exit price and reason from the trade list).
+float pos     = strategy.position_size
+float posPrev = nz(strategy.position_size[1])
+bool  openNow  = pos != 0 and (posPrev == 0 or math.sign(pos) != math.sign(posPrev))
+int   nClosed  = strategy.closedtrades
+int   nPrev    = nz(nClosed[1])
+bool  closeNow = nClosed > nPrev
+
+float stopPrevBar = stopLvl[1]
+var float zEntry = na
+var float zStop  = na
+var int   zSide  = 0
+var int   zNo    = 0
+// Gradient span fixed once per trade (2.5 x ATR at entry): a range that changed bar by bar would show vertical seams.
+var float spanA = na
+var float spanB = na
+float eA = na, float pA = na, int sA = 0, float slA = na, bool wA = true
+float eB = na, float pB = na, int sB = 0, float slB = na, bool wB = true
+// Zone colour = the result the Strategy Tester shows: green while the trade is in profit, red while it is in a loss
+// (open profit at this bar's close; on the exit bar the closed trade's profit after commission and slippage).
+float closedPnl = 0.0
+if closeNow
+    for k = nPrev to nClosed - 1
+        closedPnl += strategy.closedtrades.profit(k)
+bool openWin = nz(strategy.openprofit) >= 0
+
+// 1) a trade closed inside this bar: the zone and the stop line end at the exact exit price
+if closeNow and zSide != 0
+    float xPx = strategy.closedtrades.exit_price(nPrev)
+    bool ended = pos == 0 or math.sign(pos) != zSide
+    if zNo % 2 == 0
+        eA := zEntry, pA := xPx, sA := zSide, slA := zStop, wA := closedPnl >= 0
+    else
+        eB := zEntry, pB := xPx, sB := zSide, slB := zStop, wB := closedPnl >= 0
+    if ended
+        zSide := 0
+// 2) a position opened at this bar's open
+if openNow
+    zNo    += 1
+    zEntry := strategy.position_avg_price
+    zSide  := int(math.sign(pos))
+    zStop  := stopLvl
+    if zNo % 2 == 0
+        spanA := 2.5 * atr
+    else
+        spanB := 2.5 * atr
+// 3) the open trade on this bar
+if zSide != 0 and pos == 0
+    zSide := 0
+if zSide != 0
+    zStop := isRaw ? na : nz(stopPrevBar, stopLvl)
+    if zNo % 2 == 0
+        eA := zEntry, pA := close, sA := zSide, slA := zStop, wA := openWin
+    else
+        eB := zEntry, pB := close, sB := zSide, slB := zStop, wB := openWin
+
+// 4) one tag per exit bar: what closed the trade and the result after commission and slippage.
+// A reversal has no exit comment of its own: it was caused by the opposite flip.
+f_reason(string c) => c == "Stop" ? "Stop" : "Flip"
+// A trade can open at this bar's open and hit its stop inside the same bar: the position is flat at both
+// closes, so it is found in the trade list (entry bar = this bar) and gets its entry mark here.
+int sameBarDir = 0
+if closeNow
+    string txt = ""
+    string tip = ""
+    int    lastDir = 0
+    for k = nPrev to nClosed - 1
+        float pct = strategy.closedtrades.profit_percent(k)
+        string why = f_reason(strategy.closedtrades.exit_comment(k))
+        lastDir := strategy.closedtrades.size(k) > 0 ? 1 : -1
+        if strategy.closedtrades.entry_bar_index(k) == bar_index
+            sameBarDir := lastDir
+        string line1 = why + " " + (pct >= 0 ? "+" : "") + str.tostring(pct, "0.0") + "%"
+        if not str.contains(txt, line1)
+            txt += (txt == "" ? "" : "\n") + line1
+        float days = (strategy.closedtrades.exit_time(k) - strategy.closedtrades.entry_time(k)) / 86400000.0
+        tip += (tip == "" ? "" : "\n\n") + (lastDir > 0 ? "Long" : "Short") + " closed by " + why + "\nEntry  " + str.tostring(strategy.closedtrades.entry_price(k), format.mintick) + "\nExit   " + str.tostring(strategy.closedtrades.exit_price(k), format.mintick) + "\nResult " + (pct >= 0 ? "+" : "") + str.tostring(pct, "#.##") + " % (commission and slippage included)\nHeld   " + str.tostring(days, "#.#") + " days"
+    float lastPct = strategy.closedtrades.profit_percent(nClosed - 1)
+    // The tag sits on the far side of the trade (above a long, below a short), clear of the candles.
+    if showTags
+        bool up = lastDir > 0
+        label.new(bar_index, up ? high + 1.2 * atr : low - 1.2 * atr, txt, yloc = yloc.price, style = up ? label.style_label_down : label.style_label_up, color = f_a(lastPct >= 0 ? cUp : cDown, 10), textcolor = color.white, size = size.small, tooltip = tip)
+
+// Plots, tables and labels sit in front of the candles (behind_chart = false), so the panel and the tags are never
+// covered. The zones are kept light so the candles stay crisp through them; green and red use the same strength.
+int ZONE_MAX = isDark ? 72 : 74
+int ZONE_MIN = 88
+f_zone(float e, float p, bool win, float span) =>
+    color hue    = win ? cUp : cDown
+    color strong = f_a(hue, ZONE_MAX)
+    color faint  = f_a(hue, ZONE_MIN)
+    bool  above  = p >= e
+    float top    = above ? e + span : e
+    float bot    = above ? e : e - span
+    [top, bot, above ? strong : faint, above ? faint : strong]
+[tvA, bvA, tcA, bcA] = f_zone(eA, pA, wA, spanA)
+[tvB, bvB, tcB, bcB] = f_zone(eB, pB, wB, spanB)
+color entryLine = f_a(cFg, 60)
+peA = plot(eA, "Entry level A", color = entryLine, linewidth = 1, style = plot.style_linebr, display = display.pane, editable = false)
+ppA = plot(pA, "Zone A", color = na, style = plot.style_linebr, display = display.pane, editable = false)
+peB = plot(eB, "Entry level B", color = entryLine, linewidth = 1, style = plot.style_linebr, display = display.pane, editable = false)
+ppB = plot(pB, "Zone B", color = na, style = plot.style_linebr, display = display.pane, editable = false)
+fill(peA, ppA, tvA, bvA, tcA, bcA, "Trade zone 1")
+fill(peB, ppB, tvB, bvB, tcB, bcB, "Trade zone 2")
+
+// The stop of every trade (red), from the entry bar to the exit bar (two alternating sets so neighbouring trades
+// never join).
+color stopCol = f_a(cDown, 25)
+plot(showLevels ? slA : na, "Stop line A", color = stopCol, linewidth = 1, style = plot.style_linebr, display = display.pane)
+plot(showLevels ? slB : na, "Stop line B", color = stopCol, linewidth = 1, style = plot.style_linebr, display = display.pane)
+
+// Entry marks: a small triangle below the bar = long, above = short.
+plotshape((openNow and pos > 0) or sameBarDir > 0, "Long entry", shape.triangleup, location.belowbar, cUp, size = size.small, display = display.pane)
+plotshape((openNow and pos < 0) or sameBarDir < 0, "Short entry", shape.triangledown, location.abovebar, cDown, size = size.small, display = display.pane)
+
+// ─────────── MONTHLY RETURNS (equity based, the same figures the Strategy Tester uses) ───────────
+var float mStartEq = strategy.initial_capital
+var float yStartEq = strategy.initial_capital
+var array<int>   mKey = array.new<int>()     // year * 100 + month
+var array<float> mRet = array.new<float>()
+var array<int>   yKey = array.new<int>()
+var array<float> yRet = array.new<float>()
+var int firstTradeYM = na
+if na(firstTradeYM) and strategy.position_size != 0
+    firstTradeYM := year * 100 + month
+bool newMonth = month != month[1] and bar_index > 0
+bool newYear  = year != year[1] and bar_index > 0
+float eqPrevClose = nz(strategy.equity[1], strategy.initial_capital)
+if newMonth
+    array.push(mKey, year[1] * 100 + month[1])
+    array.push(mRet, eqPrevClose / mStartEq - 1)
+    mStartEq := eqPrevClose
+if newYear
+    array.push(yKey, year[1])
+    array.push(yRet, eqPrevClose / yStartEq - 1)
+    yStartEq := eqPrevClose
+
+// ─────────── PANEL AND TABLE (drawn on the last bars only) ───────────
+var float eqPeak = strategy.initial_capital
+eqPeak := math.max(eqPeak, strategy.equity)
+float ddNow = eqPeak > 0 ? (eqPeak - strategy.equity) / eqPeak * 100 : 0.0
+float ddMax = math.max(strategy.max_drawdown_percent, ddNow)   // same basis as the Strategy Tester
+
+var table stT = na
+var table gT  = na
+bool lastRun = barstate.islastconfirmedhistory or bar_index >= last_bar_index - 1
+color pMute = f_a(cFg, 50)
+float COLW  = 0.9
+f_padRow(int r) =>
+    table.cell(stT, 0, r, "", text_size = size.tiny, width = 0.5)
+    for i = 1 to 12
+        table.cell(stT, i, r, "", text_size = size.tiny, width = COLW)
+    table.cell(stT, 13, r, "", text_size = size.tiny, width = 0.5)
+f_row(int r, string lab, string val, color c) =>
+    table.cell(stT, 1, r, lab, text_color = pMute, text_size = size.small, text_halign = text.align_left)
+    table.merge_cells(stT, 1, r, 5, r)
+    table.cell(stT, 6, r, val, text_color = c, text_size = size.small, text_halign = text.align_right)
+    table.merge_cells(stT, 6, r, 12, r)
+f_note(int r, string t, color c) =>
+    table.cell(stT, 1, r, t, text_color = c, text_size = size.small, text_halign = text.align_left)
+    table.merge_cells(stT, 1, r, 12, r)
+// cell colour: mint for gains, rose for losses, stronger with size (log scale)
+f_heat(float v, float maxAbs) =>
+    float frac = maxAbs <= 0 ? 0.0 : math.min(math.log10(math.abs(v) * 100 + 1) / math.log10(maxAbs * 100 + 1), 1.0)
+    f_a(v >= 0 ? cUp : cDown, int(88 - frac * 56))
+f_gcell(int c, int r, float v, float mx) =>
+    bool flat = math.abs(v) < 0.00005
+    table.cell(gT, c, r, flat ? "–" : str.tostring(v * 100, "0.0"), bgcolor = flat ? na : f_heat(v, mx), text_color = flat ? f_a(cFg, 65) : cFg, text_size = size.tiny)
+
+if lastRun
+    table.delete(stT)
+    table.delete(gT)
+    float net = strategy.netprofit / strategy.initial_capital * 100   // closed trades, as "Net profit" in the Strategy Tester
+    if showPanel
+        stT := table.new(panelPos == "Top left" ? position.top_left : panelPos == "Bottom left" ? position.bottom_left : position.top_right, 14, 20, bgcolor = cCard, frame_color = f_a(cFg, 86), frame_width = 1, border_width = 0)
+        bool  nonStd = not chart.is_standard
+        int   nTr    = strategy.closedtrades
+        float wr     = nTr > 0 ? strategy.wintrades / nTr * 100 : na
+        float pf     = strategy.grossloss > 0 ? strategy.grossprofit / strategy.grossloss : na
+        int r = 0
+        f_padRow(r)
+        r += 1
+        table.cell(stT, 1, r, "Smart Trend Candles", text_color = cFg, text_size = size.normal, text_halign = text.align_left, text_formatting = text.format_bold)
+        table.merge_cells(stT, 1, r, 8, r)
+        string st = side > 0 ? "● Long" : side < 0 ? "● Short" : "● Flat"
+        table.cell(stT, 9, r, isRaw ? "● Raw signals" : st, text_color = nonStd ? cDown : isRaw ? pMute : side > 0 ? cUp : side < 0 ? cDown : pMute, text_size = size.small, text_halign = text.align_right)
+        table.merge_cells(stT, 9, r, 12, r)
+        r += 1
+        if nonStd
+            f_note(r, "Use standard candles: these prices are not tradable", cDown)
+            r += 1
+        if tinyOrders > 0
+            f_note(r, str.tostring(tinyOrders) + " signals too small for one unit of this symbol", cDown)
+            r += 1
+        table.cell(stT, 1, r, (net >= 0 ? "+" : "") + str.tostring(net, "#,##0.0") + " %", text_color = net >= 0 ? cUp : cDown, text_size = size.huge, text_halign = text.align_left, text_formatting = text.format_bold)
+        table.merge_cells(stT, 1, r, 12, r)
+        r += 1
+        f_note(r, "net profit · " + str.tostring(riskPct, "#.#") + " % risk per trade", pMute)
+        r += 1
+        f_padRow(r)
+        r += 1
+        f_row(r, "Trades · win rate", str.tostring(nTr) + " · " + (na(wr) ? "n/a" : str.tostring(wr, "#") + " %"), cFg)
+        r += 1
+        f_row(r, "Profit factor", na(pf) ? "n/a" : str.tostring(pf, "0.00"), cFg)
+        r += 1
+        int bars = na(tSince) ? 0 : bar_index - tSince
+        f_row(r, "Trend", tDir == 0 ? "starting" : (tDir > 0 ? "up · " : "down · ") + str.tostring(bars) + (bars == 1 ? " bar" : " bars"), tDir > 0 ? cBrand : cFg)
+        r += 1
+        float room = na(lineLvl) ? na : math.abs(close - lineLvl) / atr
+        f_row(r, "Room to flip", na(room) ? "n/a" : str.tostring(room, "0.0") + " ATR", cFg)
+        r += 1
+        bool ddNew = ddNow > 0 and ddNow >= ddMax
+        f_row(r, "Drawdown", str.tostring(ddNow, "0.0") + " % / " + str.tostring(ddMax, "0.0") + " % max", ddNew ? cDown : cFg)
+        r += 1
+        int k = ddMax > 0 ? int(math.round(math.min(ddNow / ddMax, 1.0) * 12)) : 0
+        for i = 1 to 12
+            table.cell(stT, i, r, "", bgcolor = i <= k ? (ddNew ? cDown : cBrand) : f_a(cFg, 88), text_size = size.tiny, width = COLW, height = 0.5)
+        r += 1
+        f_padRow(r)
+    if showTable and not na(firstTradeYM)
+        // last 6 years, starting with the first month that had a position; the running month and year come from equity now
+        int yNow = year
+        int y0   = math.max(int(firstTradeYM / 100), yNow - 5)
+        int nY   = yNow - y0 + 1
+        float curM = strategy.equity / mStartEq - 1
+        float curY = strategy.equity / yStartEq - 1
+        float maxM = math.abs(curM)
+        if array.size(mRet) > 0
+            maxM := math.max(maxM, math.max(array.max(mRet), -array.min(mRet)))
+        float maxY = math.abs(curY)
+        if array.size(yRet) > 0
+            maxY := math.max(maxY, math.max(array.max(yRet), -array.min(yRet)))
+        gT := table.new(position.bottom_right, 14, nY + 2, bgcolor = cCard, frame_color = cCard, frame_width = 4, border_color = cCard, border_width = 1)
+        table.cell(gT, 0, 0, "Monthly returns %", text_color = f_a(cFg, 35), text_size = size.tiny, text_halign = text.align_left)
+        table.merge_cells(gT, 0, 0, 13, 0)
+        array<string> hdr = array.from("", "J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D", "Year")
+        for i = 0 to 13
+            table.cell(gT, i, 1, array.get(hdr, i), text_color = f_a(cFg, 45), text_size = size.tiny)
+        for y = y0 to yNow
+            table.cell(gT, 0, y - y0 + 2, str.tostring(y), text_color = f_a(cFg, 45), text_size = size.tiny)
+            for m = 1 to 12
+                table.cell(gT, m, y - y0 + 2, "", text_size = size.tiny)
+            table.cell(gT, 13, y - y0 + 2, "", text_size = size.tiny)
+        if array.size(mKey) > 0
+            for j = 0 to array.size(mKey) - 1
+                int key = array.get(mKey, j)
+                int yy  = int(key / 100)
+                if yy >= y0 and key >= firstTradeYM
+                    f_gcell(key % 100, yy - y0 + 2, array.get(mRet, j), maxM)
+        if array.size(yKey) > 0
+            for j = 0 to array.size(yKey) - 1
+                int yy = array.get(yKey, j)
+                if yy >= y0 and yy * 100 + 12 >= firstTradeYM
+                    f_gcell(13, yy - y0 + 2, array.get(yRet, j), maxY)
+        f_gcell(month, nY + 1, curM, maxM)
+        f_gcell(13, nY + 1, curY, maxY)

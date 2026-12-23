@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "exp_name": "round0_port_marginalize",
+  "created_utc": "2026-12-13T04:47:41.715091+00:00",
+  "signal": {
+    "file": "/home/da/桌面/iflow/yukaCTA/.herd-dispatch/worktrees/qlib/qlib_workflow/signals/port_btcusdt_marginalize.csv",
+    "layout": "long",
+    "symbols": [
+      "BTCUSDT"
+    ],
+    "position_mode": "binary",
+    "rows": 63581
+  },
+  "dataset": {
+    "qlib_data": "/home/da/.qlib/qlib_data/crypto_1h",
+    "freq": "60min",
+    "symbol": "BTCUSDT",
+    "timeframe": "1h",
+    "start": "2019-09-08 18:00:00",
+    "end": "2026-12-13 05:00:00"
+  },
+  "costs": {
+    "fee_bps": 5.0,
+    "slippage_bps": 2.0,
+    "base_cost_multiple": 1.0,
+    "cost_sensitivity": {
+      "0.5": 0.06067562940936594,
+      "1.0": -0.34616436040714627,
+      "2.0": -1.1556665656291571,
+      "5.0": -3.5054241023616575
+    },
+    "qlib_open_cost": 0.0005,
+    "qlib_close_cost": 0.0005,
+    "qlib_min_cost": 0.0,
+    "qlib_impact_cost": 0.0
+  },
+  "config": {
+    "init_cash": 1000000.0,
+    "risk_degree": 0.99,
+    "recorder": "file:/home/da/桌面/iflow/yukaCTA/.herd-dispatch/worktrees/qlib/qlib_workflow/records",
+    "iteration": 0,
+    "n_trials_so_far": 1
+  },
+  "metrics": {
+    "gross_sharpe": 0.46800930466947105,
+    "net_sharpe": -0.34616436040714627,
+    "max_drawdown": -0.6894449917524732,
+    "turnover": 1138.390126723875,
+    "n_trades": 9780,
+    "hit_rate": 0.5009250462523126,
+    "cagr": -0.2311849256764572,
+    "total_return": -0.45131967946620266,
+    "gross_total_return": 0.28383478561770836,
+    "exposure": 0.99995,
+    "profit_factor": 0.9885650908872283,
+    "sortino": -0.4481626182302136,
+    "volatility_annual": 0.4573228412030674,
+    "sub_window_profit_fraction": 0.4,
+    "ts_ic": 0.005003033724645217,
+    "qlib_cross_sectional_ic": null,
+    "qlib_cross_sectional_icir": null
+  },
+  "per_symbol": {
+    "BTCUSDT": {
+      "cta": {
+        "total_return": -0.45131967946620266,
+        "cagr": -0.2311849256764572,
+        "sharpe": -0.34616436040714627,
+        "sortino": -0.4481626182302136,
+        "max_drawdown": -0.6894449917524732,
+        "volatility_annual": 0.4573228412030674,
+        "turnover": 1138.390126723875,
+        "n_trades": 9780,
+        "hit_rate": 0.5009250462523126,
+        "profit_factor": 0.9885650908872283,
+        "exposure": 0.99995,
+        "total_cost": 435103.7609628266,
+        "bars": 20000,
+        "years": 2.2831050228310503,
+        "sub_window_profit_fraction": 0.4,
+        "ts_ic": 0.005003033724645217
+      },
+      "cta_gross": {
+        "total_return": 0.28383478561770836,
+        "cagr": 0.11564751590273481,
+        "sharpe": 0.46800930466947105,
+        "sortino": 0.604684662333352,
+        "max_drawdown": -0.5798784789568052,
+        "volatility_annual": 0.4565175469392082,
+        "turnover": 1184.9801232356463,
+        "n_trades": 9853,
+        "hit_rate": 0.5061253062653133,
+        "profit_factor": 1.0156948025138084,
+        "exposure": 0.99995,
+        "total_cost": 0.0,
+        "bars": 20000,
+        "years": 2.2831050228310503
+      },
+      "cost_sensitivity": {
+        "0.5": 0.06067562940936594,
+        "1.0": -0.34616436040714627,
+        "2.0": -1.1556665656291571,
+        "5.0": -3.5054241023616575
+      },
+      "qlib": {
+        "total_return": -0.13205961912786257,
+        "cagr": -0.060149939467166624,
+        "sharpe": 0.36303395270319594,
+        "sortino": 0.3541252295877154,
+        "max_drawdown": -0.4698545292332159,
+        "volatility_annual": 0.3155377897693383,
+        "turnover": 0.0005978876379865235,
+        "n_trades": 11722,
+        "hit_rate": NaN,
+        "profit_factor": Infinity,
+        "exposure": 0.0,
+        "total_cost": 0.2893096453457319,
+        "bars": 20000,
+        "years": 2.2831050228310503
+      },
+      "cross_check": {
+        "our_engine_long_only_total_return": -0.13207334747838084,
+        "qlib_native_long_only_total_return": -0.13205961912786257,
+        "abs_diff": 1.3728350518271704e-05,
+        "rel_diff": 0.00010395570280253239,
+        "note": "qlib native backtest is long-only (qlib cannot hold short positions); both engines use the same fill (next bar open) and the same flat fee"
+      }
+    }
+  },
+  "engine_notes": {
+    "cta": "our intraday engine: signal on completed bar t, fill at bar t+1 open, flat fee + flat slippage on traded notional, long/flat/short",
+    "qlib": "qlib SimulatorExecutor on the long-only projection (qlib accounts cannot hold short positions), deal_price=$open, open_cost/close_cost/min_cost",
+    "qlib_sig_ana": "qlib SigAnaRecord computes a cross-sectional IC; with a single instrument it is undefined"
+  },
+  "round_record": {
+    "iteration": 0,
+    "strategy_id": "round0_port_marginalize",
+    "dataset": {
+      "symbol": "BTCUSDT",
+      "timeframe": "1h",
+      "start": "2019-09-08 18:00:00",
+      "end": "2026-12-13 05:00:00"
+    },
+    "windows": {
+      "train_start": null,
+      "train_end": null,
+      "test_start": "2019-09-08 18:00:00",
+      "test_end": "2026-12-13 05:00:00",
+      "purge_bars": null,
+      "embargo_bars": null
+    },
+    "metrics": {
+      "gross_sharpe": 0.46800930466947105,
+      "net_sharpe": -0.34616436040714627,
+      "max_drawdown": -0.6894449917524732,
+      "turnover": 1138.390126723875,
+      "n_trades": 9780,
+      "hit_rate": 0.5009250462523126,
+      "cagr": -0.2311849256764572
+    },
+    "costs": {
+      "fee_bps": 5.0,
+      "slippage_bps": 2.0,
+      "base_cost_multiple": 1.0,
+      "cost_sensitivity": {
+        "0.5": 0.06067562940936594,
+        "1.0": -0.34616436040714627,
+        "2.0": -1.1556665656291571,
+        "5.0": -3.5054241023616575
+      }
+    },
+    "sub_window_profit_fraction": 0.4,
+    "n_trials_so_far": 1,
+    "improved_incumbent": false,
+    "incumbent_metrics": {},
+    "source": "qlib_workflow/run_workflow.py"
+  }
+}

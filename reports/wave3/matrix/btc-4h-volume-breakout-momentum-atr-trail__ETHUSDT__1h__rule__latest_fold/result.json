@@ -1,0 +1,390 @@
+{
+  "cost_ladder": {
+    "0.5": {
+      "fee_bps": 2.75,
+      "funding_bps_points": 4.6524,
+      "multiplier": 0.5,
+      "net_sharpe": 1.4200150358506025,
+      "slippage_bps": 1.0,
+      "total_return": 0.1392180456022809,
+      "trade_cost_bps_points": 67.50000000000001
+    },
+    "1": {
+      "fee_bps": 5.5,
+      "funding_bps_points": 4.6524,
+      "multiplier": 1.0,
+      "net_sharpe": 1.357451429280362,
+      "slippage_bps": 2.0,
+      "total_return": 0.13154494904096947,
+      "trade_cost_bps_points": 135.00000000000003
+    },
+    "1.5": {
+      "fee_bps": 8.25,
+      "funding_bps_points": 4.6524,
+      "multiplier": 1.5,
+      "net_sharpe": 1.2948414268193718,
+      "slippage_bps": 3.0,
+      "total_return": 0.12392068093561126,
+      "trade_cost_bps_points": 202.5
+    },
+    "2": {
+      "fee_bps": 11.0,
+      "funding_bps_points": 4.6524,
+      "multiplier": 2.0,
+      "net_sharpe": 1.2321951148364008,
+      "slippage_bps": 4.0,
+      "total_return": 0.11634494873052437,
+      "trade_cost_bps_points": 270.00000000000006
+    },
+    "3": {
+      "fee_bps": 16.5,
+      "funding_bps_points": 4.6524,
+      "multiplier": 3.0,
+      "net_sharpe": 1.1068339077790479,
+      "slippage_bps": 6.0,
+      "total_return": 0.10133793000931823,
+      "trade_cost_bps_points": 405.0
+    }
+  },
+  "cost_model": {
+    "fee_bps_one_way": 5.5,
+    "label": "bybit_baseline",
+    "one_way_bps": 7.5,
+    "slippage_bps_one_way": 2.0
+  },
+  "fold": "latest_fold",
+  "funding_bars": 273,
+  "funding_events_in_file": 6760,
+  "funding_rate_sum": 0.00636573,
+  "n_bars": 2184,
+  "nautilus": {
+    "available": true,
+    "bar_timing": {
+      "first_ts_event_ms": 1758322800000,
+      "first_ts_init_ms": 1758326400000,
+      "last_ts_init_ms": 1766185200000,
+      "step_ms": 3600000
+    },
+    "bar_type": "ETHUSDT-PERP.BYBIT-1-HOUR-LAST-EXTERNAL",
+    "fills": [
+      {
+        "commission_usdt": 75.0,
+        "notional": 99999.99999368741,
+        "order_type": "1",
+        "price": 4325.54,
+        "qty": 23.11850081,
+        "side": "BUY",
+        "ts_event_ms": 1759334400000,
+        "ts_init_ms": 1759334400000
+      },
+      {
+        "commission_usdt": 78.21584125,
+        "notional": 104287.78833891811,
+        "order_type": "1",
+        "price": 4511.01,
+        "qty": 23.11850081,
+        "side": "SELL",
+        "ts_event_ms": 1759852800000,
+        "ts_init_ms": 1759852800000
+      },
+      {
+        "commission_usdt": 78.10092938,
+        "notional": 104134.5725056203,
+        "order_type": "1",
+        "price": 3993.81,
+        "qty": 26.07399263,
+        "side": "BUY",
+        "ts_event_ms": 1761076800000,
+        "ts_init_ms": 1761076800000
+      },
+      {
+        "commission_usdt": 75.69345245,
+        "notional": 100924.60327294099,
+        "order_type": "1",
+        "price": 3870.7,
+        "qty": 26.07399263,
+        "side": "SELL",
+        "ts_event_ms": 1761091200000,
+        "ts_init_ms": 1761091200000
+      },
+      {
+        "commission_usdt": 75.57810666,
+        "notional": 100770.80887502221,
+        "order_type": "1",
+        "price": 3527.21,
+        "qty": 28.56955182,
+        "side": "SELL",
+        "ts_event_ms": 1762257600000,
+        "ts_init_ms": 1762257600000
+      },
+      {
+        "commission_usdt": 72.76793412,
+        "notional": 97023.9121538292,
+        "order_type": "1",
+        "price": 3396.06,
+        "qty": 28.56955182,
+        "side": "BUY",
+        "ts_event_ms": 1762358400000,
+        "ts_init_ms": 1762358400000
+      },
+      {
+        "commission_usdt": 78.27701968,
+        "notional": 104369.35957388501,
+        "order_type": "1",
+        "price": 3229.3,
+        "qty": 32.31949945,
+        "side": "SELL",
+        "ts_event_ms": 1763078400000,
+        "ts_init_ms": 1763078400000
+      },
+      {
+        "commission_usdt": 69.20291622,
+        "notional": 92270.5549547775,
+        "order_type": "1",
+        "price": 2854.95,
+        "qty": 32.31949945,
+        "side": "BUY",
+        "ts_event_ms": 1763956800000,
+        "ts_init_ms": 1763956800000
+      },
+      {
+        "commission_usdt": 87.24051319,
+        "notional": 116320.6842515826,
+        "order_type": "1",
+        "price": 2838.27,
+        "qty": 40.98295238,
+        "side": "SELL",
+        "ts_event_ms": 1764576000000,
+        "ts_init_ms": 1764576000000
+      },
+      {
+        "commission_usdt": 92.36502155,
+        "notional": 123153.36207237619,
+        "order_type": "1",
+        "price": 3004.99,
+        "qty": 40.98295238,
+        "side": "BUY",
+        "ts_event_ms": 1764691200000,
+        "ts_init_ms": 1764691200000
+      },
+      {
+        "commission_usdt": 81.98130066,
+        "notional": 109308.4008836715,
+        "order_type": "1",
+        "price": 3014.65,
+        "qty": 36.25906851,
+        "side": "BUY",
+        "ts_event_ms": 1764705600000,
+        "ts_init_ms": 1764705600000
+      },
+      {
+        "commission_usdt": 82.5833825,
+        "notional": 110111.17666048289,
+        "order_type": "1",
+        "price": 3036.79,
+        "qty": 36.25906851,
+        "side": "SELL",
+        "ts_event_ms": 1764964800000,
+        "ts_init_ms": 1764964800000
+      },
+      {
+        "commission_usdt": 82.45995899,
+        "notional": 109946.61198733919,
+        "order_type": "1",
+        "price": 3058.08,
+        "qty": 35.95282399,
+        "side": "BUY",
+        "ts_event_ms": 1765152000000,
+        "ts_init_ms": 1765152000000
+      },
+      {
+        "commission_usdt": 86.00634555,
+        "notional": 114675.12739850399,
+        "order_type": "1",
+        "price": 3189.6,
+        "qty": 35.95282399,
+        "side": "SELL",
+        "ts_event_ms": 1765425600000,
+        "ts_init_ms": 1765425600000
+      },
+      {
+        "commission_usdt": 85.87999583,
+        "notional": 114506.6611078457,
+        "order_type": "1",
+        "price": 3071.69,
+        "qty": 37.27806553,
+        "side": "SELL",
+        "ts_event_ms": 1765569600000,
+        "ts_init_ms": 1765569600000
+      },
+      {
+        "commission_usdt": 82.85208496,
+        "notional": 110469.44661094669,
+        "order_type": "1",
+        "price": 2963.39,
+        "qty": 37.27806553,
+        "side": "BUY",
+        "ts_event_ms": 1766073600000,
+        "ts_init_ms": 1766073600000
+      },
+      {
+        "commission_usdt": 88.78135764,
+        "notional": 118375.1435256991,
+        "order_type": "1",
+        "price": 2827.01,
+        "qty": 41.87291291,
+        "side": "SELL",
+        "ts_event_ms": 1766102400000,
+        "ts_init_ms": 1766102400000
+      },
+      {
+        "commission_usdt": 91.3003274,
+        "notional": 121733.76987021018,
+        "order_type": "1",
+        "price": 2907.22,
+        "qty": 41.87291291,
+        "side": "BUY",
+        "ts_event_ms": 1766116800000,
+        "ts_init_ms": 1766116800000
+      }
+    ],
+    "instrument_id": "ETHUSDT-PERP.BYBIT",
+    "metrics": {
+      "ann_vol": 0.40468193995282625,
+      "avg_turnover": 0.008169502617109367,
+      "bars_seen": 2184,
+      "cagr": 0.7377000176649968,
+      "calmar": 6.394415277775556,
+      "commission_total_usdt": 1464.2864880299999,
+      "engine": "nautilus_trader",
+      "exposure": 0.32228374067116033,
+      "fee_cost_usdt": 1073.8100912219998,
+      "fill_notional_total": 17.84219371576686,
+      "funding_cost_return": 0.0006601053100013566,
+      "funding_cost_usdt": 66.18352156521446,
+      "funding_updates_seen": 273,
+      "gross_sharpe": null,
+      "hit_rate": 0.5066489361702128,
+      "max_drawdown": -0.115366297873857,
+      "n_bars": 2184,
+      "n_trades": 18,
+      "net_expectancy_return": 0.008205695534902517,
+      "net_expectancy_usdt": 820.5695534902657,
+      "pnl_usdt": 14770.251962824783,
+      "profit_factor": 1.0872900566710821,
+      "sharpe": 1.56725709230715,
+      "slippage_cost_usdt": 390.4763968080001,
+      "sortino": 2.372135854798913,
+      "total_return": 0.14770251962824532,
+      "trade_cost_usdt": 1464.2864880299999,
+      "turnover_total": 17.842193715766857
+    },
+    "recorded_bars": 2184,
+    "returns_net": null
+  },
+  "path": "ml_direct",
+  "reconciliation": {
+    "full_strategy": {
+      "comparison_reference": "share_ledger",
+      "diffs": {
+        "funding_cost_abs": 5.5077470362263625e-17,
+        "n_trades_abs": 0,
+        "net_return_abs": 4.9960036108132044e-14,
+        "sharpe_abs": 1.8829382497642655e-13,
+        "turnover_rel": 5.6350580378024194e-14
+      },
+      "legacy_diffs": {
+        "funding_cost_abs": 0.00019486531000135663,
+        "n_trades_abs": 0,
+        "net_return_abs": 0.01615757058727585,
+        "sharpe_abs": 0.20980566302678794,
+        "turnover_rel": 0.00876701579073015
+      },
+      "legacy_violations": [
+        "net_return_abs",
+        "sharpe_abs"
+      ],
+      "passed": true,
+      "residual_explanation": "Legacy engine holds a continuous position fraction of equity and charges proportional cost; Nautilus holds a quantized base-asset quantity that drifts with price between target changes and executes at the synthetic top-of-book (close[t] == open[t+1] on continuous Bybit bars). Funding is not native to the Nautilus account and is applied by the shared event-driven ledger.",
+      "tolerance": {
+        "funding_cost_abs": 0.005,
+        "n_trades_abs": 0,
+        "net_return_abs": 0.005,
+        "sharpe_abs": 0.05,
+        "turnover_rel": 0.05
+      },
+      "violations": []
+    },
+    "passed": true,
+    "unit_tape": {
+      "commission_diff_usdt": 1.995886123040691e-09,
+      "fee_plus_slippage_expected_usdt": 1464.286488028004,
+      "fee_share_usdt": 1073.8100912219998,
+      "funding_ledger_max_bar_diff": 0.0,
+      "funding_ledger_sum_diff": 0.0,
+      "nautilus_commission_usdt": 1464.2864880299999,
+      "passed": true,
+      "slippage_share_usdt": 390.4763968080001,
+      "split_sum_diff_usdt": 0.0,
+      "tolerance": 1e-06
+    }
+  },
+  "reference": {
+    "ann_vol": 0.43452946334206466,
+    "avg_turnover": 0.008241758241758242,
+    "cagr": 0.641636658790218,
+    "calmar": 4.849385686442536,
+    "cost_model": "bybit_baseline",
+    "engine": "legacy_yuka_backtest",
+    "exposure": 0.34065934065934067,
+    "fee_cost_return": 0.0099,
+    "fee_cost_usdt": 990.0000000000001,
+    "funding_cost_return": 0.00046524,
+    "funding_cost_usdt": 46.524,
+    "gross_sharpe": 1.4868447263848832,
+    "hit_rate": 0.5066489361702128,
+    "max_drawdown": -0.1323129774115609,
+    "n_bars": 2184,
+    "n_trades": 18,
+    "net_expectancy_return": 0.007308052724498304,
+    "net_expectancy_usdt": 730.8052724498307,
+    "pnl_usdt": 13154.494904096951,
+    "profit_factor": 1.0752053711244793,
+    "sharpe": 1.357451429280362,
+    "slippage_cost_return": 0.0036,
+    "slippage_cost_usdt": 360.0,
+    "sortino": 2.044624374718876,
+    "total_return": 0.13154494904096947,
+    "trade_cost_usdt": 1350.0
+  },
+  "reference_ledger": {
+    "ann_vol": 0.4046819399528853,
+    "avg_turnover": 0.008169502617108906,
+    "cagr": 0.7377000176653001,
+    "calmar": 6.39441527777637,
+    "engine": "share_ledger_reference",
+    "exposure": 0.3222837406711395,
+    "fee_cost_usdt": 1073.8100912205362,
+    "funding_cost_return": 0.0006601053100014117,
+    "funding_cost_usdt": 66.18352156521442,
+    "hit_rate": 0.5066489361702128,
+    "max_drawdown": -0.11536629787388974,
+    "n_bars": 2184,
+    "n_trades": 18,
+    "net_expectancy_return": 0.008205695534905293,
+    "net_expectancy_usdt": 820.569553490513,
+    "pnl_usdt": 14770.251962829236,
+    "profit_factor": 1.08729005667111,
+    "sharpe": 1.5672570923073383,
+    "slippage_cost_usdt": 390.47639680746784,
+    "sortino": 2.3721358547987093,
+    "total_return": 0.14770251962829528,
+    "trade_cost_usdt": 1464.286488028004
+  },
+  "reference_returns": null,
+  "sizing": "full",
+  "symbol": "ETHUSDT",
+  "timeframe": "1h",
+  "window_end_utc": "2025-12-19 23:00:00+00:00",
+  "window_start_utc": "2025-09-20 00:00:00+00:00"
+}

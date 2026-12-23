@@ -1,0 +1,18 @@
+{
+  "start": "2024-06-24T02:00:00Z",
+  "end": "2024-07-24T01:00:00Z",
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "timeframes": [
+    "4h"
+  ],
+  "strategies": [
+    "btc-4h-volume-breakout-momentum-atr-trail",
+    "btc-mean-reversion-rsi-bollinger",
+    "market-regime-transition-map-strategy"
+  ],
+  "n_slices": 6,
+  "n_ok": 6
+}

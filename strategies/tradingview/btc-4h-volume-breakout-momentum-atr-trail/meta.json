@@ -1,0 +1,22 @@
+{
+  "slug": "btc-4h-volume-breakout-momentum-atr-trail",
+  "title": "BTC 4h Volume Breakout Momentum [ATR Trail]",
+  "author": "Algonney",
+  "author_url": "/u/Algonney/",
+  "url": "https://www.tradingview.com/script/bdncbD5T-BTC-4h-Volume-Breakout-Momentum-ATR-Trail/",
+  "canonical_chart_url": "/script/bdncbD5T-BTC-4h-Volume-Breakout-Momentum-ATR-Trail/",
+  "script_id_part": "PUB;2bdd4b24612d499988f369b8c5c66319",
+  "script_type": "strategy",
+  "source_file": "btc-4h-volume-breakout-momentum-atr-trail.pine",
+  "source_sha256": "0728d082d985daa9e8268060ef7a7446fc021ccbe40bdaa7645da7a30d345877",
+  "source_bytes": 11939,
+  "source_lines": 209,
+  "script_access": "open_no_auth",
+  "last_version_maj": "1.0",
+  "created": "2026-12-07T10:42:45.4004Z",
+  "fetched_at_utc": "2026-12-22T15:17:55.983706Z",
+  "license": "TradingView public script; no license field in page metadata; TradingView Terms of Use apply",
+  "script_terms": "",
+  "description": "OVERVIEW\nThis strategy trades Bitcoin on the 4-hour chart. It waits for a strong candle backed by unusual volume, enters in the same direction, and lets an ATR trailing stop manage the exit. Shorts are only allowed when Bitcoin is in a daily downtrend.\n\nHOW IT WORKS\nSignal candle (checked on the 4h close):\n1. Big body: |close - open| >= 1.5 x ATR(24)\n2. Volume spike: volume >= 2 x SMA(volume, 24)\n\nLong: the signal candle is green.\nShort: the signal candle is red AND the last closed daily candle is below the daily EMA(200).\n\nEntry: market order at the next 4h candle open. One position at a time, no pyramiding. Signals that appear during an open trade are ignored (shown as grey diamonds).\n\nExit:\n- Initial stop: 2 x ATR(24) from the signal candle close.\n- Trailing stop: 3 x ATR(24) behind the best price since entry, updated on every 4h close. The stop is never wider than the initial stop.\n- No fixed take profit. Winners run until the trailing stop is hit.\n\nPosition sizing: each trade risks 2.5% of equity at the stop. Position size is capped at 5x equity.\n\nWHAT MAKES IT DIFFERENT\nMost breakout scripts trade price levels. This one reads the candle itself: body size measured against current volatility, confirmed by a volume spike, so it only reacts to moves with real participation. The daily EMA(200) filter avoids shorting strong uptrends. All exits are ATR-based, so the stop adapts when volatility changes.\n\nHOW TO USE\n- Chart: BINANCE:BTCUSDT.P on the 4h timeframe. The dashboard warns you if the chart is not on 4h.\n- Green label = long entry, red label = short entry. Exit labels show each trade's result in %.\n- Shaded zone: red = trade still at risk, green = stop has moved into profit.\n- Alerts: create an alert on this strategy to get a message on every new signal.\n- All lengths and multipliers can be changed in the settings.\n\nPROPERTIES USED FOR THE RESULTS\n- Initial capital: 10,000 USDT\n- Risk per trade: 2.5% of equity, max leverage 5x (margin 20%)\n- Commission: 0.11% ",
+  "status": "fetched"
+}

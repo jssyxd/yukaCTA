@@ -1,0 +1,78 @@
+# qlib configuration for the yukaCTA crypto CTA project.
+#
+# Consumed by qlib_workflow/run_workflow.py (the `qlib_config` block is passed to
+# qlib.init(); the other blocks are project settings read by the script and by
+# the round-comparison tooling).
+#
+#   python qlib_workflow/run_workflow.py --config qlib_workflow/config.yaml ...
+
+qlib_config:
+  # qlib's binary dataset built by dump_crypto_data.py.
+  # qlib's Freq.parse has no "h" base: an hourly bar is "60min" (count=60, base=min).
+  provider_uri: "~/.qlib/qlib_data/crypto_1h"
+  region: "us"                 # no CN market calendar is involved
+  auto_mount: false
+  expression_cache: null
+  dataset_cache: null
+  # qlib's recorder backend (mlflow). Overridden by run_workflow.py with --records.
+  # uri: "file:./qlib_workflow/records"
+
+# How the qlib dataset is built from the shared parquet data.
+dataset:
+  data_dir: "/home/da/桌面/iflow/yukaCTA/data"   # <data_dir>/<SYMBOL>/1h.parquet
+  out: "~/.qlib/qlib_data/crypto_1h"
+  freq: "60min"
+  timestamp_convention: "close"   # the data worker indexes bars by their CLOSE boundary
+  fields: [open, high, low, close, volume, vwap, factor, oi, funding]
+
+# Transaction-cost model.
+#
+# fee/slippage are *flat* rates in bps of traded notional (our harness' model).
+# qlib's native exchange uses open_cost/close_cost (flat rates on traded value),
+# min_cost (an absolute per-trade floor) and impact_cost, which is NOT a flat
+# slippage: it is quadratic in the order's share of the bar volume
+#   adj_cost_ratio = impact_cost * (trade_val / (volume * price))**2
+# so it explodes (and can make an order unfundable) when the order is large
+# relative to the bar's traded volume.  We keep impact_cost at 0 for the
+# qlib-vs-ours cross-check and apply the flat slippage in our own engine.
+costs:
+  fee_bps: 5.0            # per side
+  slippage_bps: 2.0      # per side, always adverse
+  min_cost: 0.0          # absolute floor per trade (qlib's Exchange.min_cost)
+  qlib_open_cost: 0.0005
+  qlib_close_cost: 0.0005
+  qlib_impact_cost: 0.0
+  qlib_deal_price: "$open"   # fill at the bar's open -> matches our CTA fill timing
+
+# Backtest settings.
+backtest:
+  init_cash: 1000000.0
+  # qlib sizes the position at risk_degree * equity and does NOT reserve room
+  # for the transaction cost: with risk_degree = 1.0 the order is clipped to
+  # zero ("cash cannot cover cost") and nothing is ever traded.
+  risk_degree: 0.99
+  bars_per_year: 8760    # crypto trades 24/7
+  fill_rule: "signal on completed bar t -> fill at bar t+1 open"
+  mark_to_market: "bar close"
+
+# Signal interpretation.
+signal:
+  position_mode: "binary"   # binary: w = side ; conf: w = side * conf
+  side_values: [-1, 0, 1]
+
+# What the round summary JSON contains (stable across rounds -> diffable).
+summary:
+  metrics:
+    - gross_sharpe
+    - net_sharpe
+    - max_drawdown
+    - turnover
+    - n_trades
+    - hit_rate
+    - cagr
+    - total_return
+    - exposure
+    - profit_factor
+    - sub_window_profit_fraction
+    - ts_ic
+  sub_windows: 10

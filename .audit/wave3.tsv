@@ -1,0 +1,8 @@
+ts	phase	decision	why	evidence	result
+2026-12-22T00:00:00Z	gate0	D0 set to option B (12-month sealed holdout)	removes three-window vs 12-month conflict while keeping training history; user confirmed	docs/15_plan_wave3.md:59	accepted
+2026-12-22T00:00:00Z	gate0	D1 training decay weights only on non-holdout samples; OOS unweighted	prevents weighting leakage from holdout windows	docs/15_plan_wave3.md:60	accepted
+2026-12-22T00:00:00Z	gate0	D5 credential rotation deferred to user after research	user directive; research proceeds without gate block	docs/15_plan_wave3.md:64	accepted
+2026-12-22T15:48:00Z	d3	Adopted credal.py v0.2.1 mapping; added Beta vacuity and advisory feature_drift	Paper CAM not reproducible; map credal set, vacuity, abstention, OOD to existing reviewer	spec/wave3/credal_review_v2.md; src/yuka/credal.py:1094	39/39 credal tests pass; overfit gate exit 3
+2026-12-22T15:52:00Z	w1	Collected lake-audit, baseline-audit, kaggle-preflight; fixed funding_count and 4h OI alignment	Audit found dropped SOL funding events and sparse 4h OI; fixed before W2	src/yuka/data.py:290-316; docs/16_wave3_gap_analysis.md	contract pass; SOL 4h funding_count sum 5840
+2026-12-23T00:15:00Z	w2	W2 pipeline, strategy ports, nautilus adapter completed and tests pass	Needed to execute matrix training/backtest with governed data	src/yuka/ml/**, src/yuka/strategies/**, src/yuka/nautilus/**, kaggle/**	41 ml + 9 strategy + 7 nautilus + 39 credal tests pass
+2026-12-23T00:15:00Z	w3a	Kaggle LightGBM ret_h24 completed 3 folds; Nautilus matrix Wave A 30 slices	Observed stage table before next wave; no holdout read	reports/wave3/matrix/stage_table.csv; reports/wave3/kaggle/run2/results.json	30 slices; 22/30 full reconciled; unit tape 30/30

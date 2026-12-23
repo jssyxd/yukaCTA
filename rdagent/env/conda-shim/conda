@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Minimal conda shim for this machine: RD-Agent's CondaConf only needs
+# `conda run -n <env> --no-capture-output env` to report the PATH of the
+# Python environment we already created with uv.
+set -e
+if [ "${1:-}" = "run" ] && [ "${2:-}" = "-n" ]; then
+  shift 3
+  [ "${1:-}" = "--no-capture-output" ] && shift
+  if [ "${1:-}" = "env" ]; then
+    PATH="/home/da/.cache/venvs/rdagent/bin:${PATH}"
+    export PATH
+    exec env
+  fi
+  exec "$@"
+fi
+echo "conda shim: unsupported invocation: $*" >&2
+exit 2

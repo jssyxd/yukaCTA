@@ -1,0 +1,49 @@
+{
+ "round_id": "w2-btc",
+ "symbol": "BTCUSDT",
+ "ledger": "/home/da/\u684c\u9762/iflow/yukaCTA/.herd-dispatch/worktrees/wave2/spec/trials/w2-btc.jsonl",
+ "n_bars": 63660,
+ "is_end": 44538,
+ "oos_start": 44586,
+ "n_trials": 348,
+ "n_eligible": 128,
+ "selection": "incumbent",
+ "native_signal_causality": [
+  {
+   "feature": 58,
+   "theta": 0.5,
+   "hold": 24,
+   "cut": 22269,
+   "causal": true,
+   "n_diff": 0
+  },
+  {
+   "feature": 58,
+   "theta": 0.5,
+   "hold": 6,
+   "cut": 22269,
+   "causal": true,
+   "n_diff": 0
+  },
+  {
+   "feature": 58,
+   "theta": 0.5,
+   "hold": 1,
+   "cut": 22269,
+   "causal": true,
+   "n_diff": 0
+  }
+ ],
+ "incumbent": {
+  "feature": 58,
+  "theta": 0.5,
+  "hold": 24,
+  "z_window": 720,
+  "train_net_sharpe": 1.3837408607534734,
+  "train_sharpe": 1.4296417849725274,
+  "turnover_per_bar": 0.0007007216696252156,
+  "coverage": 0.7752930082177018,
+  "trial_id": "w2-btc-0341"
+ },
+ "fallback": null
+}

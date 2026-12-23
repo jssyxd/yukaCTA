@@ -1,0 +1,469 @@
+// This Pine Script® code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
+// © PineIndicators - own code: regime sorting, signals, orders, stop and exit handling, risk-based sizing,
+//   raw-vs-managed test mode, alerts, results panel, monthly returns table, visuals.
+// Concept credit: "Market Regime Transition Map [BOSWaves]" by BOSWaves (© BOSWaves, Mozilla Public License 2.0): rank
+//   volatility, path efficiency and EMA distance against their own recent history and sort each bar into six regimes.
+//   Only the idea, the regime definitions and the original's default settings are taken; this script does not reuse the
+//   original's code or chart look (no regime band, no coloured candles, no transition matrix).
+// Costs scale with price: commission 0.15 % per side (0.1 % fee + 0.05 % slippage), slippage 0 ticks. A fixed tick
+//   slippage would be far too large or too small on a coin whose price has moved by a factor of several hundred.
+
+//@version=6
+strategy("Market Regime Transition Map Strategy [BOSWaves/PineIndicators]", shorttitle = "Market Regime Transition Map Strategy [BOSWaves/PineIndicators]",
+     overlay = true, behind_chart = false,
+     initial_capital = 10000,
+     default_qty_type = strategy.percent_of_equity, default_qty_value = 90,
+     commission_type = strategy.commission.percent, commission_value = 0.15,
+     slippage = 0,
+     pyramiding = 0,
+     margin_long = 100, margin_short = 100,
+     max_labels_count = 500)
+
+// ─────────── INPUTS ───────────
+// Inputs are hidden from the status line (display.none) so the chart shows only the symbol, the timeframe and the name.
+const string G_STRAT = "1 · Strategy"
+const string G_READ  = "2 · Readings"
+const string G_SORT  = "3 · Regime limits"
+const string G_RISK  = "4 · Risk"
+const string G_VIS   = "5 · Visuals"
+const string G_ALERT = "6 · Alerts"
+const string T_ORIG  = "Same default as the original Market Regime Transition Map. "
+
+string dirOpt   = input.string("Long only", "Direction", options = ["Long only", "Long & Short", "Short only"], group = G_STRAT, display = display.none, tooltip = "Long only is the tested default. The short side of these signals lost or only broke even on almost every market in our tests.")
+string mode     = input.string("Managed", "Mode", options = ["Managed", "Raw signals"], group = G_STRAT, display = display.none, tooltip = "Managed (default): ATR stop on every trade and size by risk.\nRaw signals: the same entries and regime exits at the full order size, without a stop. Use it only to see what the regimes do on their own.")
+
+int   fastLen   = input.int(12, "Fast EMA length", minval = 1, maxval = 500, group = G_READ, display = display.none, tooltip = T_ORIG + "The gap between the fast and the slow EMA gives the direction. Must be shorter than the slow EMA.")
+int   slowLen   = input.int(34, "Slow EMA length", minval = 2, maxval = 500, group = G_READ, display = display.none, tooltip = T_ORIG)
+int   effLen    = input.int(14, "Path efficiency length", minval = 2, maxval = 100, group = G_READ, display = display.none, tooltip = T_ORIG + "Net move over this many bars divided by the distance price travelled to get there. 1 = a straight line, near 0 = back and forth.")
+int   atrLen    = input.int(14, "ATR length", minval = 2, maxval = 100, group = G_READ, display = display.none, tooltip = T_ORIG + "Used for the volatility reading, for the EMA gap and for the stop.")
+int   histLen   = input.int(200, "Ranking history (bars)", minval = 20, maxval = 1000, group = G_READ, display = display.none, tooltip = T_ORIG + "Each reading is ranked from 0 to 100 against its own last bars, so the same limits fit calm and wild markets.")
+
+float xEff      = input.float(62.0, "Expansion: efficiency rank from", minval = 0.0, maxval = 100.0, step = 1.0, group = G_SORT, display = display.none, tooltip = T_ORIG + "All three expansion limits must be met, else the trend counts as decay.")
+float xGap      = input.float(60.0, "Expansion: EMA gap rank from", minval = 0.0, maxval = 100.0, step = 1.0, group = G_SORT, display = display.none, tooltip = T_ORIG)
+float xVol      = input.float(45.0, "Expansion: volatility rank from", minval = 0.0, maxval = 100.0, step = 1.0, group = G_SORT, display = display.none, tooltip = T_ORIG)
+float cVol      = input.float(28.0, "Compression: volatility rank up to", minval = 0.0, maxval = 100.0, step = 1.0, group = G_SORT, display = display.none, tooltip = T_ORIG)
+float cEff      = input.float(45.0, "Compression: efficiency rank up to", minval = 0.0, maxval = 100.0, step = 1.0, group = G_SORT, display = display.none, tooltip = T_ORIG)
+float bVol      = input.float(72.0, "Volatile Balance: volatility rank from", minval = 0.0, maxval = 100.0, step = 1.0, group = G_SORT, display = display.none, tooltip = T_ORIG)
+float bEff      = input.float(42.0, "Volatile Balance: efficiency rank up to", minval = 0.0, maxval = 100.0, step = 1.0, group = G_SORT, display = display.none, tooltip = T_ORIG)
+float flatGap   = input.float(0.10, "No direction: EMA gap up to (ATR)", minval = 0.0, maxval = 2.0, step = 0.01, group = G_SORT, display = display.none, tooltip = T_ORIG + "With a smaller gap there is no trend: Volatile Balance when volatility ranks 50 or more, else Compression.")
+
+float riskPct   = input.float(1.0, "Risk per trade %", minval = 0.1, maxval = 10.0, step = 0.1, group = G_RISK, display = display.none, tooltip = "Equity lost if the first stop is hit (before gaps and costs). The position is capped by the Order size in Properties (default 90 % of equity, no leverage).")
+float stopAtr   = input.float(3.0, "Stop distance (ATR)", minval = 0.5, maxval = 10.0, step = 0.5, group = G_RISK, display = display.none, tooltip = "Distance of the first stop from the signal bar's close. 2 to 4 gave similar profit factors in our tests; a wider stop means a smaller position.")
+string exitMode = input.string("Own regimes end", "Exit", options = ["Own regimes end", "Opposite regime", "ATR trail"], group = G_RISK, display = display.none, tooltip = "Own regimes end (default): a long closes on the first bar that is neither Bull Expansion nor Bull Decay.\nOpposite regime: a long sits through Compression and Volatile Balance and closes on the first bear regime. Fewer, longer trades.\nATR trail: the stop follows the close at the distance below; only the opposite expansion closes earlier.\nShorts mirror this. All three keep the first stop.")
+float trailAtr  = input.float(4.0, "Trail distance (ATR)", minval = 0.5, maxval = 10.0, step = 0.5, group = G_RISK, display = display.none, active = exitMode == "ATR trail")
+
+bool  showStrip  = input.bool(true, "Regime strip", group = G_VIS, display = display.none, tooltip = "One square per bar at the bottom of the chart. Green = bull, red = bear; strong colour = expansion, pale = decay. Violet = Volatile Balance, grey = Compression.")
+bool  showEmas   = input.bool(true, "EMA pair", group = G_VIS, display = display.none, tooltip = "The fast and the slow EMA behind the direction reading, in a neutral colour.")
+bool  showSigs   = input.bool(false, "All signals", group = G_VIS, display = display.none, tooltip = "Small dots for every change into an expansion regime, also those the strategy does not trade (for example bear signals in Long only).")
+bool  showLevels = input.bool(true, "Stop line", group = G_VIS, display = display.none)
+bool  showTags   = input.bool(true, "Exit tags (reason and result)", group = G_VIS, display = display.none, tooltip = "A tag at every exit bar: the regime that closed the trade, or Stop / Trail, and the trade's result after commission and slippage. Hover for entry, exit and holding time.")
+bool  showPanel  = input.bool(true, "Results panel", group = G_VIS, display = display.none)
+string panelPos  = input.string("Top right", "Panel position", options = ["Top right", "Top left", "Bottom left"], group = G_VIS, display = display.none, active = showPanel)
+bool  showTable  = input.bool(false, "Monthly returns table", group = G_VIS, display = display.none, tooltip = "Bottom right. Monthly and yearly returns of the strategy's equity, last 6 years.\nEntry marks, trade zones and lines can also be recoloured or hidden in the Style tab.")
+
+string alertTarget = input.string("Plain text", "Send alerts to", options = ["Plain text", "Webhook (JSON)", "TradersPost", "Custom"], group = G_ALERT, display = display.none, tooltip = "Create ONE alert on this strategy: condition 'Order fills only', message {{strategy.order.alert_message}}.\nPlain text: readable messages for phone, e-mail or manual trading.\nWebhook (JSON): most automation services.\nTradersPost: TradersPost's own format.\nCustom: your own messages below.\nAfter changing any setting, delete the alert and create it again.")
+string brokerSym   = input.string("", "Broker symbol (blank = chart symbol)", group = G_ALERT, display = display.none, active = alertTarget != "Custom", tooltip = "Only if your broker or service uses another symbol name, for example BTCUSDT.")
+string entryTpl    = input.text_area('{"event":"entry","side":"{side}","ticker":"{{ticker}}","qty":{qty},"stop":{stop},"price":{{strategy.order.price}}}', "Entry message", group = G_ALERT, active = alertTarget == "Custom", tooltip = "Only used with 'Send alerts to' = Custom. TradingView placeholders such as {{ticker}} and {{strategy.order.price}} work. The script fills {side} (long/short), {SIDE} (LONG/SHORT), {qty} (order size) and {stop} (first stop).")
+string exitTpl     = input.text_area('{"event":"exit","side":"{side}","reason":"{reason}","ticker":"{{ticker}}","price":{{strategy.order.price}}}', "Exit message", group = G_ALERT, active = alertTarget == "Custom", tooltip = "Only used with 'Send alerts to' = Custom. {side} / {SIDE} = the side that is closed, {reason} = stop, trail or regime.")
+
+bool isRaw    = mode == "Raw signals"
+bool allowL   = dirOpt != "Short only"
+bool allowS   = dirOpt != "Long only"
+bool useTrail = exitMode == "ATR trail"
+if fastLen >= slowLen
+    runtime.error("Please keep the fast EMA shorter than the slow EMA.")
+
+// ─────────── THREE READINGS ───────────
+// Volatility = ATR as a share of price. Efficiency = net move / path walked. Gap = fast EMA minus slow EMA, in ATR.
+// Each one is ranked from 0 to 100 against its own last histLen bars; for the gap only its size is ranked, its sign
+// gives the direction.
+// Everything uses closed bars only (no calc_on_every_tick): a regime is final when it is acted on, orders fill at the
+// next bar's open. No look-ahead.
+float atrRaw   = ta.atr(atrLen)
+float emaFast  = ta.ema(close, fastLen)
+float emaSlow  = ta.ema(close, slowLen)
+float gapAtr   = (emaFast - emaSlow) / atrRaw
+float walked   = math.sum(math.abs(ta.change(close)), effLen)
+float effRatio = walked == 0 ? 0.0 : math.abs(ta.change(close, effLen)) / walked
+float rkVol = ta.percentrank(atrRaw / close, histLen)
+float rkEff = ta.percentrank(effRatio, histLen)
+float rkGap = ta.percentrank(math.abs(gapAtr), histLen)
+
+// ─────────── SIX REGIMES ───────────
+// The order matters: first the two sideways regimes, then the bars without direction, and only the rest is a trend. A
+// trend is an expansion when all three ranks are high enough, else it is a decay.
+// 3 Bull Expansion · 2 Bull Decay · 1 Volatile Balance · 0 Compression · -2 Bear Decay · -3 Bear Expansion
+f_sort() =>
+    bool strong = rkEff >= xEff and rkGap >= xGap and rkVol >= xVol
+    int  trendy = strong ? 3 : 2
+    switch
+        na(rkVol) or na(rkEff) or na(rkGap) => int(na)
+        rkVol <= cVol and rkEff <= cEff     => 0
+        rkVol >= bVol and rkEff <= bEff     => 1
+        math.abs(gapAtr) <= flatGap         => rkVol < 50 ? 0 : 1
+        => gapAtr > 0 ? trendy : -trendy
+int  reg    = f_sort()
+int  regWas = reg[1]
+bool known  = not na(reg) and not na(regWas)
+// Signal = the first bar of an expansion. A trend that cools to decay and heats up again gives a new signal, but an open
+// trade is never added to.
+bool upSig = known and reg == 3 and regWas != 3
+bool dnSig = known and reg == -3 and regWas != -3
+var int regAge = 0
+regAge := known and reg == regWas ? regAge + 1 : 1
+f_regName(int k) =>
+    k == 3 ? "Bull Expansion" : k == 2 ? "Bull Decay" : k == 1 ? "Volatile Balance" : k == 0 ? "Compression" : k == -2 ? "Bear Decay" : k == -3 ? "Bear Expansion" : "Warming up"
+
+// ─────────── STOP DISTANCE AND SIZE ───────────
+// First stop: stopAtr x ATR from the signal close. Size = equity x risk % / that distance, so a wild market gets a
+// smaller position. Tested and left out as default: holding until a bear regime, a 4 ATR trail, trading both sides.
+float atr = math.max(nz(atrRaw, high - low), syminfo.mintick)
+// Maximum position = the Order Size in Properties (90 % of equity by default, no leverage).
+float capQty = strategy.default_entry_qty(close)
+f_qty(float r) =>
+    r > 0 ? math.min(strategy.equity * riskPct / 100 / r, capQty) : capQty
+
+// ─────────── ALERT MESSAGES (text only, they never change a trade) ───────────
+const string NAME = "Market Regime Transition Map Strategy"
+f_sym() => brokerSym == "" ? syminfo.ticker : brokerSym
+f_num(float v) => na(v) ? "null" : str.tostring(v, "#.########")
+f_px(float v) => na(v) ? "none" : str.tostring(v, format.mintick)
+f_fill(string t, string sd, float q, float stp, string why) =>
+    string m = str.replace_all(t, "{side}", sd)
+    m := str.replace_all(m, "{SIDE}", str.upper(sd))
+    m := str.replace_all(m, "{qty}", f_num(q))
+    m := str.replace_all(m, "{stop}", f_num(stp))
+    str.replace_all(m, "{reason}", why)
+f_entryMsg(bool isLong, float q, float stp) =>
+    string sd = isLong ? "long" : "short"
+    switch alertTarget
+        "Webhook (JSON)" => '{"strategy":"' + NAME + '","event":"entry","side":"' + sd + '","action":"{{strategy.order.action}}","ticker":"' + f_sym() + '","qty":' + f_num(q) + ',"price":{{strategy.order.price}},"stop":' + f_num(stp) + ',"position_after":"{{strategy.market_position}}","time":"{{timenow}}"}'
+        "TradersPost"    => '{"ticker":"' + f_sym() + '","action":"' + (isLong ? "buy" : "sell") + '","sentiment":"' + sd + '","quantity":' + f_num(q) + ',"price":{{strategy.order.price}}' + (na(stp) ? "" : ',"stopLoss":{"type":"stop","stopPrice":' + f_num(stp) + '}') + '}'
+        "Custom"         => f_fill(entryTpl, sd, q, stp, "entry")
+        => NAME + ": " + (isLong ? "BULL EXPANSION STARTED - go LONG " : "BEAR EXPANSION STARTED - go SHORT ") + f_num(q) + " " + f_sym() + " at {{strategy.order.price}}" + (na(stp) ? "" : ", stop " + f_px(stp))
+f_exitMsg(bool wasLong, string why) =>
+    string sd = wasLong ? "long" : "short"
+    switch alertTarget
+        "Webhook (JSON)" => '{"strategy":"' + NAME + '","event":"exit","reason":"' + why + '","side":"' + sd + '","action":"{{strategy.order.action}}","ticker":"' + f_sym() + '","qty":{{strategy.order.contracts}},"price":{{strategy.order.price}},"position_after":"{{strategy.market_position}}","time":"{{timenow}}"}'
+        "TradersPost"    => '{"ticker":"' + f_sym() + '","action":"exit","sentiment":"flat","price":{{strategy.order.price}}}'
+        "Custom"         => f_fill(exitTpl, sd, na, na, why)
+        => NAME + ": " + (why == "stop" ? "STOP hit - " : why == "trail" ? "TRAILING STOP hit - " : "REGIME EXIT - ") + "close the " + str.upper(sd) + " " + f_sym() + " position at {{strategy.order.price}}"
+
+// ─────────── ORDERS ───────────
+var float stopLvl    = na
+var float stopInit   = na
+var int   side       = 0
+var int   tinyOrders = 0   // signals whose risk-based size is below the symbol's smallest order (no fill): panel notice
+bool newEntry = false
+
+bool inPos = side != 0 and strategy.position_size * side > 0
+if inPos and not isRaw and useTrail
+    stopLvl := side > 0 ? math.max(stopLvl, close - trailAtr * atr) : math.min(stopLvl, close + trailAtr * atr)
+
+bool goLong  = upSig and allowL and not (inPos and side > 0)
+bool goShort = dnSig and allowS and not (inPos and side < 0)
+// Regime exit. ownOver = this bar is not in a regime of the trade's side; otherSide = it is in one of the other side.
+int  facing    = na(reg) ? 0 : reg * side
+bool ownOver   = facing < 2
+bool otherSide = facing <= -2
+bool leave     = inPos and (exitMode == "Own regimes end" ? ownOver : exitMode == "Opposite regime" ? otherSide : facing == -3)
+// When the same bar starts an expansion the other way and that side is traded, the new entry order reverses instead.
+if leave and not goLong and not goShort
+    strategy.close(side > 0 ? "Long" : "Short", comment = f_regName(reg), alert_message = f_exitMsg(side > 0, "regime"))
+    side := 0
+
+if goLong or goShort
+    int   d = goLong ? 1 : -1
+    float r = stopAtr * atr
+    float q = isRaw ? capQty : f_qty(r)
+    if q < syminfo.mincontract
+        tinyOrders += 1
+    float stp = isRaw ? na : close - d * r
+    strategy.entry(d > 0 ? "Long" : "Short", d > 0 ? strategy.long : strategy.short, qty = q, comment = d > 0 ? "Long" : "Short", alert_message = f_entryMsg(d > 0, q, stp))
+    newEntry := true
+    side     := d
+    stopLvl  := stp
+    stopInit := stp
+
+if strategy.position_size == 0 and not newEntry
+    side := 0
+
+// The stop works from the bar the entry fills on; with the trail it only moves in the trade's favour.
+if not isRaw and side != 0
+    bool trailed = useTrail and stopLvl != stopInit
+    strategy.exit("Exit", side > 0 ? "Long" : "Short", stop = stopLvl, comment_loss = trailed ? "Trail" : "Stop", alert_loss = f_exitMsg(side > 0, trailed ? "trail" : "stop"))
+
+// ─────────── VISUALS (display only) ───────────
+bool  isDark = (color.r(chart.bg_color) * 0.299 + color.g(chart.bg_color) * 0.587 + color.b(chart.bg_color) * 0.114) < 128
+color cUp    = isDark ? #0dc79b : #089e7b
+color cDown  = isDark ? #f43f5e : #e11d48
+color cBrand = isDark ? #8b67f8 : #5a2be8
+color cFg    = isDark ? color.white : color.black
+color cCard  = isDark ? #121214 : #ffffff
+f_a(color c, int transp) => color.new(c, transp)
+
+// The regime strip: one square per bar along the bottom edge of the chart, so the candles stay untouched. The EMA pair is
+// drawn in a neutral colour: it explains the direction reading and is not a signal line.
+f_regCol(int k) =>
+    k == 3 ? f_a(cUp, 0) : k == 2 ? f_a(cUp, 62) : k == 1 ? f_a(cBrand, 20) : k == 0 ? f_a(cFg, 72) : k == -2 ? f_a(cDown, 62) : k == -3 ? f_a(cDown, 0) : na
+plotshape(showStrip and not na(reg), "Regime strip", shape.square, location.bottom, f_regCol(reg), size = size.tiny, display = display.pane)
+plot(showEmas ? emaFast : na, "Fast EMA", color = f_a(cFg, 45), linewidth = 1, display = display.pane)
+plot(showEmas ? emaSlow : na, "Slow EMA", color = f_a(cFg, 72), linewidth = 2, display = display.pane)
+plotshape(showSigs and upSig, "Bull Expansion starts", shape.circle, location.belowbar, f_a(cBrand, 20), size = size.tiny, display = display.pane)
+plotshape(showSigs and dnSig, "Bear Expansion starts", shape.circle, location.abovebar, f_a(cBrand, 20), size = size.tiny, display = display.pane)
+
+// Trade bookkeeping for next-open fills: a new position shows at the bar where the position changes,
+// a closed trade at the bar where the closed-trade count rises (exact exit price and reason from the trade list).
+float pos     = strategy.position_size
+float posPrev = nz(strategy.position_size[1])
+bool  openNow  = pos != 0 and (posPrev == 0 or math.sign(pos) != math.sign(posPrev))
+int   nClosed  = strategy.closedtrades
+int   nPrev    = nz(nClosed[1])
+bool  closeNow = nClosed > nPrev
+
+float stopPrevBar = stopLvl[1]
+var float zEntry = na
+var float zStop  = na
+var int   zSide  = 0
+var int   zNo    = 0
+// Gradient span fixed once per trade (2.5 x ATR at entry): a range that changed bar by bar would show vertical seams.
+var float spanA = na
+var float spanB = na
+float eA = na, float pA = na, int sA = 0, float slA = na, bool wA = true
+float eB = na, float pB = na, int sB = 0, float slB = na, bool wB = true
+// Zone colour = the result the Strategy Tester shows: green while the trade is in profit, red while it is in a loss
+// (open profit at this bar's close; on the exit bar the closed trade's profit after commission and slippage).
+float closedPnl = 0.0
+if closeNow
+    for k = nPrev to nClosed - 1
+        closedPnl += strategy.closedtrades.profit(k)
+bool openWin = nz(strategy.openprofit) >= 0
+
+// 1) a trade closed inside this bar: the zone and the stop line end at the exact exit price
+if closeNow and zSide != 0
+    float xPx = strategy.closedtrades.exit_price(nPrev)
+    bool ended = pos == 0 or math.sign(pos) != zSide
+    if zNo % 2 == 0
+        eA := zEntry, pA := xPx, sA := zSide, slA := zStop, wA := closedPnl >= 0
+    else
+        eB := zEntry, pB := xPx, sB := zSide, slB := zStop, wB := closedPnl >= 0
+    if ended
+        zSide := 0
+// 2) a position opened at this bar's open
+if openNow
+    zNo    += 1
+    zEntry := strategy.position_avg_price
+    zSide  := int(math.sign(pos))
+    zStop  := stopLvl
+    if zNo % 2 == 0
+        spanA := 2.5 * atr
+    else
+        spanB := 2.5 * atr
+// 3) the open trade on this bar
+if zSide != 0 and pos == 0
+    zSide := 0
+if zSide != 0
+    zStop := isRaw ? na : nz(stopPrevBar, stopLvl)
+    if zNo % 2 == 0
+        eA := zEntry, pA := close, sA := zSide, slA := zStop, wA := openWin
+    else
+        eB := zEntry, pB := close, sB := zSide, slB := zStop, wB := openWin
+
+// 4) one tag per exit bar: what closed the trade and the result after commission and slippage.
+// A regime exit carries the name of the regime that ended the trade. A reversal has no such comment: it shows as "Flip".
+f_reason(string c) => c == "" or c == "Long" or c == "Short" ? "Flip" : c
+// A trade can open at this bar's open and hit its stop inside the same bar: the position is flat at both
+// closes, so it is found in the trade list (entry bar = this bar) and gets its entry mark here.
+int sameBarDir = 0
+if closeNow
+    string txt = ""
+    string tip = ""
+    int    lastDir = 0
+    for k = nPrev to nClosed - 1
+        float pct = strategy.closedtrades.profit_percent(k)
+        string why = f_reason(strategy.closedtrades.exit_comment(k))
+        lastDir := strategy.closedtrades.size(k) > 0 ? 1 : -1
+        if strategy.closedtrades.entry_bar_index(k) == bar_index
+            sameBarDir := lastDir
+        string line1 = why + " " + (pct >= 0 ? "+" : "") + str.tostring(pct, "0.0") + "%"
+        if not str.contains(txt, line1)
+            txt += (txt == "" ? "" : "\n") + line1
+        float days = (strategy.closedtrades.exit_time(k) - strategy.closedtrades.entry_time(k)) / 86400000.0
+        tip += (tip == "" ? "" : "\n\n") + (lastDir > 0 ? "Long" : "Short") + " closed by " + why + "\nEntry  " + str.tostring(strategy.closedtrades.entry_price(k), format.mintick) + "\nExit   " + str.tostring(strategy.closedtrades.exit_price(k), format.mintick) + "\nResult " + (pct >= 0 ? "+" : "") + str.tostring(pct, "#.##") + " % (commission and slippage included)\nHeld   " + str.tostring(days, "#.#") + " days"
+    float lastPct = strategy.closedtrades.profit_percent(nClosed - 1)
+    // The tag sits on the far side of the trade (above a long, below a short), clear of the candles.
+    if showTags
+        bool up = lastDir > 0
+        label.new(bar_index, up ? high + 1.2 * atr : low - 1.2 * atr, txt, yloc = yloc.price, style = up ? label.style_label_down : label.style_label_up, color = f_a(lastPct >= 0 ? cUp : cDown, 10), textcolor = color.white, size = size.small, tooltip = tip)
+
+// Plots, tables and labels sit in front of the candles (behind_chart = false), so the panel and the tags are never
+// covered. The zones are kept light so the candles stay crisp through them; green and red use the same strength.
+int ZONE_MAX = isDark ? 72 : 74
+int ZONE_MIN = 88
+f_zone(float e, float p, bool win, float span) =>
+    color hue    = win ? cUp : cDown
+    color strong = f_a(hue, ZONE_MAX)
+    color faint  = f_a(hue, ZONE_MIN)
+    bool  above  = p >= e
+    float top    = above ? e + span : e
+    float bot    = above ? e : e - span
+    [top, bot, above ? strong : faint, above ? faint : strong]
+[tvA, bvA, tcA, bcA] = f_zone(eA, pA, wA, spanA)
+[tvB, bvB, tcB, bcB] = f_zone(eB, pB, wB, spanB)
+color entryLine = f_a(cFg, 60)
+peA = plot(eA, "Entry level A", color = entryLine, linewidth = 1, style = plot.style_linebr, display = display.pane, editable = false)
+ppA = plot(pA, "Zone A", color = na, style = plot.style_linebr, display = display.pane, editable = false)
+peB = plot(eB, "Entry level B", color = entryLine, linewidth = 1, style = plot.style_linebr, display = display.pane, editable = false)
+ppB = plot(pB, "Zone B", color = na, style = plot.style_linebr, display = display.pane, editable = false)
+fill(peA, ppA, tvA, bvA, tcA, bcA, "Trade zone 1")
+fill(peB, ppB, tvB, bvB, tcB, bcB, "Trade zone 2")
+
+// The stop of every trade (red), from the entry bar to the exit bar (two alternating sets so neighbouring trades
+// never join).
+color stopCol = f_a(cDown, 25)
+plot(showLevels ? slA : na, "Stop line A", color = stopCol, linewidth = 1, style = plot.style_linebr, display = display.pane)
+plot(showLevels ? slB : na, "Stop line B", color = stopCol, linewidth = 1, style = plot.style_linebr, display = display.pane)
+
+// Entry marks: a small triangle below the bar = long, above = short.
+plotshape((openNow and pos > 0) or sameBarDir > 0, "Long entry", shape.triangleup, location.belowbar, cUp, size = size.small, display = display.pane)
+plotshape((openNow and pos < 0) or sameBarDir < 0, "Short entry", shape.triangledown, location.abovebar, cDown, size = size.small, display = display.pane)
+
+// ─────────── MONTHLY RETURNS (equity based, the same figures the Strategy Tester uses) ───────────
+var float mStartEq = strategy.initial_capital
+var float yStartEq = strategy.initial_capital
+var array<int>   mKey = array.new<int>()     // year * 100 + month
+var array<float> mRet = array.new<float>()
+var array<int>   yKey = array.new<int>()
+var array<float> yRet = array.new<float>()
+var int firstTradeYM = na
+if na(firstTradeYM) and strategy.position_size != 0
+    firstTradeYM := year * 100 + month
+bool newMonth = month != month[1] and bar_index > 0
+bool newYear  = year != year[1] and bar_index > 0
+float eqPrevClose = nz(strategy.equity[1], strategy.initial_capital)
+if newMonth
+    array.push(mKey, year[1] * 100 + month[1])
+    array.push(mRet, eqPrevClose / mStartEq - 1)
+    mStartEq := eqPrevClose
+if newYear
+    array.push(yKey, year[1])
+    array.push(yRet, eqPrevClose / yStartEq - 1)
+    yStartEq := eqPrevClose
+
+// ─────────── PANEL AND TABLE (drawn on the last bars only) ───────────
+var float eqPeak = strategy.initial_capital
+eqPeak := math.max(eqPeak, strategy.equity)
+float ddNow = eqPeak > 0 ? (eqPeak - strategy.equity) / eqPeak * 100 : 0.0
+float ddMax = math.max(strategy.max_drawdown_percent, ddNow)   // same basis as the Strategy Tester
+
+var table stT = na
+var table gT  = na
+bool lastRun = barstate.islastconfirmedhistory or bar_index >= last_bar_index - 1
+color pMute = f_a(cFg, 50)
+float COLW  = 0.9
+f_padRow(int r) =>
+    table.cell(stT, 0, r, "", text_size = size.tiny, width = 0.5)
+    for i = 1 to 12
+        table.cell(stT, i, r, "", text_size = size.tiny, width = COLW)
+    table.cell(stT, 13, r, "", text_size = size.tiny, width = 0.5)
+f_row(int r, string lab, string val, color c) =>
+    table.cell(stT, 1, r, lab, text_color = pMute, text_size = size.small, text_halign = text.align_left)
+    table.merge_cells(stT, 1, r, 5, r)
+    table.cell(stT, 6, r, val, text_color = c, text_size = size.small, text_halign = text.align_right)
+    table.merge_cells(stT, 6, r, 12, r)
+f_note(int r, string t, color c) =>
+    table.cell(stT, 1, r, t, text_color = c, text_size = size.small, text_halign = text.align_left)
+    table.merge_cells(stT, 1, r, 12, r)
+// cell colour: mint for gains, rose for losses, stronger with size (log scale)
+f_heat(float v, float maxAbs) =>
+    float frac = maxAbs <= 0 ? 0.0 : math.min(math.log10(math.abs(v) * 100 + 1) / math.log10(maxAbs * 100 + 1), 1.0)
+    f_a(v >= 0 ? cUp : cDown, int(88 - frac * 56))
+f_gcell(int c, int r, float v, float mx) =>
+    bool flat = math.abs(v) < 0.00005
+    table.cell(gT, c, r, flat ? "–" : str.tostring(v * 100, "0.0"), bgcolor = flat ? na : f_heat(v, mx), text_color = flat ? f_a(cFg, 65) : cFg, text_size = size.tiny)
+
+if lastRun
+    table.delete(stT)
+    table.delete(gT)
+    float net = strategy.netprofit / strategy.initial_capital * 100   // closed trades, as "Net profit" in the Strategy Tester
+    if showPanel
+        stT := table.new(panelPos == "Top left" ? position.top_left : panelPos == "Bottom left" ? position.bottom_left : position.top_right, 14, 20, bgcolor = cCard, frame_color = f_a(cFg, 86), frame_width = 1, border_width = 0)
+        bool  nonStd = not chart.is_standard
+        int   nTr    = strategy.closedtrades
+        float wr     = nTr > 0 ? strategy.wintrades / nTr * 100 : na
+        float pf     = strategy.grossloss > 0 ? strategy.grossprofit / strategy.grossloss : na
+        int r = 0
+        f_padRow(r)
+        r += 1
+        table.cell(stT, 1, r, "Regime Transition Map", text_color = cFg, text_size = size.normal, text_halign = text.align_left, text_formatting = text.format_bold)
+        table.merge_cells(stT, 1, r, 8, r)
+        string st = side > 0 ? "● Long" : side < 0 ? "● Short" : "● Flat"
+        table.cell(stT, 9, r, isRaw ? "● Raw signals" : st, text_color = nonStd ? cDown : isRaw ? pMute : side > 0 ? cUp : side < 0 ? cDown : pMute, text_size = size.small, text_halign = text.align_right)
+        table.merge_cells(stT, 9, r, 12, r)
+        r += 1
+        if nonStd
+            f_note(r, "Use standard candles: these prices are not tradable", cDown)
+            r += 1
+        if tinyOrders > 0
+            f_note(r, str.tostring(tinyOrders) + " signals too small for one unit of this symbol", cDown)
+            r += 1
+        table.cell(stT, 1, r, (net >= 0 ? "+" : "") + str.tostring(net, "#,##0.0") + " %", text_color = net >= 0 ? cUp : cDown, text_size = size.huge, text_halign = text.align_left, text_formatting = text.format_bold)
+        table.merge_cells(stT, 1, r, 12, r)
+        r += 1
+        f_note(r, "net profit · " + str.tostring(riskPct, "#.#") + " % risk per trade", pMute)
+        r += 1
+        f_padRow(r)
+        r += 1
+        f_row(r, "Trades · win rate", str.tostring(nTr) + " · " + (na(wr) ? "n/a" : str.tostring(wr, "#") + " %"), cFg)
+        r += 1
+        f_row(r, "Profit factor", na(pf) ? "n/a" : str.tostring(pf, "0.00"), cFg)
+        r += 1
+        f_row(r, "Regime", f_regName(reg) + (na(reg) ? "" : " · " + str.tostring(regAge)), na(reg) or reg == 0 ? cFg : color.new(f_regCol(reg), 0))
+        r += 1
+        f_row(r, "Vol · eff · gap rank", na(reg) ? "n/a" : str.tostring(rkVol, "0") + " · " + str.tostring(rkEff, "0") + " · " + str.tostring(rkGap, "0"), cFg)
+        r += 1
+        bool ddNew = ddNow > 0 and ddNow >= ddMax
+        f_row(r, "Drawdown", str.tostring(ddNow, "0.0") + " % / " + str.tostring(ddMax, "0.0") + " % max", ddNew ? cDown : cFg)
+        r += 1
+        int k = ddMax > 0 ? int(math.round(math.min(ddNow / ddMax, 1.0) * 12)) : 0
+        for i = 1 to 12
+            table.cell(stT, i, r, "", bgcolor = i <= k ? (ddNew ? cDown : cBrand) : f_a(cFg, 88), text_size = size.tiny, width = COLW, height = 0.5)
+        r += 1
+        f_padRow(r)
+    if showTable and not na(firstTradeYM)
+        // last 6 years, starting with the first month that had a position; the running month and year come from equity now
+        int yNow = year
+        int y0   = math.max(int(firstTradeYM / 100), yNow - 5)
+        int nY   = yNow - y0 + 1
+        float curM = strategy.equity / mStartEq - 1
+        float curY = strategy.equity / yStartEq - 1
+        float maxM = math.abs(curM)
+        if array.size(mRet) > 0
+            maxM := math.max(maxM, math.max(array.max(mRet), -array.min(mRet)))
+        float maxY = math.abs(curY)
+        if array.size(yRet) > 0
+            maxY := math.max(maxY, math.max(array.max(yRet), -array.min(yRet)))
+        gT := table.new(position.bottom_right, 14, nY + 2, bgcolor = cCard, frame_color = cCard, frame_width = 4, border_color = cCard, border_width = 1)
+        table.cell(gT, 0, 0, "Monthly returns %", text_color = f_a(cFg, 35), text_size = size.tiny, text_halign = text.align_left)
+        table.merge_cells(gT, 0, 0, 13, 0)
+        array<string> hdr = array.from("", "J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D", "Year")
+        for i = 0 to 13
+            table.cell(gT, i, 1, array.get(hdr, i), text_color = f_a(cFg, 45), text_size = size.tiny)
+        for y = y0 to yNow
+            table.cell(gT, 0, y - y0 + 2, str.tostring(y), text_color = f_a(cFg, 45), text_size = size.tiny)
+            for m = 1 to 12
+                table.cell(gT, m, y - y0 + 2, "", text_size = size.tiny)
+            table.cell(gT, 13, y - y0 + 2, "", text_size = size.tiny)
+        if array.size(mKey) > 0
+            for j = 0 to array.size(mKey) - 1
+                int key = array.get(mKey, j)
+                int yy  = int(key / 100)
+                if yy >= y0 and key >= firstTradeYM
+                    f_gcell(key % 100, yy - y0 + 2, array.get(mRet, j), maxM)
+        if array.size(yKey) > 0
+            for j = 0 to array.size(yKey) - 1
+                int yy = array.get(yKey, j)
+                if yy >= y0 and yy * 100 + 12 >= firstTradeYM
+                    f_gcell(13, yy - y0 + 2, array.get(yRet, j), maxY)
+        f_gcell(month, nY + 1, curM, maxM)
+        f_gcell(13, nY + 1, curY, maxY)

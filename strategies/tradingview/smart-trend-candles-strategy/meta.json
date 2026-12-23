@@ -1,0 +1,22 @@
+{
+  "slug": "smart-trend-candles-strategy",
+  "title": "Smart Trend Candles Strategy [tradewsamet X PineIndicators]",
+  "author": "PineIndicators",
+  "author_url": "/u/PineIndicators/",
+  "url": "https://www.tradingview.com/script/30IluTI7-Smart-Trend-Candles-Strategy-tradewsamet-X-PineIndicators/",
+  "canonical_chart_url": "/script/30IluTI7-Smart-Trend-Candles-Strategy-tradewsamet-X-PineIndicators/",
+  "script_id_part": "PUB;85dfec1fec924d56bec298fc81d6488e",
+  "script_type": "strategy",
+  "source_file": "smart-trend-candles-strategy.pine",
+  "source_sha256": "aef2739e4c0e9c82801d06b339c8b736826b00693ee40bc980a1316999a3d396",
+  "source_bytes": 32430,
+  "source_lines": 492,
+  "script_access": "open_no_auth",
+  "last_version_maj": "1.0",
+  "created": "2026-12-19T09:41:02.551799Z",
+  "fetched_at_utc": "2026-12-22T15:38:45.521786Z",
+  "license": "TradingView public script; no license field in page metadata; TradingView Terms of Use apply",
+  "script_terms": "",
+  "description": "A strategy version of Smart Trend Candles by tradewsamet. Full credit for the original indicator goes to tradewsamet. This is our own code for the same trend engine, built to test one question: if you buy when the trend flips up and sell when it flips back down, does that make money after costs?\n\nShort answer: yes on 4-hour Bitcoin and Ethereum, long only, with a stop at the invalidation level and 1 % risk per trade. The 1-hour chart and the short side lost. About six out of ten trades lose; a few long trends pay for the rest.\n\n[b]What the original measures[/b]\nSmart Trend Candles, an alternative to Heikin Ashi, keeps a trend's colour until a close moves a set distance from the trend's extreme. The distance is measured in ATR and adapts: a trend that survived deep pullbacks gets more room. The original also tightens it after an early warning from a reversal-evidence score.\n\n[b]How it works, bar by bar[/b]\n1. Extreme: in an uptrend every new high becomes the trend extreme (in a downtrend every new low).\n2. Memory: at each new extreme, the pullback before it is measured in ATR. The trend remembers its deepest pullback, shrunk by 0.85 at every new extreme.\n3. Flip distance: 1.2 times that memory, held inside the Sensitivity range. Balanced, the default, keeps it between 3.39 and 3.89 ATR.\n4. Flip: a bar closes at least that distance below the extreme (above it in a downtrend). The new trend starts at the far end of the counter move.\n5. Invalidation line: the extreme minus the flip distance, the price a close must reach to flip the trend.\nThe script calculates once per bar close, not on every tick and not after fills; orders fill at the next bar's open. No look-ahead.\n\n[b]Turning flips into trades[/b]\n- [b]Entry:[/b] buy at the next open after the trend flips up.\n- [b]Stop:[/b] the invalidation level of the flip bar, at least 0.5 ATR away. It does not move.\n- [b]Exit:[/b] the next flip down. No profit target.\n- [b]Size:[/b] 1 % of equity at risk at the stop, capped at 9",
+  "status": "fetched"
+}

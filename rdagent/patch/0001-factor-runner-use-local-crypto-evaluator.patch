@@ -1,0 +1,57 @@
+# WHAT: rdagent/scenarios/qlib/developer/factor_runner.py
+#   `QlibFactorRunner.develop` gains an early exit that hands the experiment
+#   to `yuka_rdagent.bridge.evaluate_experiment` when `YUKA_RDAGENT_EVAL` is
+#   set.  Everything else in the file is untouched.
+#
+# WHY: the stock runner measures the factor by handing it to qlib inside the
+#   qlib docker image (`conf_combined_factors.yaml` + `qrun`) and reads the
+#   metrics out of an mlflow recorder.  That needs (a) the qlib *binary*
+#   dataset, (b) a multi-GB docker image, (c) torch, and (d) the daily
+#   `daily_pv_*.h5` layout.  None of that exists in this environment and
+#   none of it would measure the factor the way this project measures a
+#   strategy (positions formed at bar t, filled at bar t+1's open, fee +
+#   slippage, purged IS/OOS split).
+#   The bridge measures the factor with the project's own harness
+#   (`src/yuka/backtest.py`) and returns the *same* metric names the
+#   feedback summarizer hard-codes
+#   (rdagent/scenarios/qlib/developer/feedback.py::IMPORTANT_METRICS), so the
+#   rest of the loop (feedback -> next hypothesis) is unchanged.
+#   The patch is INERT unless YUKA_RDAGENT_EVAL is exported.
+#
+# HOW TO APPLY:
+#   cd <rd-agent clone>   # microsoft/RD-Agent @ v1.0.0 (484776c)
+#   git apply /path/to/yukaCTA/rdagent/patch/0001-factor-runner-use-local-crypto-evaluator.patch
+#
+# REQUIRES: `yuka_rdagent` importable (PYTHONPATH=<repo>/rdagent/src) and
+#   numpy/pandas/scipy/pyarrow/tables available in the runtime interpreter.
+diff --git a/rdagent/scenarios/qlib/developer/factor_runner.py b/rdagent/scenarios/qlib/developer/factor_runner.py
+index c6b58d3..5bb1912 100644
+--- a/rdagent/scenarios/qlib/developer/factor_runner.py
++++ b/rdagent/scenarios/qlib/developer/factor_runner.py
+@@ -1,3 +1,4 @@
++import os
+ from pathlib import Path
+ 
+ import pandas as pd
+@@ -65,7 +66,21 @@ class QlibFactorRunner(CachedRunner[QlibFactorExperiment]):
+         """
+         Generate the experiment by processing and combining factor data,
+         then passing the combined data to Docker for backtest results.
++
++        yukaCTA crypto bridge
++        ---------------------
++        The stock path measures the factor with qlib inside the qlib docker
++        image: it needs the qlib *binary* dataset, a multi-GB image and
++        torch, none of which exist in this environment.  When
++        ``YUKA_RDAGENT_EVAL`` is enabled the factor is instead measured with
++        the project's own harness (``src/yuka/backtest.py``) through
++        ``yuka_rdagent.bridge.evaluate_experiment``, which returns the same
++        metric names (so the feedback summarizer keeps working) plus the
++        project's 1h aliases.  The patch is inert unless the env var is set.
+         """
++        if os.environ.get("YUKA_RDAGENT_EVAL", "").strip().lower() not in ("", "0", "false", "no"):
++            from yuka_rdagent.bridge import evaluate_experiment
++            return evaluate_experiment(self, exp)
+         if exp.based_experiments and exp.based_experiments[-1].result is None:
+             logger.info(f"Baseline experiment execution ...")
+             exp.based_experiments[-1] = self.develop(exp.based_experiments[-1])

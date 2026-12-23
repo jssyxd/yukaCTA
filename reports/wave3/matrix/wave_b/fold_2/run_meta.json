@@ -1,0 +1,18 @@
+{
+  "start": "2025-10-23T05:00:00Z",
+  "end": "2025-11-22T04:00:00Z",
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "timeframes": [
+    "4h"
+  ],
+  "strategies": [
+    "btc-4h-volume-breakout-momentum-atr-trail",
+    "btc-mean-reversion-rsi-bollinger",
+    "market-regime-transition-map-strategy"
+  ],
+  "n_slices": 6,
+  "n_ok": 6
+}

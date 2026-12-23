@@ -1,0 +1,17 @@
+{
+  "slug": "btc-volatility-aligned-momentum-engine",
+  "title": "BTC Volatility Aligned Momentum Engine",
+  "author": "exlux",
+  "author_url": "/u/exlux/",
+  "url": "https://www.tradingview.com/script/K0LVfw5K-BTC-Volatility-Aligned-Momentum-Engine/",
+  "canonical_chart_url": "/script/K0LVfw5K-BTC-Volatility-Aligned-Momentum-Engine/",
+  "script_id_part": "PUB;03fab9ee22e54af884be036d57519504",
+  "script_type": "strategy",
+  "source_file": null,
+  "fetched_at_utc": "2026-12-22T15:20:49.438656Z",
+  "license": "TradingView public page; source not accessible without authorization",
+  "script_terms": "",
+  "description": "[b]Title[/b]\nBTC Volatility Aligned Momentum Engine\n\n[b]Version and compatibility[/b]\n[list]\n[*]Pine Script v6\n[*]All request.security calls use lookahead off\n[*]Strategy execution uses standard candles only\n[*]Signals can update intrabar and settle on close. For conservative workflows, evaluate on bar close\n[/list]\n\n[b]Summary in one paragraph[/b]\nBTC Volatility Aligned Momentum Engine is a daily first strategy built for liquid crypto, with BTC in mind. It only participates when three independent layers agree: directional state, structural location, and momentum phase. The novelty is not a random stack of indicators, it is a small decision engine that treats momentum as a regime variable and volatility as the unit of risk, so stops and targets scale with the market rather than staying static. \n\n[b]Scope and intent[/b]\n[list]\n[*][b]Markets.[/b] Liquid crypto pairs, then liquid indices and FX as secondary use\n[*][b]Timeframes.[/b] Intraday through daily. Defaults are tuned for BTC 1D behavior and weekly volatility scaling\n[*][b]Purpose.[/b] Filter low quality participation by requiring alignment of state, structure, and phase instead of reacting to one signal\n[*][b]Limits.[/b] This is a strategy. Orders are simulated on standard candles only\n[/list]\n\n[b]Originality and usefulness[/b]\nThis is designed as a compact regime filter, not a mashup. Each component solves a different failure mode and the entry requires agreement, not majority voting.\n[list]\n[*][b]Unique concept or fusion.[/b] A three layer gate that separates direction from structure and then confirms with momentum phase, while risk is expressed in weekly ATR units\n[*][b]What failure mode it addresses.[/b] Trend filters often enter during late stage drift or chop. Here, the histogram slope is treated as a phase constraint, meaning entries are biased toward continuation when momentum is still improving in the chosen direction\n[*][b]Testability.[/b] Inputs map directly to the decision layers, so you can stress ",
+  "status": "unavailable",
+  "error": "fetch failed for https://pine-facade.tradingview.com/pine-facade/get/PUB;03fab9ee22e54af884be036d57519504/last: Remote end closed connection without response"
+}

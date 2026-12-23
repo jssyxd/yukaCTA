@@ -1,0 +1,67 @@
+{
+  "_comment": [
+    "Scenario configuration for the RD-Agent (qlib) factor loop on yukaCTA crypto data.",
+    "Every path can be overridden by the environment: RDAGENT_DATA_ROOT, RDAGENT_SYMBOL,",
+    "RDAGENT_TIMEFRAME, RDAGENT_RUN_DIR, RDAGENT_SCENARIO_CONFIG."
+  ],
+
+  "data_root": "/home/da/桌面/iflow/yukaCTA/data",
+  "lake_dir": "/home/da/桌面/iflow/database/03_governed_lake/v2_parquet_lake/crypto/bybit_perpetuals",
+  "aux_dir": "/home/da/桌面/iflow/yukaCTA/data/_raw",
+  "symbol": "BTCUSDT",
+  "timeframe": "1h",
+  "end": "2025-12-19T23:00:00Z",
+  "train_start": "2022-01-01",
+  "train_end": "2025-06-30",
+  "valid_start": "2025-07-01",
+  "valid_end": "2025-09-30",
+  "test_start": "2025-10-01",
+  "test_end": "2025-12-19",
+
+  "feature_cfg": {
+    "pid_mode": "marginalize",
+    "ready_min_bars": 80,
+    "seasonal": true,
+    "f57_mode": "month_end"
+  },
+
+  "split": {
+    "ratio": 0.7,
+    "purge_bars": 24,
+    "embargo_bars": 24,
+    "n_subwindows": 8
+  },
+
+  "costs": {
+    "fee_bps": 5.0,
+    "slippage_bps": 2.0
+  },
+
+  "signal": {
+    "mode": "sign",
+    "z_window": null,
+    "quantile": 0.2
+  },
+
+  "metric": {
+    "primary": "1h.net.sharpe",
+    "min_improvement": 0.05
+  },
+
+  "factor_data_folder": "/home/da/.cache/rdagent/factor_data",
+  "factor_data_folder_debug": "/home/da/.cache/rdagent/factor_data_debug",
+
+  "llm": {
+    "_comment": "OpenAI-compatible endpoint. api_key_env names a provider in ~/.pi/agent/auth.json so no key is stored in the repo.",
+    "model": "openai/deepseek-flash",
+    "api_base": "https://api.deepseek.com",
+    "api_key_env": "DEEPSEEK_API_KEY",
+    "temperature": 0.5,
+    "max_tokens": 4096
+  },
+
+  "loop": {
+    "n_iterations": 3,
+    "hypothesis_per_round": 1
+  }
+}

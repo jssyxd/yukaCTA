@@ -1,0 +1,43 @@
+{
+  "_comment": [
+    "AlphaGPT factor-mining configuration for the yukaCTA crypto project.",
+    "Consumed by alphagpt/mine_loop.py (via alphagpt/fitness.py::load_config).",
+    "Every key here overrides the matching default in alphagpt/fitness.py::DEFAULT_CONFIG."
+  ],
+  "symbol": "BTCUSDT",
+  "timeframe": "1h",
+  "data_dir": null,
+  "split": {
+    "train_ratio": 0.60,
+    "valid_ratio": 0.20,
+    "test_ratio": 0.20,
+    "purge_bars": 24,
+    "embargo_bars": 24
+  },
+  "costs": {
+    "fee_bps": 5.0,
+    "slippage_bps": 2.0
+  },
+  "signal": {
+    "z_window": 96,
+    "min_periods": 96,
+    "deadband": 0.5,
+    "hysteresis": true,
+    "smooth_window": 4
+  },
+  "fitness": {
+    "min_sign_flips": 30,
+    "max_turnover_per_bar": 0.5
+  },
+  "max_nodes": 12,
+  "loop": {
+    "iterations": 5,
+    "proposals_per_iteration": 6,
+    "temperature": 0.9
+  },
+  "llm": {
+    "provider": "minimax-cn",
+    "model": "MiniMax-M3.1-Flash",
+    "timeout_s": 240
+  }
+}

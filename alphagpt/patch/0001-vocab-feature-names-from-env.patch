@@ -1,0 +1,72 @@
+# PATCH 0001 - take the base feature set from the environment
+#
+# WHAT:
+#   model_core/vocab.py hard-codes six Solana-memecoin features
+#   (RET, LIQ_SCORE, PRESSURE, FOMO, DEV, LOG_VOL) that only make sense for
+#   the upstream PostgreSQL liquidity/FDV schema.
+#
+# WHY:
+#   This project mines factors over the *ported yukaCTA feature layer*
+#   (F0..F59, see src/yuka/features.py).  Reading the feature names from
+#   ALPHAGPT_FEATURE_NAMES lets the same upstream code serve both feature
+#   sets: operator_offset is derived from feature_count, so the operator
+#   token ids shift automatically and no other file needs to know the count.
+#
+# HOW TO APPLY:
+#   git clone https://github.com/imbue-bit/AlphaGPT && cd AlphaGPT
+#   git apply -p1 /path/to/alphagpt/patch/0001-vocab-feature-names-from-env.patch
+#
+# NOTES:
+#   With ALPHAGPT_FEATURE_NAMES unset the patch is a no-op: the upstream
+#   defaults are kept.
+
+--- a/model_core/vocab.py
++++ b/model_core/vocab.py
+@@ -1,9 +1,37 @@
++"""AlphaGPT formula vocabulary.
++
++The upstream file hard-codes six Solana-memecoin features (``RET``,
++``LIQ_SCORE``, ``PRESSURE``, ``FOMO``, ``DEV``, ``LOG_VOL``) that only make
++sense for the upstream PostgreSQL liquidity/FDV schema.
++
++For the yukaCTA crypto project we inject the **ported feature layer**
++(F0..F59) instead, so that AlphaGPT mines factors over the same feature
++space the rest of the project uses.  The names are taken from the
++``ALPHAGPT_FEATURE_NAMES`` environment variable (comma separated); when it is
++unset the upstream defaults are kept, so the patch is a no-op for the
++upstream use case.
++
++Because ``operator_offset`` is derived from ``feature_count``, the operator
++token ids shift automatically when the feature set changes -- no other file
++needs to know the feature count.
++"""
++
++import os
+ from dataclasses import dataclass
+ 
+ from .ops import OPS_CONFIG
+ 
+ 
+-FEATURE_NAMES = (
++def _feature_names_from_env():
++    raw = os.environ.get("ALPHAGPT_FEATURE_NAMES", "").strip()
++    if not raw:
++        return None
++    names = tuple(part.strip() for part in raw.split(",") if part.strip())
++    return names or None
++
++
++#: Upstream defaults, kept for backwards compatibility.
++DEFAULT_FEATURE_NAMES = (
+     "RET",
+     "LIQ_SCORE",
+     "PRESSURE",
+@@ -12,6 +40,8 @@
+     "LOG_VOL",
+ )
+ 
++FEATURE_NAMES = _feature_names_from_env() or DEFAULT_FEATURE_NAMES
++
+ 
+ @dataclass(frozen=True)
+ class FormulaVocab:

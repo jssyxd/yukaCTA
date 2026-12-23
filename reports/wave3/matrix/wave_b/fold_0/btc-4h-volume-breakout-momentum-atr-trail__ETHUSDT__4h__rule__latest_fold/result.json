@@ -1,0 +1,187 @@
+{
+  "cost_model": {
+    "fee_bps_one_way": 5.5,
+    "label": "bybit_baseline",
+    "one_way_bps": 7.5,
+    "slippage_bps_one_way": 2.0
+  },
+  "fold": "latest_fold",
+  "funding_bars": 90,
+  "funding_events_in_file": 6760,
+  "funding_rate_sum": 0.00705151,
+  "n_bars": 180,
+  "nautilus": {
+    "available": true,
+    "bar_timing": {
+      "first_ts_event_ms": 1677182400000,
+      "first_ts_init_ms": 1677196800000,
+      "last_ts_init_ms": 1679774400000,
+      "step_ms": 14400000
+    },
+    "bar_type": "ETHUSDT-PERP.BYBIT-4-HOUR-LAST-EXTERNAL",
+    "fills": [
+      {
+        "commission_usdt": 75.0,
+        "notional": 100000.000000368,
+        "order_type": "1",
+        "price": 1436.76,
+        "qty": 69.6010468,
+        "side": "SELL",
+        "ts_event_ms": 1678406400000,
+        "ts_init_ms": 1678406400000
+      },
+      {
+        "commission_usdt": 76.10926668,
+        "notional": 101479.02224486801,
+        "order_type": "1",
+        "price": 1458.01,
+        "qty": 69.6010468,
+        "side": "BUY",
+        "ts_event_ms": 1678507200000,
+        "ts_init_ms": 1678507200000
+      },
+      {
+        "commission_usdt": 73.77740136,
+        "notional": 98369.868482352,
+        "order_type": "1",
+        "price": 1578.87,
+        "qty": 62.3039696,
+        "side": "BUY",
+        "ts_event_ms": 1678665600000,
+        "ts_init_ms": 1678665600000
+      },
+      {
+        "commission_usdt": 78.50814177,
+        "notional": 104677.522364656,
+        "order_type": "1",
+        "price": 1680.11,
+        "qty": 62.3039696,
+        "side": "SELL",
+        "ts_event_ms": 1678881600000,
+        "ts_init_ms": 1678881600000
+      },
+      {
+        "commission_usdt": 78.39392762,
+        "notional": 104525.2368246528,
+        "order_type": "1",
+        "price": 1820.16,
+        "qty": 57.42640033,
+        "side": "BUY",
+        "ts_event_ms": 1679601600000,
+        "ts_init_ms": 1679601600000
+      },
+      {
+        "commission_usdt": 75.15723213,
+        "notional": 100209.6428398533,
+        "order_type": "1",
+        "price": 1745.01,
+        "qty": 57.42640033,
+        "side": "SELL",
+        "ts_event_ms": 1679659200000,
+        "ts_init_ms": 1679659200000
+      }
+    ],
+    "instrument_id": "ETHUSDT-PERP.BYBIT",
+    "metrics": {
+      "ann_vol": 0.7133496087618321,
+      "avg_turnover": 0.03351276356829869,
+      "bars_seen": 180,
+      "cagr": 0.0013454007338049578,
+      "calmar": 0.014506360333584866,
+      "commission_total_usdt": 456.94596956000004,
+      "engine": "nautilus_trader",
+      "exposure": 0.14369596880885055,
+      "fee_cost_usdt": 335.09371101066665,
+      "fill_notional_total": 6.032297442293763,
+      "funding_cost_return": 0.0004947653901287096,
+      "funding_cost_usdt": 53.328981250979844,
+      "funding_updates_seen": 90,
+      "gross_sharpe": null,
+      "hit_rate": 0.4482758620689655,
+      "max_drawdown": -0.09274557524192406,
+      "n_bars": 180,
+      "n_trades": 6,
+      "net_expectancy_return": 4.6045036483644e-06,
+      "net_expectancy_usdt": 0.4604503648370155,
+      "pnl_usdt": 2.762702189022093,
+      "profit_factor": 1.029044737411049,
+      "sharpe": 0.35237803208162427,
+      "slippage_cost_usdt": 121.85225854933338,
+      "sortino": 0.5731256312325989,
+      "total_return": 2.76270218901864e-05,
+      "trade_cost_usdt": 456.94596956000004,
+      "turnover_total": 6.032297442293764
+    },
+    "recorded_bars": 180
+  },
+  "path": "ml_direct",
+  "reconciliation": {
+    "full_strategy": {
+      "diffs": {
+        "funding_cost_abs": 7.855390128709528e-06,
+        "n_trades_abs": 0,
+        "net_return_abs": 0.0012935942715703863,
+        "sharpe_abs": 0.08603279321162038,
+        "turnover_rel": 0.005382907048960679
+      },
+      "passed": false,
+      "residual_explanation": "Legacy engine holds a continuous position fraction of equity and charges proportional cost; Nautilus holds a quantized base-asset quantity that drifts with price between target changes and executes at the synthetic top-of-book (close[t] == open[t+1] on continuous Bybit bars). Funding is not native to the Nautilus account and is applied by the shared event-driven ledger.",
+      "tolerance": {
+        "funding_cost_abs": 0.005,
+        "n_trades_abs": 0,
+        "net_return_abs": 0.005,
+        "sharpe_abs": 0.05,
+        "turnover_rel": 0.05
+      },
+      "violations": [
+        "sharpe_abs"
+      ]
+    },
+    "passed": false,
+    "unit_tape": {
+      "commission_diff_usdt": 7.56256213207962e-09,
+      "fee_plus_slippage_expected_usdt": 456.9459695675626,
+      "fee_share_usdt": 335.09371101066665,
+      "funding_ledger_max_bar_diff": 0.0,
+      "funding_ledger_sum_diff": 0.0,
+      "nautilus_commission_usdt": 456.94596956000004,
+      "passed": true,
+      "slippage_share_usdt": 121.85225854933338,
+      "split_sum_diff_usdt": 0.0,
+      "tolerance": 1e-06
+    }
+  },
+  "reference": {
+    "ann_vol": 0.7169155850910294,
+    "avg_turnover": 0.03333333333333333,
+    "cagr": -0.05978756773055671,
+    "calmar": -0.6452474071653591,
+    "cost_model": "bybit_baseline",
+    "engine": "legacy_yuka_backtest",
+    "exposure": 0.14444444444444443,
+    "fee_cost_return": 0.0033000000000000004,
+    "fee_cost_usdt": 330.00000000000006,
+    "funding_cost_return": 0.00048691000000000007,
+    "funding_cost_usdt": 48.69100000000001,
+    "gross_sharpe": 0.6040581696138114,
+    "hit_rate": 0.4482758620689655,
+    "max_drawdown": -0.09265836184171572,
+    "n_bars": 180,
+    "n_trades": 6,
+    "net_expectancy_return": -0.00021099454161336664,
+    "net_expectancy_usdt": -21.099454161337537,
+    "pnl_usdt": -126.59672496802523,
+    "profit_factor": 1.02182044624284,
+    "sharpe": 0.2663452388700039,
+    "slippage_cost_return": 0.0012000000000000001,
+    "slippage_cost_usdt": 120.00000000000001,
+    "sortino": 0.43092402893592935,
+    "total_return": -0.0012659672496802,
+    "trade_cost_usdt": 450.00000000000006
+  },
+  "sizing": "full",
+  "symbol": "ETHUSDT",
+  "timeframe": "4h",
+  "window_end_utc": "2023-03-25 20:00:00+00:00",
+  "window_start_utc": "2023-02-24 00:00:00+00:00"
+}

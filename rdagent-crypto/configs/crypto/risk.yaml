@@ -1,0 +1,88 @@
+# ==============================================================================
+# 成本 / 风控参数（研究阶段：回测与研究共用；先悲观，后校准）
+#
+# 重要：HIP-3 各 dex 的费率结构与 Hyperliquid 主网不同。
+#   HIP-3 部署方可在 0–300% 区间分成协议费，share>100% 时协议费同比例上调。
+#   → 绝不能沿用主网的 0.045%，必须逐 dex 实测后回填下面表里的 taker_fee_bps。
+# ==============================================================================
+
+costs:
+  # --- 现货/永续主流所（用于对照）---
+  binance_futures:
+    taker_fee_bps: 4.5          # 0.045%
+    maker_fee_bps: 1.8          # 0.018% (VIP0 返佣前)
+    slippage_bps: 2.0
+    funding_interval_hours: 8
+
+  okx_futures:
+    taker_fee_bps: 5.0
+    maker_fee_bps: 2.0
+    slippage_bps: 2.5
+    funding_interval_hours: 8
+
+  # --- HIP-3：默认按最坏情况给占位值，实测后回填 ---
+  hip3_default:
+    taker_fee_bps: 15.0         # 占位：主网 4.5bps × (1+最高分成) 的量级，务必实测
+    maker_fee_bps: 8.0
+    slippage_bps: 8.0           # 新 dex 流动性薄，滑点远大于主流所
+    funding_interval_hours: 1   # HIP-3 常见 1 小时结算，必须逐 dex 确认
+    note: "以 dex 为单位实测：POST /info {type:meta,dex:<name>} + 账户成交回报核对真实费率"
+
+  # --- 逐 dex 覆盖表（实测后填）---
+  per_dex:
+    xyz:  {taker_fee_bps: null, maker_fee_bps: null, slippage_bps: null}
+    cash: {taker_fee_bps: null, maker_fee_bps: null, slippage_bps: null}
+    flx:  {taker_fee_bps: null, maker_fee_bps: null, slippage_bps: null}
+    km:   {taker_fee_bps: null, maker_fee_bps: null, slippage_bps: null}
+    para: {taker_fee_bps: null, maker_fee_bps: null, slippage_bps: null}
+
+  # --- 冲击成本（按成交额占比线性惩罚）---
+  impact:
+    enabled: true
+    coefficient: 0.5           # 冲击 = coef * sqrt(参与率) * 10000 bps
+    max_participation_rate: 0.02   # 单根 bar 最多吃掉该标的成交额的 2%
+
+# ==============================================================================
+# 组合风控
+# ==============================================================================
+risk:
+  # 仓位
+  max_gross_leverage: 3.0
+  max_position_pct_per_symbol: 0.15    # 单标的 ≤ 15% 净值
+  max_per_dex_pct: 0.40                # 单 dex ≤ 40%（同 dex 标的流动性共享）
+  max_equity_pct_per_dex: 0.60         # 同 dex 内股票类合计 ≤ 60%（相关性高）
+  sector_map:                          # 粗粒度行业上限（按美股行业归并）
+    tech: 0.35
+    energy: 0.20
+    financial: 0.20
+    consumer: 0.15
+    commodity: 0.15
+    fx: 0.10
+
+  # 止损 / 熔断
+  stop_loss_pct: 0.05                  # 单笔 5%
+  daily_loss_limit_pct: 0.03           # 当日亏损 3% 停机
+  weekly_loss_limit_pct: 0.06
+  max_consecutive_losses: 4
+  kill_switch_drawdown_pct: 0.15       # 从净值高点回撤 15% 全面停机
+
+  # 持仓与结算（策略规则，回测即生效）
+  max_holding_hours: 24
+  avoid_funding_settlement_window: true   # 避开资金费结算时刻开仓
+  max_leverage_per_symbol: 5.0
+
+# ==============================================================================
+# 验收门槛（对齐教程第四章的目标值，按加密现实调整）
+# ==============================================================================
+acceptance:
+  min_sharpe: 1.5
+  max_drawdown: 0.08
+  max_turnover_annual: 20.0            # 加密日频可以很高，20 倍/年 = 日均 8%
+  min_ic: 0.03
+  min_coverage: 0.70
+  min_out_of_sample_days: 90           # 样本外至少 90 个交易日
+  robustness:
+    monte_carlo_paths: 1000
+    rolling_window_months: 6
+    require_positive_in_all_windows: true
+    max_window_sharpe_drop: 0.5        # 任一窗口夏普低于整体 50% → 判定过拟合

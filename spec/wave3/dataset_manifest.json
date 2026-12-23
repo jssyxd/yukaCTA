@@ -1,0 +1,180 @@
+{
+  "generated_at_utc": "2026-12-22T15:50:10Z",
+  "source": "bybit_v5_linear_governed_lake",
+  "exchange": "Bybit",
+  "category": "linear",
+  "lake_dir": "/home/da/桌面/iflow/database/03_governed_lake/v2_parquet_lake/crypto/bybit_perpetuals",
+  "aux_dir": "data/_raw",
+  "timestamp_semantics": "parquet timestamp = int64 UTC ms bar-open; loader index = bar-close (open + timeframe_ms), tz-aware UTC",
+  "timeframes": {
+    "1h": 3600000,
+    "4h": 14400000
+  },
+  "holdout_utc": {
+    "start": "2025-12-20T00:00:00Z",
+    "end": "2026-12-20T00:00:00Z",
+    "interval": "half-open [start, end)"
+  },
+  "symbols": {
+    "BTCUSDT": {
+      "1h": {
+        "path": "/home/da/桌面/iflow/database/03_governed_lake/v2_parquet_lake/crypto/bybit_perpetuals/BTCUSDT/1h/BTCUSDT_1h.parquet",
+        "rows": 43843,
+        "first_open_utc": "2021-12-21T20:00:00Z",
+        "last_open_utc": "2026-12-22T14:00:00Z",
+        "last_complete_close_utc": "2026-12-22T15:00:00Z",
+        "size_bytes": 2525165,
+        "sha256": "533770a388bbfe90ed2f5a04677aa9654071cad97cb66629687017f1a9441dbb"
+      },
+      "4h": {
+        "path": "/home/da/桌面/iflow/database/03_governed_lake/v2_parquet_lake/crypto/bybit_perpetuals/BTCUSDT/4h/BTCUSDT_4h.parquet",
+        "rows": 10960,
+        "first_open_utc": "2021-12-21T20:00:00Z",
+        "last_open_utc": "2026-12-22T08:00:00Z",
+        "last_complete_close_utc": "2026-12-22T12:00:00Z",
+        "size_bytes": 637158,
+        "sha256": "4a396d3bb00b66d853d3abc518e355e045e2d786740e34c30610eefbd7912eaa"
+      },
+      "aux": {
+        "funding": {
+          "path": "data/_raw/bybit_BTCUSDT_funding.parquet",
+          "rows": 7389,
+          "first_utc": "2020-03-25T16:00:00Z",
+          "last_timestamp_utc": "2026-12-22T08:00:00Z",
+          "sha256": "55de5ad10c57032aa57e4ed9bf02c44619df752cd73ab1da8ed7e023c7472999"
+        },
+        "open_interest": {
+          "path": "data/_raw/bybit_BTCUSDT_oi_1h.parquet",
+          "rows": 55917,
+          "first_utc": "2020-08-04T08:00:00Z",
+          "last_timestamp_utc": "2026-12-22T15:00:00Z",
+          "sha256": "7f4e2892defd73045558832850dec5de548b920ecaac23b29ec64b5d403e73ba"
+        }
+      }
+    },
+    "ETHUSDT": {
+      "1h": {
+        "path": "/home/da/桌面/iflow/database/03_governed_lake/v2_parquet_lake/crypto/bybit_perpetuals/ETHUSDT/1h/ETHUSDT_1h.parquet",
+        "rows": 43843,
+        "first_open_utc": "2021-12-21T20:00:00Z",
+        "last_open_utc": "2026-12-22T14:00:00Z",
+        "last_complete_close_utc": "2026-12-22T15:00:00Z",
+        "size_bytes": 2422366,
+        "sha256": "e0a993aad746c0b1694631bc36fc5a7400956b0253a4e0bc8235f621d117ceba"
+      },
+      "4h": {
+        "path": "/home/da/桌面/iflow/database/03_governed_lake/v2_parquet_lake/crypto/bybit_perpetuals/ETHUSDT/4h/ETHUSDT_4h.parquet",
+        "rows": 10960,
+        "first_open_utc": "2021-12-21T20:00:00Z",
+        "last_open_utc": "2026-12-22T08:00:00Z",
+        "last_complete_close_utc": "2026-12-22T12:00:00Z",
+        "size_bytes": 619442,
+        "sha256": "5b7fd464eba56a76b5c836851ca7055208294853e28df5c364f4be9a39240706"
+      },
+      "aux": {
+        "funding": {
+          "path": "data/_raw/bybit_ETHUSDT_funding.parquet",
+          "rows": 6760,
+          "first_utc": "2020-10-21T08:00:00Z",
+          "last_timestamp_utc": "2026-12-22T08:00:00Z",
+          "sha256": "9071a1ee1fdb12f8d41fe742c1d803386191673892d06645e6a365637d7b8574"
+        },
+        "open_interest": {
+          "path": "data/_raw/bybit_ETHUSDT_oi_1h.parquet",
+          "rows": 54044,
+          "first_utc": "2020-10-21T10:00:00Z",
+          "last_timestamp_utc": "2026-12-22T15:00:00Z",
+          "sha256": "2be070f0900d087ec3e6b5560e524fa8d0af875eec638ec5fb67a227b3cc2367"
+        }
+      }
+    },
+    "BNBUSDT": {
+      "1h": {
+        "path": "/home/da/桌面/iflow/database/03_governed_lake/v2_parquet_lake/crypto/bybit_perpetuals/BNBUSDT/1h/BNBUSDT_1h.parquet",
+        "rows": 43843,
+        "first_open_utc": "2021-12-21T20:00:00Z",
+        "last_open_utc": "2026-12-22T14:00:00Z",
+        "last_complete_close_utc": "2026-12-22T15:00:00Z",
+        "size_bytes": 1851553,
+        "sha256": "2ab1ebc40b9459cd43ca6952c87ca1f7ae4f68e679ff2ba7310d2493a528b7ff"
+      },
+      "4h": {
+        "path": "/home/da/桌面/iflow/database/03_governed_lake/v2_parquet_lake/crypto/bybit_perpetuals/BNBUSDT/4h/BNBUSDT_4h.parquet",
+        "rows": 10960,
+        "first_open_utc": "2021-12-21T20:00:00Z",
+        "last_open_utc": "2026-12-22T08:00:00Z",
+        "last_complete_close_utc": "2026-12-22T12:00:00Z",
+        "size_bytes": 516737,
+        "sha256": "721be54f0ad4989f16657f611c63208b6c84fb618962168f16490a9d0199091c"
+      },
+      "aux": {
+        "funding": {
+          "path": "data/_raw/bybit_BNBUSDT_funding.parquet",
+          "rows": 6007,
+          "first_utc": "2021-06-29T08:00:00Z",
+          "last_timestamp_utc": "2026-12-22T08:00:00Z",
+          "sha256": "dc9ea5e4856c05d2873b528c17c66ca9893c6d002153ea0729552b5e941d4a0d"
+        },
+        "open_interest": {
+          "path": "data/_raw/bybit_BNBUSDT_oi_1h.parquet",
+          "rows": 48028,
+          "first_utc": "2021-06-29T09:00:00Z",
+          "last_timestamp_utc": "2026-12-22T15:00:00Z",
+          "sha256": "037c7d02c261b3b66f12a738afb0e2cfc3d45dbcfe18fa8779ef6aafb28eab3c"
+        }
+      }
+    },
+    "SOLUSDT": {
+      "1h": {
+        "path": "/home/da/桌面/iflow/database/03_governed_lake/v2_parquet_lake/crypto/bybit_perpetuals/SOLUSDT/1h/SOLUSDT_1h.parquet",
+        "rows": 43843,
+        "first_open_utc": "2021-12-21T20:00:00Z",
+        "last_open_utc": "2026-12-22T14:00:00Z",
+        "last_complete_close_utc": "2026-12-22T15:00:00Z",
+        "size_bytes": 2148494,
+        "sha256": "906f01253f24fca326f6ce3cf3d1eabe854f456aefaab6bee82b7391341420cd"
+      },
+      "4h": {
+        "path": "/home/da/桌面/iflow/database/03_governed_lake/v2_parquet_lake/crypto/bybit_perpetuals/SOLUSDT/4h/SOLUSDT_4h.parquet",
+        "rows": 10960,
+        "first_open_utc": "2021-12-21T20:00:00Z",
+        "last_open_utc": "2026-12-22T08:00:00Z",
+        "last_complete_close_utc": "2026-12-22T12:00:00Z",
+        "size_bytes": 591938,
+        "sha256": "cea86f476f1087361b24d0b483e2c1366a81d45b29d666ed9252afa6e8cce39a"
+      },
+      "aux": {
+        "funding": {
+          "path": "data/_raw/bybit_SOLUSDT_funding.parquet",
+          "rows": 6367,
+          "first_utc": "2021-06-29T08:00:00Z",
+          "last_timestamp_utc": "2026-12-22T08:00:00Z",
+          "sha256": "9b9da8f3fea1bf375427950af48f3297041b435bae2ce22e0fc7c5e27f90ca34"
+        },
+        "open_interest": {
+          "path": "data/_raw/bybit_SOLUSDT_oi_1h.parquet",
+          "rows": 48028,
+          "first_utc": "2021-06-29T09:00:00Z",
+          "last_timestamp_utc": "2026-12-22T15:00:00Z",
+          "sha256": "5719ba8096adaf71321adbee911fc567afc9bfe390311ab9d3140163f9f09f60"
+        }
+      }
+    }
+  },
+  "verification": {
+    "contract_check": {
+      "command": "python tools/check_data_contract.py --out reports/wave3/data_contract.json",
+      "exit_code": 0,
+      "report": "reports/wave3/data_contract.json",
+      "failures": []
+    },
+    "lookahead_guard": {
+      "command": "python tools/lookahead_guard.py --symbol BTCUSDT --cut 20000 --skip-signal",
+      "exit_code": 0,
+      "verdict": "causal",
+      "features_causal": "64/64",
+      "cut_bar": 20000,
+      "cut_bar_close_utc": "2024-04-03T04:00:00Z"
+    }
+  }
+}

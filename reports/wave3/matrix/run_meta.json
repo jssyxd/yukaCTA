@@ -1,0 +1,22 @@
+{
+  "start": "2025-09-20T00:00:00Z",
+  "end": "2025-12-20T00:00:00Z",
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "timeframes": [
+    "1h",
+    "4h"
+  ],
+  "strategies": [
+    "bitcoin-momentum-strategy-zenandtheartoftrading",
+    "btc-4h-volume-breakout-momentum-atr-trail",
+    "btc-mean-reversion-rsi-bollinger",
+    "market-regime-transition-map-strategy",
+    "smart-trend-candles-strategy",
+    "stair-reversal-ladder-strategy"
+  ],
+  "n_slices": 24,
+  "n_ok": 24
+}

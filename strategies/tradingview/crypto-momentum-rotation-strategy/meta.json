@@ -1,0 +1,17 @@
+{
+  "slug": "crypto-momentum-rotation-strategy",
+  "title": "Crypto Momentum Rotation Strategy",
+  "author": "TradingClue",
+  "author_url": "/u/TradingClue/",
+  "url": "https://www.tradingview.com/script/lqVKZssy-Crypto-Momentum-Rotation-Strategy/",
+  "canonical_chart_url": "/script/lqVKZssy-Crypto-Momentum-Rotation-Strategy/",
+  "script_id_part": "PUB;8972195094e14241b02329a2b56a7bb7",
+  "script_type": "strategy",
+  "source_file": null,
+  "fetched_at_utc": "2026-12-22T15:18:42.425818Z",
+  "license": "TradingView public page; source not accessible without authorization",
+  "script_terms": "To request access, use the secure subscription link below. After payment, access will be assigned to the TradingView username provided during checkout.  \nhttps://buy.stripe.com/00w28q8sPbcFdccfFYeQM04  \nPlease do not post access requests or personal info",
+  "description": "[b]Crypto Momentum Rotation Strategy[/b]\n\n[b]Overview[/b]\n\nCrypto Momentum Rotation Strategy is a cross-asset momentum and risk-regime strategy for a small, liquid crypto universe. It ranks [symbol=\"BINANCE:BTCUSDT\"]BINANCE:BTCUSDT[/symbol], [symbol=\"BINANCE:ETHUSDT\"]BINANCE:ETHUSDT[/symbol], [symbol=\"BINANCE:SOLUSDT\"]BINANCE:SOLUSDT[/symbol], [symbol=\"BINANCE:XRPUSDT\"]BINANCE:XRPUSDT[/symbol] and [symbol=\"BINANCE:TONUSDT\"]BINANCE:TONUSDT[/symbol], displays the complete rotation table directly on the chart, and trades the current chart only when that asset belongs to the active selection.\n\nThe model is designed for systematic asset selection rather than continuous market exposure. It does not predict prices. It asks two practical questions: is the broader crypto market healthy enough to accept risk, and which eligible asset currently offers the strongest volatility-adjusted momentum?\n\n[b]Why these five assets[/b]\n\nThe default universe is deliberately small. [symbol=\"BINANCE:BTCUSDT\"]BINANCE:BTCUSDT[/symbol] and [symbol=\"BINANCE:ETHUSDT\"]BINANCE:ETHUSDT[/symbol] provide the established market core, while [symbol=\"BINANCE:SOLUSDT\"]BINANCE:SOLUSDT[/symbol], [symbol=\"BINANCE:XRPUSDT\"]BINANCE:XRPUSDT[/symbol] and [symbol=\"BINANCE:TONUSDT\"]BINANCE:TONUSDT[/symbol] add distinct high-liquidity network and market-behavior profiles. Together they offer meaningful cross-asset variation without expanding the model into a large set of thinly traded or short-history tokens.\n\nThe selection also reflects practical research constraints: each asset needed usable Binance USDT history, sufficient liquidity for realistic cost assumptions, and a meaningful role in a rotation model. Alternative universes and individual asset exclusions were tested during development. No reduced combination was consistently superior across the examined market periods, so the five-asset universe was retained. It was not assembled simply by selecting the five best individual backtest results.\n\n[b]What makes ",
+  "status": "unavailable",
+  "error": "fetch failed for https://pine-facade.tradingview.com/pine-facade/get/PUB;8972195094e14241b02329a2b56a7bb7/last: HTTP Error 401: Unauthorized"
+}

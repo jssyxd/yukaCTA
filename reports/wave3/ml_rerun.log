@@ -1,0 +1,7 @@
+ok yuka_lgbm__BTCUSDT__1h__ml_direct__fold_00 sharpe=-4.263442814685057 trades=5 recon=True
+ok yuka_lgbm__ETHUSDT__1h__ml_direct__fold_00 sharpe=-1.1579615761918989 trades=3 recon=True
+ok yuka_lgbm__BTCUSDT__1h__ml_direct__fold_01 sharpe=1.1647853454451642 trades=1 recon=True
+ok yuka_lgbm__ETHUSDT__1h__ml_direct__fold_01 sharpe=0.5425985691095125 trades=1 recon=True
+ok yuka_lgbm__BTCUSDT__1h__ml_direct__fold_02 sharpe=-4.898958663402899 trades=18 recon=True
+ok yuka_lgbm__ETHUSDT__1h__ml_direct__fold_02 sharpe=0.6153320998526581 trades=33 recon=True
+wrote /home/da/桌面/iflow/yukaCTA/reports/wave3/matrix/stage_table.csv total=30 ml=6

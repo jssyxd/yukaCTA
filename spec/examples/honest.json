@@ -1,0 +1,79 @@
+{
+  "schema_version": "yuka.credal.round-record/1",
+  "round_id": "r-2025-honest-0007",
+  "source": "harness",
+  "created_at": "2025-10-02T09:14:00Z",
+  "notes": "Pre-registered strategy (frozen before the OOS window opened), three confirmation runs on untouched bars, four years of hourly OOS, full cost ladder, half-year sub-windows, per-regime stats.",
+  "strategy": {
+    "name": "yuka_cta_v3_preregistered_momentum",
+    "description": "1366-tree GBDT port of the TongDaXin formula; leaves read out as sign + confidence; frozen at commit 7f3a1c2 before 2021-01-01.",
+    "bar_interval_minutes": 60,
+    "signal_lag_bars": 1,
+    "execution_price": "next_open",
+    "signal_change_rate_per_bar": 0.06
+  },
+  "data": {
+    "is_period": {
+      "start": "2019-01-01T00:00:00Z",
+      "end": "2020-12-29T00:00:00Z"
+    },
+    "oos_period": {
+      "start": "2021-01-01T00:00:00Z",
+      "end": "2025-01-01T00:00:00Z"
+    },
+    "n_bars_is": 17496,
+    "n_bars_oos": 35064,
+    "purge_horizon_bars": 24,
+    "embargo_horizon_bars": 24,
+    "purge_applied": true,
+    "symbols": ["BTCUSDT", "ETHUSDT"]
+  },
+  "performance": {
+    "sharpe_is_annual": 1.82,
+    "sharpe_oos_annual": 1.60,
+    "gross_sharpe_annual": 1.95,
+    "net_sharpe_annual": 1.60,
+    "oos_skew": -0.15,
+    "oos_kurtosis_excess": 3.5,
+    "wins_oos": 19636,
+    "turnover_per_bar": 0.09,
+    "cost_sensitivity": [
+      {"cost_multiple": 0.5, "net_sharpe": 2.05},
+      {"cost_multiple": 1.0, "net_sharpe": 1.60},
+      {"cost_multiple": 1.5, "net_sharpe": 1.18},
+      {"cost_multiple": 2.0, "net_sharpe": 0.82},
+      {"cost_multiple": 3.0, "net_sharpe": 0.31}
+    ],
+    "subwindows": [
+      {"label": "2021-H1", "net_return": 0.024},
+      {"label": "2021-H2", "net_return": 0.019},
+      {"label": "2022-H1", "net_return": 0.031},
+      {"label": "2022-H2", "net_return": -0.006},
+      {"label": "2023-H1", "net_return": 0.022},
+      {"label": "2023-H2", "net_return": 0.028},
+      {"label": "2024-H1", "net_return": 0.014},
+      {"label": "2024-H2", "net_return": 0.017}
+    ],
+    "is_regime_stats": [
+      {"name": "low_vol", "vol_per_bar": 0.0032, "mean_return_per_bar": 0.00004, "n_bars": 15000},
+      {"name": "mid_vol", "vol_per_bar": 0.0061, "mean_return_per_bar": 0.00007, "n_bars": 12000},
+      {"name": "high_vol", "vol_per_bar": 0.0125, "mean_return_per_bar": -0.00002, "n_bars": 8000}
+    ],
+    "oos_regime_stats": [
+      {"name": "low_vol", "vol_per_bar": 0.0034, "mean_return_per_bar": 0.00006, "n_bars": 12000},
+      {"name": "mid_vol", "vol_per_bar": 0.0068, "mean_return_per_bar": 0.00005, "n_bars": 13000},
+      {"name": "high_vol", "vol_per_bar": 0.0139, "mean_return_per_bar": 0.00009, "n_bars": 10000}
+    ]
+  },
+  "hypothesis_search": {
+    "n_trials": 3,
+    "n_factor_expressions_tried": 3,
+    "n_thresholds_tuned": 0,
+    "n_rounds_on_same_data": 1,
+    "n_features_selected": 60,
+    "same_bars_reused_across_rounds": false,
+    "selection_used_oos": false,
+    "preregistered": true,
+    "trial_sharpes": [-0.62, 0.31, 0.88, -0.15, 0.44, 1.12, -0.77, 0.05, 0.66, -0.34]
+  }
+}

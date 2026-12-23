@@ -1,0 +1,167 @@
+{
+  "cost_model": {
+    "fee_bps_one_way": 5.5,
+    "label": "bybit_baseline",
+    "one_way_bps": 7.5,
+    "slippage_bps_one_way": 2.0
+  },
+  "fold": "latest_fold",
+  "funding_bars": 90,
+  "funding_events_in_file": 7389,
+  "funding_rate_sum": 0.007658250000000002,
+  "n_bars": 180,
+  "nautilus": {
+    "available": true,
+    "bar_timing": {
+      "first_ts_event_ms": 1677182400000,
+      "first_ts_init_ms": 1677196800000,
+      "last_ts_init_ms": 1679774400000,
+      "step_ms": 14400000
+    },
+    "bar_type": "BTCUSDT-PERP.BYBIT-4-HOUR-LAST-EXTERNAL",
+    "fills": [
+      {
+        "commission_usdt": 75.00000001,
+        "notional": 100000.000017468,
+        "order_type": "1",
+        "price": 20355.6,
+        "qty": 4.91265303,
+        "side": "SELL",
+        "ts_event_ms": 1678406400000,
+        "ts_init_ms": 1678406400000
+      },
+      {
+        "commission_usdt": 75.10021813,
+        "notional": 100133.624179884,
+        "order_type": "1",
+        "price": 20382.8,
+        "qty": 4.91265303,
+        "side": "BUY",
+        "ts_event_ms": 1678507200000,
+        "ts_init_ms": 1678507200000
+      },
+      {
+        "commission_usdt": 74.78720666,
+        "notional": 99716.27555055199,
+        "order_type": "1",
+        "price": 22218.8,
+        "qty": 4.48792354,
+        "side": "BUY",
+        "ts_event_ms": 1678680000000,
+        "ts_init_ms": 1678680000000
+      },
+      {
+        "commission_usdt": 84.34177148,
+        "notional": 112455.695311196,
+        "order_type": "1",
+        "price": 25057.4,
+        "qty": 4.48792354,
+        "side": "SELL",
+        "ts_event_ms": 1678824000000,
+        "ts_init_ms": 1678824000000
+      }
+    ],
+    "instrument_id": "BTCUSDT-PERP.BYBIT",
+    "metrics": {
+      "ann_vol": 0.7822388954341604,
+      "avg_turnover": 0.02224497287217586,
+      "bars_seen": 180,
+      "cagr": 278.12162071148725,
+      "calmar": 7565.589992992558,
+      "commission_total_usdt": 309.22919628,
+      "engine": "nautilus_trader",
+      "exposure": 0.09331984698316936,
+      "fee_cost_usdt": 226.76807727199997,
+      "fill_notional_total": 4.004095116991655,
+      "funding_cost_return": 0.0002451813995197909,
+      "funding_cost_usdt": 28.55492315076024,
+      "funding_updates_seen": 90,
+      "gross_sharpe": null,
+      "hit_rate": 0.47368421052631576,
+      "max_drawdown": -0.0367613921675759,
+      "n_bars": 180,
+      "n_trades": 4,
+      "net_expectancy_return": 0.03067002869697305,
+      "net_expectancy_usdt": 3067.0028696973095,
+      "pnl_usdt": 12268.011478789238,
+      "profit_factor": 2.2821819371976884,
+      "sharpe": 7.576940200065751,
+      "slippage_cost_usdt": 82.46111900800003,
+      "sortino": 20.135716623405827,
+      "total_return": 0.1226801147878922,
+      "trade_cost_usdt": 309.22919628,
+      "turnover_total": 4.004095116991655
+    },
+    "recorded_bars": 180
+  },
+  "path": "ml_direct",
+  "reconciliation": {
+    "full_strategy": {
+      "diffs": {
+        "funding_cost_abs": 4.501399519790856e-06,
+        "n_trades_abs": 0,
+        "net_return_abs": 0.0008155944202827836,
+        "sharpe_abs": 0.05079684870515688,
+        "turnover_rel": 0.0010237792479137475
+      },
+      "passed": false,
+      "residual_explanation": "Legacy engine holds a continuous position fraction of equity and charges proportional cost; Nautilus holds a quantized base-asset quantity that drifts with price between target changes and executes at the synthetic top-of-book (close[t] == open[t+1] on continuous Bybit bars). Funding is not native to the Nautilus account and is applied by the shared event-driven ledger.",
+      "tolerance": {
+        "funding_cost_abs": 0.005,
+        "n_trades_abs": 0,
+        "net_return_abs": 0.005,
+        "sharpe_abs": 0.05,
+        "turnover_rel": 0.05
+      },
+      "violations": [
+        "sharpe_abs"
+      ]
+    },
+    "passed": false,
+    "unit_tape": {
+      "commission_diff_usdt": 1.4324996300274506e-08,
+      "fee_plus_slippage_expected_usdt": 309.229196294325,
+      "fee_share_usdt": 226.76807727199997,
+      "funding_ledger_max_bar_diff": 0.0,
+      "funding_ledger_sum_diff": 0.0,
+      "nautilus_commission_usdt": 309.22919628,
+      "passed": true,
+      "slippage_share_usdt": 82.46111900800003,
+      "split_sum_diff_usdt": 0.0,
+      "tolerance": 1e-06
+    }
+  },
+  "reference": {
+    "ann_vol": 0.7828857707056638,
+    "avg_turnover": 0.022222222222222223,
+    "cagr": 268.4222464734923,
+    "calmar": 7082.809399725964,
+    "cost_model": "bybit_baseline",
+    "engine": "legacy_yuka_backtest",
+    "exposure": 0.09444444444444444,
+    "fee_cost_return": 0.0022,
+    "fee_cost_usdt": 220.0,
+    "funding_cost_return": 0.00024068000000000006,
+    "funding_cost_usdt": 24.068000000000005,
+    "gross_sharpe": 7.709877731421095,
+    "hit_rate": 0.47368421052631576,
+    "max_drawdown": -0.03789770856799812,
+    "n_bars": 180,
+    "n_trades": 4,
+    "net_expectancy_return": 0.030466130091902355,
+    "net_expectancy_usdt": 3046.613009190234,
+    "pnl_usdt": 12186.452036760937,
+    "profit_factor": 2.2596402161689824,
+    "sharpe": 7.526143351360594,
+    "slippage_cost_return": 0.0008,
+    "slippage_cost_usdt": 80.0,
+    "sortino": 19.89065970129675,
+    "total_return": 0.12186452036760942,
+    "trade_cost_usdt": 300.0
+  },
+  "sizing": "full",
+  "symbol": "BTCUSDT",
+  "timeframe": "4h",
+  "window_end_utc": "2023-03-25 20:00:00+00:00",
+  "window_start_utc": "2023-02-24 00:00:00+00:00"
+}

@@ -1,0 +1,56 @@
+{
+  "gap_bars": 49,
+  "folds": [
+    {
+      "fold": 0,
+      "name": "fold_00",
+      "train_start_ts": "2021-12-21 21:00:00+00:00",
+      "train_end_ts": "2022-12-21 20:00:00+00:00",
+      "val_start_ts": "2022-12-23 22:00:00+00:00",
+      "val_end_ts": "2023-02-21 21:00:00+00:00",
+      "test_start_ts": "2023-02-23 23:00:00+00:00",
+      "test_end_ts": "2023-03-25 22:00:00+00:00",
+      "gap_bars": 49,
+      "train_start": 0,
+      "train_end": 8760,
+      "val_start": 8809,
+      "val_end": 10249,
+      "test_start": 10298,
+      "test_end": 11018
+    },
+    {
+      "fold": 1,
+      "name": "fold_01",
+      "train_start_ts": "2023-04-22 00:00:00+00:00",
+      "train_end_ts": "2024-04-20 23:00:00+00:00",
+      "val_start_ts": "2024-04-23 01:00:00+00:00",
+      "val_end_ts": "2024-06-22 00:00:00+00:00",
+      "test_start_ts": "2024-06-24 02:00:00+00:00",
+      "test_end_ts": "2024-07-24 01:00:00+00:00",
+      "gap_bars": 49,
+      "train_start": 11667,
+      "train_end": 20427,
+      "val_start": 20476,
+      "val_end": 21916,
+      "test_start": 21965,
+      "test_end": 22685
+    },
+    {
+      "fold": 2,
+      "name": "fold_02",
+      "train_start_ts": "2024-08-20 03:00:00+00:00",
+      "train_end_ts": "2025-08-20 02:00:00+00:00",
+      "val_start_ts": "2025-08-22 04:00:00+00:00",
+      "val_end_ts": "2025-10-21 03:00:00+00:00",
+      "test_start_ts": "2025-10-23 05:00:00+00:00",
+      "test_end_ts": "2025-11-22 04:00:00+00:00",
+      "gap_bars": 49,
+      "train_start": 23334,
+      "train_end": 32094,
+      "val_start": 32143,
+      "val_end": 33583,
+      "test_start": 33632,
+      "test_end": 34352
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": "yuka.credal.round-record/1",
+  "round_id": "r-2025-insufficient-0011",
+  "source": "alphagpt",
+  "created_at": "2025-09-30T08:02:55Z",
+  "notes": "AlphaGPT factor candidate evaluated for one month and then abandoned by the operator. The record is schema-valid but carries almost no evidence: no cost ladder, no sub-windows, no regime breakdown, no return moments, and a 30-day OOS window (720 bars) far below the reviewer's minimum.",
+  "strategy": {
+    "name": "yuka_cta_v5_alpha_candidate",
+    "description": "AlphaGPT-mined overnight-drift factor on BTCUSDT 60m bars.",
+    "bar_interval_minutes": 60,
+    "signal_lag_bars": 1,
+    "execution_price": "next_open"
+  },
+  "data": {
+    "is_period": {
+      "start": "2024-01-01T00:00:00Z",
+      "end": "2024-12-25T00:00:00Z"
+    },
+    "oos_period": {
+      "start": "2025-01-01T00:00:00Z",
+      "end": "2025-01-31T00:00:00Z"
+    },
+    "n_bars_is": 8616,
+    "n_bars_oos": 720,
+    "purge_horizon_bars": 24,
+    "embargo_horizon_bars": 24,
+    "purge_applied": true,
+    "symbols": ["BTCUSDT"]
+  },
+  "performance": {
+    "sharpe_is_annual": 1.90,
+    "sharpe_oos_annual": 0.90,
+    "gross_sharpe_annual": 1.50,
+    "net_sharpe_annual": 0.90
+  },
+  "hypothesis_search": {
+    "n_trials": 1
+  }
+}

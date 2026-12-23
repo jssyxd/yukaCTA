@@ -1,0 +1,356 @@
+{
+  "schema_version": "yuka.credal.round-record/1",
+  "round_id": "w3c-4h-btc-4h-volume-breakout-m-ethusdt-f01",
+  "source": "harness",
+  "created_at": "2026-12-23T03:29:49.757197Z",
+  "notes": "Wave C 4h rule strategy btc-4h-volume-breakout-momentum-atr-trail on ETHUSDT; fold 1; frozen test window; Nautilus share-ledger execution; cost ladder 0.5x..3x; no holdout rows.",
+  "strategy": {
+    "name": "btc-4h-volume-breakout-momentum-atr-trail__ETHUSDT__4h",
+    "bar_interval_minutes": 240,
+    "signal_lag_bars": 0,
+    "execution_price": "next_open",
+    "signal_change_rate_per_bar": 0.02883474769595766
+  },
+  "data": {
+    "is_period": {
+      "start": "2023-04-22 00:00:00+00:00",
+      "end": "2024-04-20 23:00:00+00:00"
+    },
+    "oos_period": {
+      "start": "2024-06-24 02:00:00+00:00",
+      "end": "2024-07-24 01:00:00+00:00"
+    },
+    "n_bars_is": 2190,
+    "n_bars_oos": 180,
+    "purge_horizon_bars": 1,
+    "embargo_horizon_bars": 1,
+    "purge_applied": true,
+    "symbols": [
+      "ETHUSDT"
+    ],
+    "oos_returns": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.02349699263300009,
+      -0.01528135990447077,
+      0.0013643431215195623,
+      0.002241669055909723,
+      0.00035604297616642633,
+      -0.0008032409711512534,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "regime_stats": [
+      {
+        "name": "all",
+        "vol_per_bar": 0.010524086895447376,
+        "mean_return_per_bar": 0.00024318238172397084,
+        "n_bars": 2189
+      },
+      {
+        "name": "trend_up",
+        "vol_per_bar": 0.009949176329325592,
+        "mean_return_per_bar": 0.001814023574943175,
+        "n_bars": 1163
+      },
+      {
+        "name": "trend_down",
+        "vol_per_bar": 0.010888119607974324,
+        "mean_return_per_bar": -0.0015528177011283034,
+        "n_bars": 1022
+      }
+    ]
+  },
+  "performance": {
+    "sharpe_is_annual": 2.341518056940448,
+    "sharpe_oos_annual": -8.837251254503082,
+    "net_sharpe_annual": -8.837251254503082,
+    "gross_sharpe_annual": -8.668653353352942,
+    "oos_skew": -9.855774221493904,
+    "oos_kurtosis_excess": 100.69948071720475,
+    "wins_oos": 3,
+    "turnover_per_bar": 0.011505925403184281,
+    "cost_sensitivity": [
+      {
+        "cost_multiple": 0.5,
+        "net_sharpe": -8.743250889938265
+      },
+      {
+        "cost_multiple": 1.0,
+        "net_sharpe": -8.83725125448553
+      },
+      {
+        "cost_multiple": 1.5,
+        "net_sharpe": -8.92702500890995
+      },
+      {
+        "cost_multiple": 2.0,
+        "net_sharpe": -9.012721962022988
+      },
+      {
+        "cost_multiple": 3.0,
+        "net_sharpe": -9.172482944962296
+      }
+    ],
+    "subwindows": [
+      {
+        "label": "OOS-1",
+        "net_return": 0.0,
+        "sharpe": 0.0
+      },
+      {
+        "label": "OOS-2",
+        "net_return": 0.0,
+        "sharpe": 0.0
+      },
+      {
+        "label": "OOS-3",
+        "net_return": 0.0,
+        "sharpe": 0.0
+      },
+      {
+        "label": "OOS-4",
+        "net_return": -0.03538071879205218,
+        "sharpe": -25.0241413156934
+      },
+      {
+        "label": "OOS-5",
+        "net_return": 0.0,
+        "sharpe": 0.0
+      },
+      {
+        "label": "OOS-6",
+        "net_return": 0.0,
+        "sharpe": 0.0
+      },
+      {
+        "label": "OOS-7",
+        "net_return": 0.0,
+        "sharpe": 0.0
+      },
+      {
+        "label": "OOS-8",
+        "net_return": 0.0,
+        "sharpe": 0.0
+      }
+    ],
+    "is_regime_stats": [
+      {
+        "name": "all",
+        "vol_per_bar": 0.010524086895447376,
+        "mean_return_per_bar": 0.00024318238172397084,
+        "n_bars": 2189
+      },
+      {
+        "name": "trend_up",
+        "vol_per_bar": 0.009949176329325592,
+        "mean_return_per_bar": 0.001814023574943175,
+        "n_bars": 1163
+      },
+      {
+        "name": "trend_down",
+        "vol_per_bar": 0.010888119607974324,
+        "mean_return_per_bar": -0.0015528177011283034,
+        "n_bars": 1022
+      }
+    ],
+    "oos_regime_stats": [
+      {
+        "name": "all",
+        "vol_per_bar": 0.010789397426647815,
+        "mean_return_per_bar": 0.00013099337910587187,
+        "n_bars": 179
+      },
+      {
+        "name": "trend_up",
+        "vol_per_bar": 0.009860288014155609,
+        "mean_return_per_bar": 0.002145760332622981,
+        "n_bars": 117
+      },
+      {
+        "name": "trend_down",
+        "vol_per_bar": 0.011670992123477972,
+        "mean_return_per_bar": -0.003370415651070309,
+        "n_bars": 58
+      }
+    ]
+  },
+  "hypothesis_search": {
+    "n_trials": 429,
+    "n_factor_expressions_tried": 6,
+    "n_rounds_on_same_data": 2,
+    "same_bars_reused_across_rounds": true,
+    "selection_used_oos": false,
+    "preregistered": true
+  }
+}

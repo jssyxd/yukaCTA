@@ -1,0 +1,209 @@
+//@version=6
+strategy("BTC 4h Volume Breakout Momentum [ATR Trail]", shorttitle = "BTC VBM 4h", overlay = true,
+     initial_capital = 10000, currency = currency.USDT,
+     commission_type = strategy.commission.percent, commission_value = 0.11,
+     slippage = 0, pyramiding = 0, margin_long = 20, margin_short = 20,
+     max_labels_count = 500, max_boxes_count = 500)
+
+// ═══════════ INPUTS
+gS = "Strategy"
+gR = "Risk"
+gV = "Visuals"
+startTime = input.time(timestamp("2021-12-06"), "Start date", group = gS)
+atrLen    = input.int(24, "ATR length", group = gS)
+bigMult   = input.float(1.5, "Big candle: body >= x * ATR", group = gS)
+volLen    = input.int(24, "Volume MA length", group = gS)
+volMult   = input.float(2.0, "Volume spike: volume >= x * MA", group = gS)
+stopMult  = input.float(2.0, "Initial stop: x * ATR", group = gS)
+trailMult = input.float(3.0, "Trailing stop: x * ATR", group = gS)
+emaLenD   = input.int(200, "Daily EMA length (short filter)", group = gS)
+useLong   = input.bool(true, "Allow longs", group = gS)
+useShort  = input.bool(true, "Allow shorts", group = gS)
+riskPct   = input.float(2.5, "Risk per trade (% of equity)", minval = 0.1, maxval = 10, step = 0.1, group = gR)
+maxLev    = input.float(5.0, "Max leverage", minval = 1, maxval = 10, group = gR)
+showBoxes = input.bool(true, "Trade boxes (risk / profit)", group = gV)
+showWait  = input.bool(true, "Waiting zones (no trade)", group = gV)
+dimIdle   = input.bool(true, "Dim candles while waiting", group = gV)
+showSig   = input.bool(true, "Highlight breakout candles", group = gV)
+showSkip  = input.bool(true, "Mark skipped signals", group = gV)
+showRib   = input.bool(true, "Regime ribbon (bottom)", group = gV)
+showDash  = input.bool(true, "Dashboard", group = gV)
+dashPos   = input.string("Top right", "Dashboard position", options = ["Top right", "Top left", "Bottom right", "Bottom left"], group = gV)
+cLong     = input.color(#00C896, "Long / profit", group = gV)
+cShort    = input.color(#FF4D6D, "Short / risk", group = gV)
+cGold     = input.color(#FFC233, "Breakout candle", group = gV)
+cWait     = input.color(#6C7A96, "Waiting zone", group = gV)
+
+// ═══════════ SIGNAL (read on 4h close, filled at next candle open)
+atr    = ta.atr(atrLen)
+body   = close - open
+volMA  = ta.sma(volume, volLen)
+bodyX  = math.abs(body) / atr
+volX   = volume / volMA
+signal = bodyX >= bigMult and volX >= volMult
+
+// Last CLOSED daily candle below its EMA(200) – no repaint
+dailyBear = request.security(syminfo.tickerid, "D", (close < ta.ema(close, emaLenD))[1], lookahead = barmerge.lookahead_on)
+
+inWindow = time >= startTime
+longSig  = inWindow and useLong  and signal and body > 0
+shortSig = inWindow and useShort and signal and body < 0 and dailyBear
+
+// ═══════════ SIZE: risk % of equity at the stop, capped by max leverage
+qtyFor(dist) =>
+    math.min(strategy.equity * riskPct / 100 / dist, strategy.equity * maxLev / close)
+
+var float initStop  = na
+var float bestPrice = na
+var float curStop   = na
+
+flat    = strategy.position_size == 0
+inLong  = strategy.position_size > 0
+inShort = strategy.position_size < 0
+newPos  = strategy.position_size != 0 and strategy.position_size[1] == 0
+
+if flat
+    curStop := na
+
+// ═══════════ ENTRIES (one position at a time)
+if flat and longSig
+    initStop := close - stopMult * atr
+    strategy.entry("Long", strategy.long, qty = qtyFor(stopMult * atr))
+    strategy.exit("Exit Long", "Long", stop = initStop)
+    alert("BTC VBM 4h: LONG signal. Entry at next 4h open, stop " + str.tostring(initStop, format.mintick), alert.freq_once_per_bar_close)
+
+if flat and shortSig
+    initStop := close + stopMult * atr
+    strategy.entry("Short", strategy.short, qty = qtyFor(stopMult * atr))
+    strategy.exit("Exit Short", "Short", stop = initStop)
+    alert("BTC VBM 4h: SHORT signal. Entry at next 4h open, stop " + str.tostring(initStop, format.mintick), alert.freq_once_per_bar_close)
+
+// ═══════════ TRAILING STOP: 3 x ATR behind best price since entry
+if inLong
+    bestPrice := newPos ? high : math.max(bestPrice, high)
+    curStop   := math.max(initStop, bestPrice - trailMult * atr)
+    strategy.exit("Exit Long", "Long", stop = curStop)
+
+if inShort
+    bestPrice := newPos ? low : math.min(bestPrice, low)
+    curStop   := math.min(initStop, bestPrice + trailMult * atr)
+    strategy.exit("Exit Short", "Short", stop = curStop)
+
+// ═══════════ VISUALS: TRADE BOXES + WAITING ZONES
+var box   riskBox   = na
+var box   gainBox   = na
+var box   waitBox   = na
+var int   waitStart = na
+var float boxEntry  = na
+
+// Trade opened on this bar
+if newPos
+    if not na(waitBox)
+        nb = bar_index - waitStart
+        box.set_right(waitBox, bar_index - 1)
+        box.set_text(waitBox, nb >= 3 ? "NO SETUP  ·  " + str.tostring(nb) + " bars" : "")
+        waitBox := na
+    isL = strategy.position_size > 0
+    boxEntry := strategy.position_avg_price
+    if showBoxes
+        riskBox := box.new(bar_index, isL ? boxEntry : initStop, bar_index, isL ? initStop : boxEntry,
+             border_color = color.new(cShort, 20), bgcolor = color.new(cShort, 82),
+             text_color = color.white, text_size = size.small, text_halign = text.align_left,
+             text_valign = isL ? text.align_bottom : text.align_top)
+        gainBox := box.new(bar_index, isL ? math.max(high, boxEntry) : boxEntry, bar_index, isL ? boxEntry : math.min(low, boxEntry),
+             border_color = color.new(cLong, 20), bgcolor = color.new(cLong, 82),
+             text_color = color.white, text_size = size.small, text_halign = text.align_left,
+             text_valign = isL ? text.align_top : text.align_bottom)
+    label.new(bar_index, close, isL ? "▲ LONG" : "▼ SHORT", yloc = isL ? yloc.belowbar : yloc.abovebar,
+         style = isL ? label.style_label_up : label.style_label_down, color = isL ? cLong : cShort,
+         textcolor = color.white, size = size.normal,
+         tooltip = "Entry " + str.tostring(boxEntry, format.mintick) + "\nStop " + str.tostring(initStop, format.mintick))
+
+// Trade running: grow the boxes, show live move %
+if not flat and showBoxes and not na(riskBox)
+    box.set_right(riskBox, bar_index)
+    box.set_right(gainBox, bar_index)
+    if inLong
+        box.set_top(gainBox, math.max(bestPrice, boxEntry))
+    else
+        box.set_bottom(gainBox, math.min(bestPrice, boxEntry))
+    mv = inLong ? (close / boxEntry - 1) * 100 : (1 - close / boxEntry) * 100
+    box.set_text(gainBox, (inLong ? "LONG  " : "SHORT  ") + (mv >= 0 ? "+" : "") + str.tostring(mv, "#.##") + "%")
+
+// Trade closed on this bar: freeze boxes with the result
+if strategy.closedtrades > strategy.closedtrades[1]
+    idx  = strategy.closedtrades - 1
+    pnl  = strategy.closedtrades.profit_percent(idx)
+    xBar = strategy.closedtrades.exit_bar_index(idx)
+    xPx  = strategy.closedtrades.exit_price(idx)
+    nb   = xBar - strategy.closedtrades.entry_bar_index(idx) + 1
+    win  = pnl > 0
+    txt  = (win ? "✔ +" : "✖ ") + str.tostring(pnl, "#.##") + "%  ·  " + str.tostring(nb) + " bars"
+    if not na(riskBox)
+        box.set_right(riskBox, xBar)
+        box.set_right(gainBox, xBar)
+        box.set_text(gainBox, win ? txt : "")
+        box.set_text(riskBox, win ? "" : txt)
+        if win
+            box.set_bgcolor(gainBox, color.new(cLong, 70))
+        else
+            box.set_bgcolor(riskBox, color.new(cShort, 70))
+        riskBox := na
+        gainBox := na
+    label.new(xBar, xPx, "", style = label.style_circle, color = win ? cLong : cShort, size = size.tiny,
+         tooltip = "Exit " + str.tostring(xPx, format.mintick) + "\n" + txt)
+
+// No trade: dashed waiting zone
+if showWait and inWindow and flat
+    if na(waitBox)
+        waitStart := bar_index
+        waitBox := box.new(bar_index, high, bar_index, low, border_color = color.new(cWait, 55),
+             border_style = line.style_dashed, bgcolor = color.new(cWait, 93),
+             text_color = cWait, text_size = size.small, text_valign = text.align_top)
+    else
+        box.set_right(waitBox, bar_index)
+        box.set_top(waitBox, math.max(box.get_top(waitBox), high))
+        box.set_bottom(waitBox, math.min(box.get_bottom(waitBox), low))
+    box.set_text(waitBox, "SCANNING FOR BREAKOUT  ·  " + str.tostring(bar_index - waitStart + 1) + " bars")
+
+// ═══════════ VISUALS: CANDLES, STOP LINE, MARKERS, RIBBON
+entryPx = flat ? na : strategy.position_avg_price
+locked  = (inLong and curStop > entryPx) or (inShort and curStop < entryPx)
+idleCol = close >= open ? color.new(cLong, 70) : color.new(cShort, 70)
+
+barcolor(showSig and inWindow and signal ? cGold : dimIdle and inWindow and flat ? idleCol : na, title = "Candle colors")
+plot(curStop, "Stop / trail", color = locked ? cLong : cShort, style = plot.style_linebr, linewidth = 2)
+plotshape(showSkip and inWindow and signal and not flat, "Skipped signal", shape.diamond, location.abovebar, color.new(cGold, 30), size = size.tiny)
+plotshape(showRib and inWindow, "Regime ribbon", shape.square, location.bottom, dailyBear ? color.new(cShort, 35) : color.new(cLong, 35), size = size.tiny)
+
+// ═══════════ DASHBOARD
+tPos = dashPos == "Top right" ? position.top_right : dashPos == "Top left" ? position.top_left : dashPos == "Bottom right" ? position.bottom_right : position.bottom_left
+var table dash = table.new(tPos, 2, 14, bgcolor = color.new(#0E1117, 8), border_color = color.new(color.gray, 75), border_width = 1, frame_color = color.new(color.gray, 50), frame_width = 1)
+
+dRow(r, k, v, vc) =>
+    table.cell(dash, 0, r, k, text_color = color.new(color.white, 35), text_size = size.small, text_halign = text.align_left)
+    table.cell(dash, 1, r, v, text_color = vc, text_size = size.small, text_halign = text.align_right)
+
+if showDash and barstate.islast
+    closed = strategy.closedtrades
+    wr     = closed > 0 ? strategy.wintrades * 100.0 / closed : 0.0
+    pf     = strategy.grossloss > 0 ? strategy.grossprofit / strategy.grossloss : na
+    net    = strategy.netprofit_percent
+    mvNow  = inLong ? (close / boxEntry - 1) * 100 : inShort ? (1 - close / boxEntry) * 100 : 0.0
+    okAll  = timeframe.period == "240" and str.contains(syminfo.ticker, ".P")
+    table.cell(dash, 0, 0, "BTC Volume Breakout · 4h", text_color = color.white, text_size = size.normal, bgcolor = color.new(#1E2430, 0))
+    table.merge_cells(dash, 0, 0, 1, 0)
+    dRow(1, "Net profit", (net >= 0 ? "+" : "") + str.tostring(net, "#.#") + "%", net >= 0 ? cLong : cShort)
+    dRow(2, "Max drawdown", str.tostring(strategy.max_drawdown_percent, "#.#") + "%", color.orange)
+    dRow(3, "Profit factor", na(pf) ? "—" : str.tostring(pf, "#.##"), color.white)
+    dRow(4, "Win rate", str.tostring(wr, "#.#") + "%", color.white)
+    dRow(5, "Closed trades", str.tostring(closed), color.white)
+    dRow(6, "Position", inLong ? "LONG ▲" : inShort ? "SHORT ▼" : "WAITING", inLong ? cLong : inShort ? cShort : cWait)
+    dRow(7, "Open move", flat ? "—" : (mvNow >= 0 ? "+" : "") + str.tostring(mvNow, "#.##") + "%", mvNow >= 0 ? cLong : cShort)
+    dRow(8, "Stop / trail", na(curStop) ? "—" : str.tostring(curStop, format.mintick), color.white)
+    dRow(9, "Candle body", str.tostring(bodyX, "#.##") + "x / " + str.tostring(bigMult) + "x ATR", bodyX >= bigMult ? cGold : color.white)
+    dRow(10, "Volume", str.tostring(volX, "#.##") + "x / " + str.tostring(volMult) + "x avg", volX >= volMult ? cGold : color.white)
+    dRow(11, "Mode", dailyBear ? "Long + Short" : "Long only", dailyBear ? cShort : cLong)
+    dRow(12, "Risk · costs", str.tostring(riskPct) + "% · 0.11%/fill", color.new(color.white, 35))
+    table.cell(dash, 0, 13, okAll ? "✓ BTCUSDT.P · 4h" : "⚠ Use BINANCE:BTCUSDT.P on 4h", text_color = okAll ? color.new(color.white, 50) : color.orange, text_size = size.small)
+    table.merge_cells(dash, 0, 13, 1, 13)

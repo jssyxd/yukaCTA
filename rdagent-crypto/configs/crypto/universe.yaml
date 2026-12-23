@@ -1,0 +1,74 @@
+# ==============================================================================
+# 加密标的池（HIP-3 TradFi/RWA + 加密 native perp）
+# 数据源：CryptoHFTData hyperliquid_futures（符号形如 XYZ:AAPL）
+# Qlib 标的代码规则：':' → '_'，全大写（见 scripts/build_qlib_crypto.py）
+# ==============================================================================
+
+# --- 主标的：HIP-3 XYZ dex（149 个 TradFi/RWA 永续，实测 2026-12-12）-----------
+# 股票
+stocks:
+  - XYZ:AAPL      # Apple
+  - XYZ:AMZN      # Amazon
+  - XYZ:NVDA      # NVIDIA
+  - XYZ:TSLA      # Tesla
+  - XYZ:GOOGL     # Alphabet
+  - XYZ:META      # Meta
+  - XYZ:MSFT      # Microsoft
+  - XYZ:AMD       # AMD
+  - XYZ:ARM       # Arm
+  - XYZ:AMAT      # Applied Materials
+  - XYZ:ASML      # ASML
+  - XYZ:AVGO      # Broadcom
+  - XYZ:BABA      # 阿里巴巴
+  - XYZ:INTC      # Intel
+  - XYZ:COIN      # Coinbase
+  - XYZ:HOOD      # Robinhood
+  - XYZ:CRCL      # Circle
+  - XYZ:CRWV      # CoreWeave
+  - XYZ:AAOI      # Applied Optoelectronics
+  - XYZ:BOT       # 不确定 → 首轮剔除
+
+# 商品 / 外汇 / 指数
+macro:
+  - XYZ:GOLD      # 黄金
+  - XYZ:SILVER    # 白银
+  - XYZ:BRENTOIL  # 布伦特原油
+  - XYZ:WTI       # WTI 原油
+  - XYZ:COPPER    # 铜
+  - XYZ:CORN      # 玉米
+  - XYZ:EUR       # 欧元
+  - XYZ:GBP       # 英镑
+  - XYZ:DXY      # 美元指数
+  - XYZ:USA500    # 标普500
+  - XYZ:USTECH    # 纳斯达克100
+  - XYZ:USBOND    # 美债
+  - XYZ:SMALL2000 # 罗素2000
+
+# --- 备选 dex（同一数据源，直接换符号前缀即可）---------------------------------
+# 实测存在：cash(15) flx(15) vntl(15) hyna(24) km(22) para(36) mkts(5) io(23)
+alt_dexes:
+  cash: [CASH:AMZN, CASH:GOOGL, CASH:NVDA, CASH:TSLA, CASH:GOLD, CASH:HOOD, CASH:EWY]
+  flx:  [FLX:COIN, FLX:GOLD, FLX:COPPER, FLX:CRCL, FLX:GAS]
+  km:   [KM:AAPL, KM:BABA, KM:GOLD]
+  mkts: [MKTS:US500, MKTS:USTECH, MKTS:USBOND]
+
+# --- 加密 native perp（同一 exchange 下的非 HIP-3 标的）------------------------
+crypto_perps:
+  - BTCUSDT
+  - ETHUSDT
+  - SOLUSDT
+
+# --- 过滤规则（对照教程里 A 股的 min_market_cap / exclude_st 思路）--------------
+filters:
+  min_history_days: 60          # 上市不满 60 天的新 HIP-3 标的剔除
+  min_daily_quote_volume_usd: 500000   # 日成交额下限，滤掉没流动性的
+  max_missing_hours_ratio: 0.02 # CHD 缺测小时占比上限
+  exclude_new_listing_days: 30
+  # 明确剔除（oracle/流动性/事件风险）
+  blacklist: []
+
+# --- 基准 ---------------------------------------------------------------------
+benchmarks:
+  primary: XYZ:GOLD             # 抗通胀/避险口径的稳定基准
+  crypto: BTCUSDT
+  tradfi: XYZ:USA500

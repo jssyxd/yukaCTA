@@ -1,0 +1,102 @@
+{
+  "round_id": "rdagent-btcusdt-iter001",
+  "iteration": 1,
+  "performance": {
+    "sharpe_is_annual": -2.012006827188094,
+    "sharpe_oos_annual": -4.74831460511892,
+    "gross_sharpe_annual": 0.4471706791827849,
+    "net_sharpe_annual": -4.74831460511892,
+    "oos_skew": 1.0215404566979214,
+    "oos_kurtosis_excess": 23.87433767407484,
+    "wins_oos": 4143,
+    "turnover_per_bar": 0.022429952332303205,
+    "cost_sensitivity": [
+      {
+        "cost_multiple": 0.5,
+        "net_sharpe": -1.1792546510054647
+      },
+      {
+        "cost_multiple": 1.0,
+        "net_sharpe": -2.8048787986466324
+      },
+      {
+        "cost_multiple": 1.5,
+        "net_sharpe": -4.428087359587328
+      },
+      {
+        "cost_multiple": 2.0,
+        "net_sharpe": -6.0472775391862275
+      },
+      {
+        "cost_multiple": 3.0,
+        "net_sharpe": -9.267296598977783
+      }
+    ],
+    "subwindows": [
+      {
+        "label": "OOS-1",
+        "net_return": -0.019813023668132645,
+        "sharpe": -3.755668462410568
+      },
+      {
+        "label": "OOS-2",
+        "net_return": -0.030359715811352217,
+        "sharpe": -6.359062356110137
+      },
+      {
+        "label": "OOS-3",
+        "net_return": -0.01696149400458613,
+        "sharpe": -2.7402608036418683
+      },
+      {
+        "label": "OOS-4",
+        "net_return": -0.02437746313874678,
+        "sharpe": -4.150693961506254
+      },
+      {
+        "label": "OOS-5",
+        "net_return": -0.030331169781212974,
+        "sharpe": -6.557656570930834
+      },
+      {
+        "label": "OOS-6",
+        "net_return": -0.038385179504327516,
+        "sharpe": -9.036435508230493
+      },
+      {
+        "label": "OOS-7",
+        "net_return": -0.011901044437361619,
+        "sharpe": -1.8685323002136816
+      },
+      {
+        "label": "OOS-8",
+        "net_return": -0.018881589038784674,
+        "sharpe": -3.414716062451258
+      }
+    ]
+  },
+  "hypothesis_search": {
+    "n_trials": 366,
+    "n_factor_expressions_tried": 3,
+    "n_thresholds_tuned": 0,
+    "n_rounds_on_same_data": 1,
+    "n_features_selected": 60,
+    "same_bars_reused_across_rounds": true,
+    "selection_used_oos": false,
+    "preregistered": false,
+    "trial_sharpes": [
+      -2.012006827188094
+    ],
+    "search_space": "RD-Agent factor hypotheses (CoSTEER-written pandas over the ported F0..F59 template + new expressions) x IS/OOS split x sign/quantile signal mapping"
+  },
+  "improved_incumbent": true,
+  "feedback": {
+    "observations": "Three simple fixed-window 1h factors were implemented and tested on BTCUSDT: f_vwap_dev_24 (VWAP deviation / ATR), f_vol_ratio_6_24 (short/long realized vol ratio), and f_volume_z_24 (volume z-score). The combined IC is slightly positive but very small (0.00886), while the portfolio metrics against the prior SOTA are clearly worse: annualized excess return (with cost) dropped from -0.101146 to -0.168983, and max drawdown widened from -0.173411 to -0.203121. The prior SOTA had no recorded IC (nan), so the only meaningful comparison is the return/drawdown deterioration.",
+    "hypothesis_evaluation": "The hypothesis that these three simple, fixed-window per-instrument factors would capture short-term price overextension, volatility regime, and volume shocks in a way that improves Qlib's downstream predictive model is not supported by this run. Although the aggregate IC is non-zero (0.00886), the IC magnitude is negligible and the resulting portfolio's annualized return and drawdown are both worse than the SOTA baseline. This suggests the three factors either carry little incremental predictive signal for next-day returns or introduce noise/overfitting that degrades the learned model relative to the SOTA factor library. The hypothesis is therefore refuted in its current form.",
+    "new_hypothesis": "Instead of isolated 1h raw-window factors, build intraday-seasonality-normalized and cross-window consistency factors that are conditioned on volatility/volume regimes and on the existing yukaCTA feature priors ($F0-$F59). Concretely: (a) a seasonally-adjusted VWAP deviation (subtract the same-hour-of-day mean over the trailing 168h — a 7-day/168-bar window, since 1h crypto has strong intraday/7-day periodicity), (b) a volatility-regime-conditional momentum factor that rescales F0..F6 momentum by the 24h realized vol and outputs the interaction momentum * sign(vol_regime - 1), and (c) a volume-shock-weighted return factor where 1h log return is weighted by the volume z-score (weight = max(z, 0)) to isolate high-conviction bars. Also consider multi-window ensembles (e.g., average of 6/12/24-bar deviations) rather than single fixed windows.",
+    "reason": "Because the simple factors produced near-zero IC and degraded annualized return, the issue is likely not that price/volume information is useless, but that fixed windows ignore strong intraday and weekly periodicity of 1h crypto data, and that raw signals conflict with the existing SOTA feature set without being conditioned on volatility or volume regimes. Normalizing for hour-of-day / hour-of-week seasonality, and conditioning / interacting with existing yukaCTA prior features, should produce factors with higher signal-to-noise and more independent information from the SOTA library, which is what Qlib's model needs to boost excess returns. If that direction also fails to beat SOTA, the next step is to look at asymmetric jump/illiquidity proxies (high-low range vs ATR, Amihud-style |return|/volume) rather than more mean-reversion z-scores.",
+    "decision": false,
+    "acceptable": null,
+    "code_change_summary": ""
+  }
+}

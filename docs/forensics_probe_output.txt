@@ -1,0 +1,773 @@
+== LAYOUT ==
+file: yukaCTA.txt
+lines: 1836
+  comments/header                    first line: 1
+  F0..F27 definitions                first line: None
+  DC0..DC120 daily close series      first line: 91
+  DI/DV daily OPI/volume series      first line: 92
+  DR/PSUM/PSTD/QSUM/QSTD/PV/QV       first line: 238
+  PID (product id)                   first line: 270
+  CODELIKE YY/MM/SY/SM blocks        first line: 275
+  delivery-day arithmetic            first line: 389
+  F28..F59 definitions               first line: 396
+  READY gate                         first line: 459
+  TM0..TM422 trees                   first line: 460
+  TMSUM                              first line: 883
+  TS0..TS942 trees                   first line: 884
+  TSSUM                              first line: 1827
+  RSIDE/RCONF/RAW/SCORE              first line: 1828
+  trees parsed: TS=943 TM=423
+  unrecognised condition shapes: 0
+== TREES ==
+
+-- TS: direction head (TSSUM)
+  trees                 : 943
+  depth  min/med/max    : 9 / 13 / 22
+  split nodes  min/med/max : 62 / 62 / 62
+  leaves      min/med/max : 63 / 63 / 63
+  total leaves           : 59409
+  leaf sign  + / - / 0   : 29613 / 29796 / 0
+  |leaf| p05/p25/p50/p75/p95/max : 0.00104398 / 0.00658631 / 0.0132421 / 0.0210578 / 0.0337867 / 0.315575
+  sum of all leaf values : -19.713285  (net bias of the ensemble)
+  mean |leaf|            : 0.0150066
+  depth histogram        : 9:11, 10:75, 11:160, 12:188, 13:165, 14:122, 15:89, 16:64, 17:37, 18:19, 19:7, 20:3, 21:2, 22:1
+
+-- TM: confidence head (TMSUM)
+  trees                 : 423
+  depth  min/med/max    : 9 / 12 / 20
+  split nodes  min/med/max : 62 / 62 / 62
+  leaves      min/med/max : 63 / 63 / 63
+  total leaves           : 26649
+  leaf sign  + / - / 0   : 13846 / 12803 / 0
+  |leaf| p05/p25/p50/p75/p95/max : 0.000270632 / 0.0018129 / 0.00458333 / 0.0091813 / 0.0200247 / 0.0740634
+  sum of all leaf values : 26.061858  (net bias of the ensemble)
+  mean |leaf|            : 0.00667049
+  depth histogram        : 9:13, 10:47, 11:81, 12:89, 13:70, 14:58, 15:27, 16:22, 17:9, 18:5, 19:1, 20:1
+== FEATURE USAGE (split frequency) ==
+
+-- TS: 58466 split nodes over 943 trees
+  feat   name                        splits      %  trees      %
+  null-default table (feature, default) -> count   [default 1 = a NULL feature takes the TRUE branch]
+    F0    momentum_1               null->FALSE     44   null->TRUE     61
+    F1    momentum_2               null->FALSE     80   null->TRUE    114
+    F10   channel_4                null->FALSE      0   null->TRUE    150
+    F11   channel_16               null->FALSE      0   null->TRUE    286
+    F12   channel_64               null->FALSE      0   null->TRUE    370
+    F13   trend_fast_slow          null->FALSE    523   null->TRUE    539
+    F14   acceleration_4           null->FALSE     93   null->TRUE     87
+    F15   efficiency_16            null->FALSE    137   null->TRUE    197
+    F16   atr_ratio                null->FALSE      0   null->TRUE    516
+    F17   atr_percent              null->FALSE      0   null->TRUE   1524
+    F18   range_atr                null->FALSE      0   null->TRUE    286
+    F19   body_atr                 null->FALSE     71   null->TRUE     77
+    F2    momentum_4               null->FALSE     98   null->TRUE    134
+    F20   upper_wick               null->FALSE      0   null->TRUE    248
+    F21   lower_wick               null->FALSE      0   null->TRUE    163
+    F22   gap_atr                  null->FALSE    228   null->TRUE    288
+    F23   relative_volume          null->FALSE      0   null->TRUE    528
+    F24   volume_trend             null->FALSE      0   null->TRUE    770
+    F25   volume_pressure_4        null->FALSE    144   null->TRUE    159
+    F26   volume_pressure_16       null->FALSE    331   null->TRUE    374
+    F27   volume_impulse           null->FALSE     47   null->TRUE     93
+    F28   local_oi4                null->FALSE    158   null->TRUE    256
+    F29   local_oi16               null->FALSE    288   null->TRUE    439
+    F3    momentum_8               null->FALSE    172   null->TRUE    186
+    F30   local_hour_vol16         null->FALSE      0   null->TRUE   1005
+    F31   local_volume_oi          null->FALSE      0   null->TRUE   1094
+    F32   prev_mom3                null->FALSE    683   null->TRUE   1452
+    F33   partial_mom3             null->FALSE    352   null->TRUE   1095
+    F34   prev_mom5                null->FALSE    221   null->TRUE    368
+    F35   partial_mom5             null->FALSE     86   null->TRUE    231
+    F36   prev_mom20               null->FALSE    413   null->TRUE    851
+    F37   partial_mom20            null->FALSE    232   null->TRUE    666
+    F38   prev_mom60               null->FALSE   1011   null->TRUE   1217
+    F39   partial_mom60            null->FALSE    891   null->TRUE    910
+    F4    momentum_16              null->FALSE    142   null->TRUE    165
+    F40   prev_mom120              null->FALSE    509   null->TRUE    436
+    F41   partial_mom120           null->FALSE    444   null->TRUE    457
+    F42   prev_eff5                null->FALSE    140   null->TRUE    598
+    F43   partial_eff5             null->FALSE    130   null->TRUE    409
+    F44   prev_eff20               null->FALSE    572   null->TRUE   1252
+    F45   partial_eff20            null->FALSE    309   null->TRUE   1257
+    F46   prev_vol20               null->FALSE    559   null->TRUE   1551
+    F47   partial_vol20            null->FALSE    372   null->TRUE   1294
+    F48   prev_vol_ratio           null->FALSE    293   null->TRUE    664
+    F49   partial_vol_ratio        null->FALSE    193   null->TRUE    648
+    F5    momentum_32              null->FALSE    271   null->TRUE    233
+    F50   prev_oi5                 null->FALSE    127   null->TRUE   1155
+    F51   partial_oi5              null->FALSE     91   null->TRUE    803
+    F52   prev_volume_ratio        null->FALSE    227   null->TRUE   1040
+    F53   partial_volume_ratio     null->FALSE    268   null->TRUE   1712
+    F54   prev_close_channel20     null->FALSE    173   null->TRUE    563
+    F55   partial_close_channel20  null->FALSE    101   null->TRUE    419
+    F56   product_id               null->FALSE   8319   null->TRUE      0
+    F57   local_delivery_days      null->FALSE      0   null->TRUE   3088
+    F58   local_delivery_sin       null->FALSE    506   null->TRUE    586
+    F59   local_delivery_cos       null->FALSE    546   null->TRUE    716
+    F6    momentum_64              null->FALSE    551   null->TRUE    585
+    F7    mean_reversion_4         null->FALSE    118   null->TRUE    104
+    F8    mean_reversion_16        null->FALSE    182   null->TRUE    131
+    F9    mean_reversion_64        null->FALSE    224   null->TRUE    196
+  F56    product_id                    8319  14.23    898  95.23
+  F57    local_delivery_days           3088   5.28    843  89.40
+  F38    prev_mom60                    2228   3.81    780  82.71
+  F32    prev_mom3                     2135   3.65    797  84.52
+  F46    prev_vol20                    2110   3.61    749  79.43
+  F53    partial_volume_ratio          1980   3.39    750  79.53
+  F44    prev_eff20                    1824   3.12    755  80.06
+  F39    partial_mom60                 1801   3.08    754  79.96
+  F47    partial_vol20                 1666   2.85    714  75.72
+  F45    partial_eff20                 1566   2.68    721  76.46
+  F17    atr_percent                   1524   2.61    724  76.78
+  F33    partial_mom3                  1447   2.47    671  71.16
+  F50    prev_oi5                      1282   2.19    653  69.25
+  F52    prev_volume_ratio             1267   2.17    664  70.41
+  F36    prev_mom20                    1264   2.16    683  72.43
+  F59    local_delivery_cos            1262   2.16    651  69.03
+  F6     momentum_64                   1136   1.94    641  67.97
+  F31    local_volume_oi               1094   1.87    621  65.85
+  F58    local_delivery_sin            1092   1.87    616  65.32
+  F13    trend_fast_slow               1062   1.82    624  66.17
+  F30    local_hour_vol16              1005   1.72    575  60.98
+  F48    prev_vol_ratio                 957   1.64    529  56.10
+  F40    prev_mom120                    945   1.62    525  55.67
+  F41    partial_mom120                 901   1.54    527  55.89
+  F37    partial_mom20                  898   1.54    560  59.38
+  F51    partial_oi5                    894   1.53    541  57.37
+  F49    partial_vol_ratio              841   1.44    497  52.70
+  F24    volume_trend                   770   1.32    511  54.19
+  F42    prev_eff5                      738   1.26    460  48.78
+  F54    prev_close_channel20           736   1.26    476  50.48
+  F29    local_oi16                     727   1.24    451  47.83
+  F26    volume_pressure_16             705   1.21    442  46.87
+  F34    prev_mom5                      589   1.01    394  41.78
+  F43    partial_eff5                   539   0.92    370  39.24
+  F23    relative_volume                528   0.90    396  41.99
+  F55    partial_close_channel20        520   0.89    374  39.66
+  F22    gap_atr                        516   0.88    271  28.74
+  F16    atr_ratio                      516   0.88    348  36.90
+  F5     momentum_32                    504   0.86    376  39.87
+  F9     mean_reversion_64              420   0.72    320  33.93
+  F28    local_oi4                      414   0.71    301  31.92
+  F12    channel_64                     370   0.63    290  30.75
+  F3     momentum_8                     358   0.61    271  28.74
+  F15    efficiency_16                  334   0.57    261  27.68
+  F35    partial_mom5                   317   0.54    246  26.09
+  F8     mean_reversion_16              313   0.54    246  26.09
+  F4     momentum_16                    307   0.53    238  25.24
+  F25    volume_pressure_4              303   0.52    226  23.97
+  F11    channel_16                     286   0.49    239  25.34
+  F18    range_atr                      286   0.49    238  25.24
+  F20    upper_wick                     248   0.42    184  19.51
+  F2     momentum_4                     232   0.40    188  19.94
+  F7     mean_reversion_4               222   0.38    187  19.83
+  F1     momentum_2                     194   0.33    155  16.44
+  F14    acceleration_4                 180   0.31    146  15.48
+  F21    lower_wick                     163   0.28    130  13.79
+  F10    channel_4                      150   0.26    121  12.83
+  F19    body_atr                       148   0.25    126  13.36
+  F27    volume_impulse                 140   0.24    116  12.30
+  F0     momentum_1                     105   0.18     89   9.44
+
+-- TM: 26226 split nodes over 423 trees
+  feat   name                        splits      %  trees      %
+  null-default table (feature, default) -> count   [default 1 = a NULL feature takes the TRUE branch]
+    F0    momentum_1               null->FALSE      1   null->TRUE      6
+    F1    momentum_2               null->FALSE     32   null->TRUE     11
+    F10   channel_4                null->FALSE      0   null->TRUE     18
+    F11   channel_16               null->FALSE      0   null->TRUE     50
+    F12   channel_64               null->FALSE      0   null->TRUE    173
+    F13   trend_fast_slow          null->FALSE    255   null->TRUE    209
+    F14   acceleration_4           null->FALSE     10   null->TRUE     18
+    F15   efficiency_16            null->FALSE     63   null->TRUE     53
+    F16   atr_ratio                null->FALSE      0   null->TRUE     81
+    F17   atr_percent              null->FALSE      0   null->TRUE    741
+    F18   range_atr                null->FALSE      0   null->TRUE     40
+    F19   body_atr                 null->FALSE     11   null->TRUE      8
+    F2    momentum_4               null->FALSE     18   null->TRUE     24
+    F20   upper_wick               null->FALSE      0   null->TRUE     19
+    F21   lower_wick               null->FALSE      0   null->TRUE     29
+    F22   gap_atr                  null->FALSE     24   null->TRUE     22
+    F23   relative_volume          null->FALSE      0   null->TRUE     84
+    F24   volume_trend             null->FALSE      0   null->TRUE    292
+    F25   volume_pressure_4        null->FALSE     25   null->TRUE     22
+    F26   volume_pressure_16       null->FALSE    113   null->TRUE     93
+    F27   volume_impulse           null->FALSE      6   null->TRUE     18
+    F28   local_oi4                null->FALSE     28   null->TRUE     26
+    F29   local_oi16               null->FALSE    112   null->TRUE    141
+    F3    momentum_8               null->FALSE     26   null->TRUE     35
+    F30   local_hour_vol16         null->FALSE      0   null->TRUE    390
+    F31   local_volume_oi          null->FALSE      0   null->TRUE    223
+    F32   prev_mom3                null->FALSE    278   null->TRUE    688
+    F33   partial_mom3             null->FALSE    117   null->TRUE    275
+    F34   prev_mom5                null->FALSE     69   null->TRUE    280
+    F35   partial_mom5             null->FALSE     28   null->TRUE    152
+    F36   prev_mom20               null->FALSE    270   null->TRUE    522
+    F37   partial_mom20            null->FALSE    100   null->TRUE    362
+    F38   prev_mom60               null->FALSE    525   null->TRUE    593
+    F39   partial_mom60            null->FALSE    469   null->TRUE    498
+    F4    momentum_16              null->FALSE     60   null->TRUE     61
+    F40   prev_mom120              null->FALSE    312   null->TRUE    219
+    F41   partial_mom120           null->FALSE    308   null->TRUE    224
+    F42   prev_eff5                null->FALSE     52   null->TRUE    261
+    F43   partial_eff5             null->FALSE     35   null->TRUE    151
+    F44   prev_eff20               null->FALSE    321   null->TRUE    752
+    F45   partial_eff20            null->FALSE    155   null->TRUE    455
+    F46   prev_vol20               null->FALSE    230   null->TRUE    933
+    F47   partial_vol20            null->FALSE    141   null->TRUE    710
+    F48   prev_vol_ratio           null->FALSE     93   null->TRUE    490
+    F49   partial_vol_ratio        null->FALSE     55   null->TRUE    254
+    F5    momentum_32              null->FALSE    121   null->TRUE     71
+    F50   prev_oi5                 null->FALSE     48   null->TRUE    471
+    F51   partial_oi5              null->FALSE     33   null->TRUE    269
+    F52   prev_volume_ratio        null->FALSE     79   null->TRUE    315
+    F53   partial_volume_ratio     null->FALSE    110   null->TRUE    443
+    F54   prev_close_channel20     null->FALSE     51   null->TRUE    179
+    F55   partial_close_channel20  null->FALSE     30   null->TRUE    156
+    F56   product_id               null->FALSE   4972   null->TRUE      0
+    F57   local_delivery_days      null->FALSE      0   null->TRUE   1923
+    F58   local_delivery_sin       null->FALSE    260   null->TRUE    236
+    F59   local_delivery_cos       null->FALSE    214   null->TRUE    383
+    F6    momentum_64              null->FALSE    213   null->TRUE    318
+    F7    mean_reversion_4         null->FALSE     36   null->TRUE     23
+    F8    mean_reversion_16        null->FALSE     27   null->TRUE     21
+    F9    mean_reversion_64        null->FALSE     74   null->TRUE    102
+  F56    product_id                    4972  18.96    405  95.74
+  F57    local_delivery_days           1923   7.33    388  91.73
+  F46    prev_vol20                    1163   4.43    372  87.94
+  F38    prev_mom60                    1118   4.26    365  86.29
+  F44    prev_eff20                    1073   4.09    358  84.63
+  F39    partial_mom60                  967   3.69    354  83.69
+  F32    prev_mom3                      966   3.68    361  85.34
+  F47    partial_vol20                  851   3.24    346  81.80
+  F36    prev_mom20                     792   3.02    350  82.74
+  F17    atr_percent                    741   2.83    344  81.32
+  F45    partial_eff20                  610   2.33    318  75.18
+  F59    local_delivery_cos             597   2.28    317  74.94
+  F48    prev_vol_ratio                 583   2.22    295  69.74
+  F53    partial_volume_ratio           553   2.11    295  69.74
+  F41    partial_mom120                 532   2.03    268  63.36
+  F6     momentum_64                    531   2.02    279  65.96
+  F40    prev_mom120                    531   2.02    283  66.90
+  F50    prev_oi5                       519   1.98    279  65.96
+  F58    local_delivery_sin             496   1.89    295  69.74
+  F13    trend_fast_slow                464   1.77    277  65.48
+  F37    partial_mom20                  462   1.76    271  64.07
+  F52    prev_volume_ratio              394   1.50    222  52.48
+  F33    partial_mom3                   392   1.49    245  57.92
+  F30    local_hour_vol16               390   1.49    239  56.50
+  F34    prev_mom5                      349   1.33    231  54.61
+  F42    prev_eff5                      313   1.19    196  46.34
+  F49    partial_vol_ratio              309   1.18    218  51.54
+  F51    partial_oi5                    302   1.15    207  48.94
+  F24    volume_trend                   292   1.11    191  45.15
+  F29    local_oi16                     253   0.96    183  43.26
+  F54    prev_close_channel20           230   0.88    175  41.37
+  F31    local_volume_oi                223   0.85    165  39.01
+  F26    volume_pressure_16             206   0.79    149  35.22
+  F5     momentum_32                    192   0.73    150  35.46
+  F43    partial_eff5                   186   0.71    142  33.57
+  F55    partial_close_channel20        186   0.71    149  35.22
+  F35    partial_mom5                   180   0.69    142  33.57
+  F9     mean_reversion_64              176   0.67    140  33.10
+  F12    channel_64                     173   0.66    137  32.39
+  F4     momentum_16                    121   0.46     88  20.80
+  F15    efficiency_16                  116   0.44     98  23.17
+  F23    relative_volume                 84   0.32     74  17.49
+  F16    atr_ratio                       81   0.31     65  15.37
+  F3     momentum_8                      61   0.23     53  12.53
+  F7     mean_reversion_4                59   0.22     56  13.24
+  F28    local_oi4                       54   0.21     50  11.82
+  F11    channel_16                      50   0.19     43  10.17
+  F8     mean_reversion_16               48   0.18     43  10.17
+  F25    volume_pressure_4               47   0.18     38   8.98
+  F22    gap_atr                         46   0.18     38   8.98
+  F1     momentum_2                      43   0.16     36   8.51
+  F2     momentum_4                      42   0.16     37   8.75
+  F18    range_atr                       40   0.15     34   8.04
+  F21    lower_wick                      29   0.11     27   6.38
+  F14    acceleration_4                  28   0.11     24   5.67
+  F27    volume_impulse                  24   0.09     23   5.44
+  F20    upper_wick                      19   0.07     15   3.55
+  F19    body_atr                        19   0.07     17   4.02
+  F10    channel_4                       18   0.07     16   3.78
+  F0     momentum_1                       7   0.03      7   1.65
+
+-- TS/TM asymmetry
+  features used only by TS : []
+  features used only by TM : []
+  features used by both    : 60
+  top-12 shared features by combined share, with TS%/TM% and rank shift:
+    F56    product_id               TS  14.23% (rank  0) | TM  18.96% (rank  0)
+    F57    local_delivery_days      TS   5.28% (rank  1) | TM   7.33% (rank  1)
+    F38    prev_mom60               TS   3.81% (rank  2) | TM   4.26% (rank  3)
+    F46    prev_vol20               TS   3.61% (rank  4) | TM   4.43% (rank  2)
+    F32    prev_mom3                TS   3.65% (rank  3) | TM   3.68% (rank  6)
+    F44    prev_eff20               TS   3.12% (rank  6) | TM   4.09% (rank  4)
+    F39    partial_mom60            TS   3.08% (rank  7) | TM   3.69% (rank  5)
+    F47    partial_vol20            TS   2.85% (rank  8) | TM   3.24% (rank  7)
+    F53    partial_volume_ratio     TS   3.39% (rank  5) | TM   2.11% (rank 13)
+    F17    atr_percent              TS   2.61% (rank 10) | TM   2.83% (rank  9)
+    F36    prev_mom20               TS   2.16% (rank 14) | TM   3.02% (rank  8)
+    F45    partial_eff20            TS   2.68% (rank  9) | TM   2.33% (rank 10)
+== THRESHOLD GRID FORENSICS ==
+
+-- TS: 50147 numeric thresholds over 59 features
+  on a k+0.5 lattice point : 13708 / 50147 = 27.34%
+  decimal-count histogram : 11d:169, 12d:7151, 13d:3985, 14d:3774, 15d:2555, 16d:17253, 17d:10008, 18d:4705, 19d:540, 20d:7
+  feat   name                          n distinct   recur   half%  quant
+  F57    local_delivery_days        3088      226   13.66  100.00    yes
+  F38    prev_mom60                 2228      247    9.02    0.00     no
+  F32    prev_mom3                  2135      241    8.86    0.00     no
+  F46    prev_vol20                 2110      251    8.41    0.00     no
+  F53    partial_volume_ratio       1980      243    8.15    0.00     no
+  F44    prev_eff20                 1824      213    8.56    0.00     no
+  F39    partial_mom60              1801      244    7.38    0.00     no
+  F47    partial_vol20              1666      246    6.77    0.00     no
+  F45    partial_eff20              1566      196    7.99    0.00     no
+  F17    atr_percent                1524      250    6.10   98.75    yes
+  F33    partial_mom3               1447      226    6.40    0.00     no
+  F50    prev_oi5                   1282      244    5.25    0.00     no
+  F52    prev_volume_ratio          1267      239    5.30    0.00     no
+  F36    prev_mom20                 1264      226    5.59    0.00     no
+  F59    local_delivery_cos         1262        7  180.29    0.00     no
+  F6     momentum_64                1136      242    4.69   92.25    yes
+  F31    local_volume_oi            1094      232    4.72    0.00     no
+  F58    local_delivery_sin         1092        6  182.00    0.00     no
+  F13    trend_fast_slow            1062      235    4.52   79.76    yes
+  F30    local_hour_vol16           1005      235    4.28    0.00     no
+  F48    prev_vol_ratio              957      237    4.04    0.00     no
+  F40    prev_mom120                 945      218    4.33    0.00     no
+  F41    partial_mom120              901      212    4.25    0.00     no
+  F37    partial_mom20               898      205    4.38    0.00     no
+  F51    partial_oi5                 894      238    3.76    0.00     no
+  F49    partial_vol_ratio           841      224    3.75    0.00     no
+  F24    volume_trend                770      212    3.63   96.23    yes
+  F42    prev_eff5                   738      235    3.14    0.00     no
+  F54    prev_close_channel20        736      219    3.36    0.00     no
+  F29    local_oi16                  727      219    3.32    0.00     no
+  F26    volume_pressure_16          705      216    3.26   99.15    yes
+  F34    prev_mom5                   589      207    2.85    0.00     no
+  F43    partial_eff5                539      195    2.76    0.19     no
+  F23    relative_volume             528      191    2.76   90.91    yes
+  F55    partial_close_channel20     520      196    2.65    0.00     no
+  F22    gap_atr                     516      143    3.61   67.25    yes
+  F16    atr_ratio                   516      203    2.54   99.22    yes
+  F5     momentum_32                 504      192    2.62   93.25    yes
+  F9     mean_reversion_64           420      181    2.32   66.90    yes
+  F28    local_oi4                   414      187    2.21    0.00     no
+  F12    channel_64                  370      158    2.34   97.03    yes
+  F3     momentum_8                  358      170    2.11   81.28    yes
+  F15    efficiency_16               334      155    2.15   92.81    yes
+  F35    partial_mom5                317      158    2.01    0.00     no
+  F8     mean_reversion_16           313      156    2.01   86.58    yes
+  F4     momentum_16                 307      158    1.94   84.36    yes
+  F25    volume_pressure_4           303      154    1.97   92.41    yes
+  F11    channel_16                  286      146    1.96   89.51    yes
+  F18    range_atr                   286      145    1.97   69.93    yes
+  F20    upper_wick                  248      133    1.86   84.68    yes
+  F2     momentum_4                  232      130    1.78   87.07    yes
+  F7     mean_reversion_4            222      127    1.75   79.28    yes
+  F1     momentum_2                  194      115    1.69   64.43    yes
+  F14    acceleration_4              180      116    1.55   98.33    yes
+  F21    lower_wick                  163       99    1.65   86.50    yes
+  F10    channel_4                   150      101    1.49   77.33    yes
+  F19    body_atr                    148       97    1.53   79.05    yes
+  F27    volume_impulse              140       95    1.47   82.86    yes
+  F0     momentum_1                  105       70    1.50   79.05    yes
+  quantised-feature thresholds: 13707/15108 = 90.73% on k+0.5
+  continuous-feature thresholds: 1/35039 = 0.00% on k+0.5
+
+-- TM: 21254 numeric thresholds over 59 features
+  on a k+0.5 lattice point : 5194 / 21254 = 24.44%
+  decimal-count histogram : 11d:133, 12d:2469, 13d:1043, 14d:2070, 15d:1574, 16d:7939, 17d:3818, 18d:2047, 19d:160, 20d:1
+  feat   name                          n distinct   recur   half%  quant
+  F57    local_delivery_days        1923      219    8.78  100.00    yes
+  F46    prev_vol20                 1163      238    4.89    0.00     no
+  F38    prev_mom60                 1118      226    4.95    0.00     no
+  F44    prev_eff20                 1073      201    5.34    0.00     no
+  F39    partial_mom60               967      229    4.22    0.00     no
+  F32    prev_mom3                   966      230    4.20    0.00     no
+  F47    partial_vol20               851      226    3.77    0.00     no
+  F36    prev_mom20                  792      207    3.83    0.00     no
+  F17    atr_percent                 741      217    3.41   92.44    yes
+  F45    partial_eff20               610      151    4.04    0.00     no
+  F59    local_delivery_cos          597        7   85.29    0.00     no
+  F48    prev_vol_ratio              583      190    3.07    0.00     no
+  F53    partial_volume_ratio        553      145    3.81    0.00     no
+  F41    partial_mom120              532      177    3.01    0.00     no
+  F6     momentum_64                 531      200    2.65   88.32    yes
+  F40    prev_mom120                 531      180    2.95    0.00     no
+  F50    prev_oi5                    519      203    2.56    0.00     no
+  F58    local_delivery_sin          496        6   82.67    0.00     no
+  F13    trend_fast_slow             464      189    2.46   80.17    yes
+  F37    partial_mom20               462      166    2.78    0.00     no
+  F52    prev_volume_ratio           394      180    2.19    0.00     no
+  F33    partial_mom3                392      155    2.53    0.00     no
+  F30    local_hour_vol16            390      163    2.39    0.00     no
+  F34    prev_mom5                   349      148    2.36    0.00     no
+  F42    prev_eff5                   313      142    2.20    0.00     no
+  F49    partial_vol_ratio           309      152    2.03    0.00     no
+  F51    partial_oi5                 302      154    1.96    0.00     no
+  F24    volume_trend                292       93    3.14   86.99    yes
+  F29    local_oi16                  253      135    1.87    0.00     no
+  F54    prev_close_channel20        230      133    1.73    0.00     no
+  F31    local_volume_oi             223      129    1.73    0.00     no
+  F26    volume_pressure_16          206      116    1.78   93.20    yes
+  F5     momentum_32                 192       94    2.04   85.94    yes
+  F43    partial_eff5                186       98    1.90    0.00     no
+  F55    partial_close_channel20     186      109    1.71    0.00     no
+  F35    partial_mom5                180       93    1.94    0.00     no
+  F9     mean_reversion_64           176      115    1.53   71.02    yes
+  F12    channel_64                  173       96    1.80   99.42    yes
+  F4     momentum_16                 121       83    1.46   83.47    yes
+  F15    efficiency_16               116       72    1.61   83.62    yes
+  F23    relative_volume              84       58    1.45   95.24    yes
+  F16    atr_ratio                    81       55    1.47  100.00    yes
+  F3     momentum_8                   61       44    1.39   83.61    yes
+  F7     mean_reversion_4             59       26    2.27   77.97    yes
+  F28    local_oi4                    54       41    1.32    0.00     no
+  F11    channel_16                   50       39    1.28   86.00    yes
+  F8     mean_reversion_16            48       34    1.41   91.67    yes
+  F25    volume_pressure_4            47       38    1.24   95.74    yes
+  F22    gap_atr                      46       37    1.24   73.91    yes
+  F1     momentum_2                   43       24    1.79   74.42    yes
+  F2     momentum_4                   42       27    1.56   85.71    yes
+  F18    range_atr                    40       25    1.60   47.50    yes
+  F21    lower_wick                   29       25    1.16   96.55    yes
+  F14    acceleration_4               28       25    1.12  100.00    yes
+  F27    volume_impulse               24       21    1.14   87.50    yes
+  F20    upper_wick                   19       19    1.00  100.00    yes
+  F19    body_atr                     19       14    1.36   84.21    yes
+  F10    channel_4                    18       15    1.20   66.67    yes
+  F0     momentum_1                    7        6    1.17   57.14    yes
+  quantised-feature thresholds: 5194/5680 = 91.44% on k+0.5
+  continuous-feature thresholds: 0/15574 = 0.00% on k+0.5
+
+-- cross-head threshold sharing (identical numeric thresholds used by both heads)
+  features with shared thresholds: 59 -> {'F0': 3, 'F1': 13, 'F10': 6, 'F11': 24, 'F12': 67, 'F13': 174, 'F14': 10, 'F15': 43, 'F16': 46, 'F17': 214, 'F18': 13, 'F19': 8, 'F2': 13, 'F20': 8, 'F21': 11, 'F22': 24, 'F23': 46, 'F24': 77, 'F25': 28, 'F26': 100, 'F27': 9, 'F28': 28, 'F29': 121, 'F3': 32, 'F30': 151, 'F31': 119, 'F32': 222, 'F33': 139, 'F34': 117, 'F35': 56, 'F36': 181, 'F37': 133, 'F38': 220, 'F39': 221, 'F4': 55, 'F40': 159, 'F41': 156, 'F42': 135, 'F43': 77, 'F44': 167, 'F45': 121, 'F46': 237, 'F47': 220, 'F48': 178, 'F49': 131, 'F5': 76, 'F50': 195, 'F51': 145, 'F52': 169, 'F53': 142, 'F54': 115, 'F55': 85, 'F57': 213, 'F58': 6, 'F59': 7, 'F6': 189, 'F7': 13, 'F8': 22, 'F9': 80}
+  distinct numeric thresholds: TS=10437 TM=6544 UNION=11234
+  total split tests over both heads: 84692  -> reuse factor 7.539x
+  features whose two heads use an IDENTICAL ordered threshold list: 0 / 59
+  longest common prefix of the two heads' ordered grids (top 12 features by TS usage):
+    F46   common prefix =  14 of TS 251 / TM 238
+    F17   common prefix =   0 of TS 250 / TM 217
+    F38   common prefix =   0 of TS 247 / TM 226
+    F47   common prefix =  10 of TS 246 / TM 226
+    F39   common prefix =   0 of TS 244 / TM 229
+    F50   common prefix =   5 of TS 244 / TM 203
+    F53   common prefix =   0 of TS 243 / TM 145
+    F6    common prefix =   0 of TS 242 / TM 200
+    F32   common prefix =   0 of TS 241 / TM 230
+    F52   common prefix =   2 of TS 239 / TM 180
+    F51   common prefix =   0 of TS 238 / TM 154
+    F48   common prefix =   0 of TS 237 / TM 190
+  F46 lowest 12 thresholds, TS: [0.00338833754338346, 0.0037170232929410974, 0.003964622161002209, 0.0041970102094859825, 0.004388458440524739, 0.004568837739490251, 0.004767283722347085, 0.004985630929335987, 0.0051653527124977195, 0.005309031551549944, 0.005446683149751813, 0.005573194892861112]
+  F46 lowest 12 thresholds, TM: [0.00338833754338346, 0.0037170232929410974, 0.003964622161002209, 0.0041970102094859825, 0.004388458440524739, 0.004568837739490251, 0.004767283722347085, 0.004985630929335987, 0.0051653527124977195, 0.005309031551549944, 0.005446683149751813, 0.005573194892861112]
+  F46 lowest-12 lists identical: True
+== F56 (PID / product id) GATE ANALYSIS ==
+  PID table (26 products):
+    F56=  0 -> AG
+    F56=  1 -> AL
+    F56=  2 -> AU
+    F56=  3 -> BU
+    F56=  4 -> C
+    F56=  5 -> CF
+    F56=  6 -> CU
+    F56=  7 -> FG
+    F56=  8 -> HC
+    F56=  9 -> I
+    F56= 10 -> IC
+    F56= 11 -> IF
+    F56= 12 -> J
+    F56= 13 -> JM
+    F56= 14 -> M
+    F56= 15 -> MA
+    F56= 16 -> NI
+    F56= 17 -> P
+    F56= 18 -> RB
+    F56= 19 -> RU
+    F56= 20 -> SA
+    F56= 21 -> SC
+    F56= 22 -> SR
+    F56= 23 -> TA
+    F56= 24 -> Y
+    F56= 25 -> ZN
+
+-- TS
+  trees                       : 943
+  trees containing an F56 gate: 898 (95.23%)
+  F56 split nodes             : 8319
+  leaves                      : 59409
+  leaves behind an F56 gate   : 50715 (85.37%)
+  |leaf| mass                 : 891.528
+  |leaf| mass behind F56 gate : 764.281 (85.73%)
+  distinct F56 sets used      : 6028
+  product-id occurrence in F56 gates (id -> count of gates containing it):
+    0:1933, 1:2074, 2:1927, 3:2469, 4:2197, 5:2341, 6:1886, 7:2563, 8:2293, 9:2408, 10:2052, 11:2104, 12:2160, 13:2499, 14:2669, 15:2360, 16:1966, 17:2317, 18:2240, 19:2491, 20:2667, 21:2268, 22:2272, 23:2274, 24:2367, 25:2050
+  products never appearing in any F56 gate: []
+  8 most common F56 gate sets:
+    x  90  {I}
+    x  68  {M}
+    x  60  {MA,RU}
+    x  23  {MA}
+    x  22  {AG,AU,RU}
+    x  18  {C}
+    x  17  {I,IC,IF}
+    x  16  {M,Y}
+
+-- TM
+  trees                       : 423
+  trees containing an F56 gate: 405 (95.74%)
+  F56 split nodes             : 4972
+  leaves                      : 26649
+  leaves behind an F56 gate   : 24554 (92.14%)
+  |leaf| mass                 : 177.762
+  |leaf| mass behind F56 gate : 165.511 (93.11%)
+  distinct F56 sets used      : 3620
+  product-id occurrence in F56 gates (id -> count of gates containing it):
+    0:897, 1:1079, 2:962, 3:1230, 4:1140, 5:1322, 6:991, 7:1436, 8:1252, 9:1391, 10:1185, 11:1157, 12:1335, 13:1393, 14:1326, 15:1245, 16:1005, 17:1401, 18:1330, 19:1280, 20:1437, 21:1068, 22:1232, 23:1173, 24:1336, 25:999
+  products never appearing in any F56 gate: []
+  8 most common F56 gate sets:
+    x  27  {FG,HC,I,IC,J,JM,M,P,RB,SA,Y}
+    x  25  {M}
+    x  25  {MA,RU}
+    x  24  {RU}
+    x  18  {FG,JM,P,SA}
+    x  18  {SA}
+    x  15  {I}
+    x  14  {J,JM}
+== F57 (days to delivery) + F58/F59 (seasonality) ==
+
+-- TS
+  trees with an F57 split : 843 (89.40%), 3088 split nodes (5.28% of all splits)
+  F58 splits: 1092   F59 splits: 1262
+  distinct F57 thresholds: 226 -> 125.5, 203.5, 167.5, 202.5, 162.5, 166.5, 18.5, 158.5, 236.5, 221.5, 50.5, 185.5, 215.5, 107.5, 103.5, 115.5, 204.5, 177.5, 180.5, 183.5
+
+-- TM
+  trees with an F57 split : 388 (91.73%), 1923 split nodes (7.33% of all splits)
+  F58 splits: 496   F59 splits: 597
+  distinct F57 thresholds: 219 -> 197.5, 139.5, 71.5, 161.5, 115.5, 48.5, 26.5, 145.5, 130.5, 38.5, 112.5, 39.5, 45.5, 64.5, 154.5, 188.5, 32.5, 51.5, 54.5, 140.5
+== CODELIKE CONTRACT CODES -> CALENDAR SPAN ==
+  distinct 4-digit codes: 1696   distinct 3-digit codes: 1696
+  3-digit validity windows (TYEAR guards): [(2016, 2019), (2017, 2020), (2018, 2021), (2019, 2022), (2020, 2023), (2021, 2024), (2022, 2025), (2023, 2026), (2024, 2027), (2025, 2028)]
+  per-symbol delivery coverage (4-digit codes, first..last delivery month):
+    AG   2019-06 .. 2028-12  (60 codes)
+    AL   2019-05 .. 2028-12  (65 codes)
+    AU   2019-06 .. 2028-12  (60 codes)
+    BU   2019-06 .. 2028-12  (66 codes)
+    C    2019-05 .. 2028-12  (65 codes)
+    CF   2019-05 .. 2028-12  (65 codes)
+    CU   2019-05 .. 2028-12  (65 codes)
+    FG   2019-05 .. 2028-12  (65 codes)
+    HC   2019-05 .. 2028-12  (65 codes)
+    I    2019-05 .. 2028-12  (65 codes)
+    IC   2019-06 .. 2028-12  (71 codes)
+    IF   2019-06 .. 2028-12  (71 codes)
+    J    2019-05 .. 2028-12  (65 codes)
+    JM   2019-05 .. 2028-12  (65 codes)
+    M    2019-05 .. 2028-12  (65 codes)
+    MA   2019-05 .. 2028-12  (65 codes)
+    NI   2019-05 .. 2028-12  (65 codes)
+    P    2019-05 .. 2028-12  (65 codes)
+    RB   2019-05 .. 2028-12  (65 codes)
+    RU   2019-05 .. 2028-12  (65 codes)
+    SA   2020-05 .. 2028-12  (62 codes)
+    SC   2019-06 .. 2028-12  (71 codes)
+    SR   2019-05 .. 2028-12  (65 codes)
+    TA   2019-05 .. 2028-12  (65 codes)
+    Y    2019-05 .. 2028-12  (65 codes)
+    ZN   2019-05 .. 2028-12  (65 codes)
+  4-digit implied delivery months: 2019-2019-5 .. 2028-2028-12  (n=1696)
+  3-digit implied delivery months (2016-2019 window): 2019-2019-5 .. 2028-2028-12 (n=1696)
+  overall span: 2019 .. 2028
+  earliest 12 distinct (symbol,code) by implied date:
+    AL1905  -> 2019-05
+    AL905  -> 2019-05
+    C1905  -> 2019-05
+    C905  -> 2019-05
+    CF1905  -> 2019-05
+    CF905  -> 2019-05
+    CU1905  -> 2019-05
+    CU905  -> 2019-05
+    FG1905  -> 2019-05
+    FG905  -> 2019-05
+    HC1905  -> 2019-05
+    HC905  -> 2019-05
+  latest 12 distinct (symbol,code) by implied date:
+    ZN812  -> 2028-12
+    ZN2812  -> 2028-12
+    Y812  -> 2028-12
+    Y2812  -> 2028-12
+    TA812  -> 2028-12
+    TA2812  -> 2028-12
+    SR812  -> 2028-12
+    SR2812  -> 2028-12
+    SC812  -> 2028-12
+    SC2812  -> 2028-12
+    SA812  -> 2028-12
+    SA2812  -> 2028-12
+  symbols with 4-digit codes only : []
+  symbols with 3-digit codes only : []
+  symbols with both generations   : ['AG', 'AL', 'AU', 'BU', 'C', 'CF', 'CU', 'FG', 'HC', 'I', 'IC', 'IF', 'J', 'JM', 'M', 'MA', 'NI', 'P', 'RB', 'RU', 'SA', 'SC', 'SR', 'TA', 'Y', 'ZN']
+  all symbols (26): ['AG', 'AL', 'AU', 'BU', 'C', 'CF', 'CU', 'FG', 'HC', 'I', 'IC', 'IF', 'J', 'JM', 'M', 'MA', 'NI', 'P', 'RB', 'RU', 'SA', 'SC', 'SR', 'TA', 'Y', 'ZN']
+  TYEAR guard occurrences: 3392 (distinct forms: ['TYEAR>=2016 AND TYEAR<=2019', 'TYEAR>=2017 AND TYEAR<=2020', 'TYEAR>=2018 AND TYEAR<=2021', 'TYEAR>=2019 AND TYEAR<=2022', 'TYEAR>=2020 AND TYEAR<=2023', 'TYEAR>=2021 AND TYEAR<=2024', 'TYEAR>=2022 AND TYEAR<=2025', 'TYEAR>=2023 AND TYEAR<=2026', 'TYEAR>=2024 AND TYEAR<=2027', 'TYEAR>=2025 AND TYEAR<=2028'])
+== FEATURE SCALING CLASSIFICATION ==
+  integer-quantised (INTPART(x*10000), clip [-20,20] then *10000): 28
+    ['F0', 'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'F11', 'F12', 'F13', 'F14', 'F15', 'F16', 'F17', 'F18', 'F19', 'F20', 'F21', 'F22', 'F23', 'F24', 'F25', 'F26', 'F27']
+  not quantised: 32
+    ['F28', 'F29', 'F30', 'F31', 'F32', 'F33', 'F34', 'F35', 'F36', 'F37', 'F38', 'F39', 'F40', 'F41', 'F42', 'F43', 'F44', 'F45', 'F46', 'F47', 'F48', 'F49', 'F50', 'F51', 'F52', 'F53', 'F54', 'F55', 'F56', 'F57', 'F58', 'F59']
+  of F0..F27, expressions containing the clip MAX(-20,MIN(20,...)): 0
+  continuous-feature expression shapes:
+    F28   local_oi4                  ratio/pct  null-guarded=False
+    F29   local_oi16                 ratio/pct  null-guarded=False
+    F30   local_hour_vol16           ratio/pct  null-guarded=False
+    F31   local_volume_oi            ratio/pct  null-guarded=False
+    F32   prev_mom3                  ratio/pct  null-guarded=True
+    F33   partial_mom3               ratio/pct  null-guarded=True
+    F34   prev_mom5                  ratio/pct  null-guarded=True
+    F35   partial_mom5               ratio/pct  null-guarded=True
+    F36   prev_mom20                 ratio/pct  null-guarded=True
+    F37   partial_mom20              ratio/pct  null-guarded=True
+    F38   prev_mom60                 ratio/pct  null-guarded=True
+    F39   partial_mom60              ratio/pct  null-guarded=True
+    F40   prev_mom120                ratio/pct  null-guarded=True
+    F41   partial_mom120             ratio/pct  null-guarded=True
+    F42   prev_eff5                  ratio/pct  null-guarded=True
+    F43   partial_eff5               ratio/pct  null-guarded=True
+    F44   prev_eff20                 ratio/pct  null-guarded=True
+    F45   partial_eff20              ratio/pct  null-guarded=True
+    F46   prev_vol20                 level      null-guarded=False
+    F47   partial_vol20              level      null-guarded=False
+    F48   prev_vol_ratio             ratio/pct  null-guarded=False
+    F49   partial_vol_ratio          ratio/pct  null-guarded=False
+    F50   prev_oi5                   ratio/pct  null-guarded=True
+    F51   partial_oi5                ratio/pct  null-guarded=True
+    F52   prev_volume_ratio          ratio/pct  null-guarded=True
+    F53   partial_volume_ratio       ratio/pct  null-guarded=True
+    F54   prev_close_channel20       ratio/pct  null-guarded=True
+    F55   partial_close_channel20    ratio/pct  null-guarded=True
+    F56   product_id                 level      null-guarded=False
+    F57   local_delivery_days        level      null-guarded=False
+    F58   local_delivery_sin         level      null-guarded=False
+    F59   local_delivery_cos         level      null-guarded=False
+== READOUT DYNAMICS (TSSUM / TMSUM -> SIDE, CONF) ==
+
+-- TS (TSSUM)
+  leaves: 59409   sum=-19.7133  mean leaf=-0.000331823
+  per-tree max sum (upper bound) : 34.707
+  per-tree min sum (lower bound) : -38.109
+  naive sum-of-negatives / sum-of-positives: -455.621 / 435.907
+  random-leaf model: E[TSSUM]=-0.312909  sd=0.555781
+  P(TSSUM >= 0) under the model = 0.2867
+
+-- TM (TMSUM)
+  leaves: 26649   sum=26.0619  mean leaf=0.000977968
+  per-tree max sum (upper bound) : 10.6854
+  per-tree min sum (lower bound) : -9.72032
+  naive sum-of-negatives / sum-of-positives: -75.8501 / 101.912
+  random-leaf model: E[TMSUM]=0.41368  sd=0.192711
+  P(TMSUM >= 0) under the model = 0.9841
+
+-- RCONF = EXP(clamp(TMSUM, -8, 8))
+  random-leaf mean     = 0.41368  -> EXP() = 1.512374
+  random-leaf sd       = 0.192711  -> EXP() = 1.212533
+  clamp floor EXP(-8) = 0.000335463   ceiling EXP(+8) = 2980.96
+  NOTE: a TMSUM within +/-0.01 of zero maps to CONF in [0.990, 1.010].
+== STRUCTURE: leaf budget, boosting rounds, tree shape ==
+
+-- TS
+  splits-per-tree histogram : {62: 943}
+  leaves-per-tree histogram : {63: 943}
+  distinct leaf values overall: 59409 over 59409 leaves (0 leaves reuse an already-seen value = 0.00%)
+  sibling leaf pairs with identical value (merge evidence): 0
+  per-tree leaf-sum: min=-0.655852 max=15.7097 mean=-0.0209049 sd=0.521183
+  tree 0 leaf-sum = 15.7097   tree 1..9 leaf-sums = -0.2621, -0.3302, -0.6559, -0.2715, -0.2313, -0.3402, -0.343, -0.4038, -0.342
+  per-tree median |leaf|: first 5 = [0.251289, 0.032214, 0.028781, 0.028764, 0.029701]  last 5 = [0.008874, 0.011767, 0.012574, 0.012796, 0.013878]
+  tree 0 leaf signs: pos=63 neg=0 min=0.17798 max=0.315575 mean=0.24936
+  trees with all-positive leaves: 1; all-negative: 0
+  distinct root splits: 177 over 943 trees (max reuse 41)
+
+-- TM
+  splits-per-tree histogram : {62: 423}
+  leaves-per-tree histogram : {63: 423}
+  distinct leaf values overall: 26649 over 26649 leaves (0 leaves reuse an already-seen value = 0.00%)
+  sibling leaf pairs with identical value (merge evidence): 0
+  per-tree leaf-sum: min=-0.142152 max=0.629429 mean=0.061612 sd=0.125366
+  tree 0 leaf-sum = 0.62327   tree 1..9 leaf-sums = 0.5863, 0.5821, 0.6294, 0.5677, 0.5443, 0.4458, 0.5731, 0.5174, 0.4775
+  per-tree median |leaf|: first 5 = [0.011507, 0.010372, 0.010303, 0.011028, 0.009006]  last 5 = [0.004848, 0.003193, 0.004003, 0.003947, 0.00418]
+  tree 0 leaf signs: pos=40 neg=23 min=-0.0401239 max=0.0657516 mean=0.00989318
+  trees with all-positive leaves: 0; all-negative: 0
+  distinct root splits: 115 over 423 trees (max reuse 19)
+== CANDIDATE-THRESHOLD GRID ==
+  feat   name                       TSd   TMd  shared  union            min            max      gap@1    gap@mid    gap@end
+  F0     momentum_1                  70     6       3     73         -21465        18201.5       3444        278       4804
+  F1     momentum_2                 115    24      13    126         -18483        21992.5       2601        108       2758
+  F10    channel_4                  101    15       6    110          1e-35           9994      185.5      172.5      206.5
+  F11    channel_16                 146    39      24    161          208.5           9997         86         46      112.5
+  F12    channel_64                 158    96      67    187          1e-35           9998       65.5         46      113.5
+  F13    trend_fast_slow            235   189     174    250       -43136.5          37229       4302        198       1464
+  F14    acceleration_4             116    25      10    131       -13411.5        13462.5       2899         94       3998
+  F15    efficiency_16              155    72      43    184          -7837         7461.5        478       38.5        245
+  F16    atr_ratio                  203    55      46    212         4861.5        19744.5      292.5         24       1041
+  F17    atr_percent                250   217     214    253         1732.5        28143.5        251         38       2908
+  F18    range_atr                  145    25      13    157          1e-35        23632.5       1631         34       1284
+  F19    body_atr                    97    14       8    103       -20161.5          17157       6054         95       3724
+  F2     momentum_4                 130    27      13    144       -17784.5        20567.5       1334         65       2320
+  F20    upper_wick                 133    19       8    144          1e-35           8488      125.5         14       1796
+  F21    lower_wick                  99    25      11    113          1e-35           7197      227.5         30        619
+  F22    gap_atr                    143    37      24    156          -5829           6543       2257         22      886.5
+  F23    relative_volume            191    58      46    203           13.5        66476.5         21         45  1.703e+04
+  F24    volume_trend               212    93      77    228          573.5        44068.5      327.5         34  1.213e+04
+  F25    volume_pressure_4          154    38      28    164          -8092         7356.5      887.5       35.5        265
+  F26    volume_pressure_16         216   116     100    232          -5042         5378.5        536         22        560
+  F27    volume_impulse              95    21       9    107         -60016          42367  3.211e+04         63       9290
+  F28    local_oi4                  187    41      28    200    -0.10304216     0.11125829   0.007794  0.0002452   0.007238
+  F29    local_oi16                 219   135     121    233    -0.40298774     0.52820045    0.06758  0.0008555     0.1482
+  F3     momentum_8                 170    44      32    182         -16854          19360       2038         67       3018
+  F30    local_hour_vol16           235   163     151    247     0.00104822    0.021710775  0.0001458  2.391e-05   0.002801
+  F31    local_volume_oi            232   129     119    242  6.5276179e-05       2.137163  7.566e-05  0.0007058     0.7679
+  F32    prev_mom3                  241   230     222    249     -2.7407098      2.8452932     0.2817   0.009121     0.4505
+  F33    partial_mom3               226   155     139    242      -2.352733      2.5753144     0.1903   0.008502     0.2037
+  F34    prev_mom5                  207   148     117    238     -2.2394057      2.9283403     0.1055   0.009255     0.2999
+  F35    partial_mom5               158    93      56    195     -2.1671283       3.005163       0.19      0.036     0.3966
+  F36    prev_mom20                 226   207     181    252     -2.4941586      3.0374079     0.2699    0.01115      0.264
+  F37    partial_mom20              205   166     133    238     -2.1968757      3.0786363     0.1361    0.02338       0.26
+  F38    prev_mom60                 247   226     220    253     -2.1808542       3.279275     0.1946    0.01007     0.2876
+  F39    partial_mom60              244   229     221    252      -2.208732       3.299977      0.202    0.01079     0.2751
+  F4     momentum_16                158    83      55    186         -17693          14546       1607        206       1560
+  F40    prev_mom120                218   180     159    239     -2.3334784      3.1024884     0.2399    0.01327     0.5117
+  F41    partial_mom120             212   177     156    233     -2.3633182      3.4829133     0.2286    0.01542     0.7212
+  F42    prev_eff5                  235   142     135    242    -0.99951052     0.99875467    0.02815   0.005624    0.02197
+  F43    partial_eff5               195    98      77    216    -0.99951052     0.99875467    0.02659   0.007066    0.02197
+  F44    prev_eff20                 213   201     167    247    -0.66968696     0.72556032    0.05388   0.006076    0.04229
+  F45    partial_eff20              196   151     121    226      -0.670003     0.68345914    0.04873   0.006657    0.02712
+  F46    prev_vol20                 251   238     237    252   0.0033883375    0.046689457  0.0003287  6.639e-05   0.004305
+  F47    partial_vol20              246   226     220    252   0.0033665586    0.046357367  0.0002928  6.452e-05   0.004194
+  F48    prev_vol_ratio             237   190     178    249     0.21076548      1.8595612    0.03778   0.003803     0.0804
+  F49    partial_vol_ratio          224   152     131    245     0.25793148      1.8390081    0.05784   0.003793    0.08803
+  F5     momentum_32                192    94      76    210         -14781        18829.5       1908         65       3656
+  F50    prev_oi5                   244   203     195    252    -0.52514976      1.0735674    0.04845   0.001372     0.2184
+  F51    partial_oi5                238   154     145    247    -0.52020201     0.97620133    0.04963   0.001182     0.2147
+  F52    prev_volume_ratio          239   180     169    250     0.15742732      3.9719047    0.04923   0.004107     0.4786
+  F53    partial_volume_ratio       243   145     142    246    0.010803873      11.439524    0.01725   0.005061      1.433
+  F54    prev_close_channel20       219   133     115    237          1e-35     0.99969021   0.007273   0.006651   0.005487
+  F55    partial_close_channel20    196   109      85    220          1e-35     0.99984606   0.006424   0.005143   0.005542
+  F57    local_delivery_days        226   219     213    232           15.5          256.5          1          1          1
+  F58    local_delivery_sin           6     6       6      6     -0.9330127           0.75        0.5      2e-35        0.5
+  F59    local_delivery_cos           7     7       7      7     -0.9330127      0.9330127        0.5       0.25       0.25
+  F6     momentum_64                242   200     189    253       -20111.5        17682.5       2778         73       1567
+  F7     mean_reversion_4           127    26      13    140       -19541.5          16941       2580         49       1453
+  F8     mean_reversion_16          156    34      22    168       -38147.5          41163       2586        167       8915
+  F9     mean_reversion_64          181   115      80    216       -66611.5        83478.5       2368        344       9637
+
+  spacing-profile shape (an equal-frequency grid of a unimodal density gives a gap
+  profile that shrinks then grows; a uniform grid gives flat gaps):
+    F46   mean gap  head= 0.000137318  mid= 6.22263e-05  tail=  0.00089778   ratio head/mid=    2.21  tail/mid=   14.43
+    F38   mean gap  head=   0.0427774  mid=   0.0103947  tail=   0.0707121   ratio head/mid=    4.12  tail/mid=    6.80
+    F44   mean gap  head=   0.0131918  mid=  0.00348605  tail=   0.0133201   ratio head/mid=    3.78  tail/mid=    3.82
+    F17   mean gap  head=       75.52  mid=       34.16  tail=       590.6   ratio head/mid=    2.21  tail/mid=   17.29
+    F57   mean gap  head=           1  mid=    0.956522  tail=     1.43478   ratio head/mid=    1.05  tail/mid=    1.50
+    F32   mean gap  head=   0.0642155  mid=   0.0095196  tail=   0.0640311   ratio head/mid=    6.75  tail/mid=    6.73
+    F30   mean gap  head= 4.96164e-05  mid= 2.80141e-05  tail= 0.000503569   ratio head/mid=    1.77  tail/mid=   17.98
+    F53   mean gap  head=   0.0101675  mid=  0.00564232  tail=    0.406499   ratio head/mid=    1.80  tail/mid=   72.04

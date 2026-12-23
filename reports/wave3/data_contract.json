@@ -1,0 +1,185 @@
+{
+  "checked_at_utc": "2026-12-22T16:15:47.573225Z",
+  "lake_dir": "/home/da/\u684c\u9762/iflow/database/03_governed_lake/v2_parquet_lake/crypto/bybit_perpetuals",
+  "aux_dir": "/home/da/\u684c\u9762/iflow/yukaCTA/data/_raw",
+  "symbols": {
+    "BTCUSDT": {
+      "1h": {
+        "path": "/home/da/\u684c\u9762/iflow/database/03_governed_lake/v2_parquet_lake/crypto/bybit_perpetuals/BTCUSDT/1h/BTCUSDT_1h.parquet",
+        "rows": 43843,
+        "first_open_utc": "2021-12-21 20:00:00+00:00",
+        "last_open_utc": "2026-12-22 14:00:00+00:00",
+        "last_complete_close_utc": "2026-12-22 15:00:00+00:00",
+        "monotonic": true,
+        "duplicates": 0,
+        "gaps": 0,
+        "ohlc_valid": true,
+        "expected_grid_rows": 43843
+      },
+      "4h": {
+        "path": "/home/da/\u684c\u9762/iflow/database/03_governed_lake/v2_parquet_lake/crypto/bybit_perpetuals/BTCUSDT/4h/BTCUSDT_4h.parquet",
+        "rows": 10960,
+        "first_open_utc": "2021-12-21 20:00:00+00:00",
+        "last_open_utc": "2026-12-22 08:00:00+00:00",
+        "last_complete_close_utc": "2026-12-22 12:00:00+00:00",
+        "monotonic": true,
+        "duplicates": 0,
+        "gaps": 0,
+        "ohlc_valid": true,
+        "expected_grid_rows": 10960
+      },
+      "rollup_1h_to_4h": {
+        "overlap_bars": 10960,
+        "ohlc_mismatch_fields": 0,
+        "volume_max_rel_diff": 0.0010520417288347346,
+        "volume_mismatch_over_0.5pct": 0
+      },
+      "funding": {
+        "rows": 7389,
+        "last_utc": "2026-12-22 08:00:00+00:00",
+        "interval_hours": {
+          "8.0": 7388
+        }
+      },
+      "oi": {
+        "rows": 55917,
+        "last_utc": "2026-12-22 15:00:00+00:00",
+        "nonpositive": 0
+      }
+    },
+    "ETHUSDT": {
+      "1h": {
+        "path": "/home/da/\u684c\u9762/iflow/database/03_governed_lake/v2_parquet_lake/crypto/bybit_perpetuals/ETHUSDT/1h/ETHUSDT_1h.parquet",
+        "rows": 43843,
+        "first_open_utc": "2021-12-21 20:00:00+00:00",
+        "last_open_utc": "2026-12-22 14:00:00+00:00",
+        "last_complete_close_utc": "2026-12-22 15:00:00+00:00",
+        "monotonic": true,
+        "duplicates": 0,
+        "gaps": 0,
+        "ohlc_valid": true,
+        "expected_grid_rows": 43843
+      },
+      "4h": {
+        "path": "/home/da/\u684c\u9762/iflow/database/03_governed_lake/v2_parquet_lake/crypto/bybit_perpetuals/ETHUSDT/4h/ETHUSDT_4h.parquet",
+        "rows": 10960,
+        "first_open_utc": "2021-12-21 20:00:00+00:00",
+        "last_open_utc": "2026-12-22 08:00:00+00:00",
+        "last_complete_close_utc": "2026-12-22 12:00:00+00:00",
+        "monotonic": true,
+        "duplicates": 0,
+        "gaps": 0,
+        "ohlc_valid": true,
+        "expected_grid_rows": 10960
+      },
+      "rollup_1h_to_4h": {
+        "overlap_bars": 10960,
+        "ohlc_mismatch_fields": 0,
+        "volume_max_rel_diff": 0.0009081583985052271,
+        "volume_mismatch_over_0.5pct": 0
+      },
+      "funding": {
+        "rows": 6760,
+        "last_utc": "2026-12-22 08:00:00+00:00",
+        "interval_hours": {
+          "8.0": 6759
+        }
+      },
+      "oi": {
+        "rows": 54044,
+        "last_utc": "2026-12-22 15:00:00+00:00",
+        "nonpositive": 0
+      }
+    },
+    "BNBUSDT": {
+      "1h": {
+        "path": "/home/da/\u684c\u9762/iflow/database/03_governed_lake/v2_parquet_lake/crypto/bybit_perpetuals/BNBUSDT/1h/BNBUSDT_1h.parquet",
+        "rows": 43843,
+        "first_open_utc": "2021-12-21 20:00:00+00:00",
+        "last_open_utc": "2026-12-22 14:00:00+00:00",
+        "last_complete_close_utc": "2026-12-22 15:00:00+00:00",
+        "monotonic": true,
+        "duplicates": 0,
+        "gaps": 0,
+        "ohlc_valid": true,
+        "expected_grid_rows": 43843
+      },
+      "4h": {
+        "path": "/home/da/\u684c\u9762/iflow/database/03_governed_lake/v2_parquet_lake/crypto/bybit_perpetuals/BNBUSDT/4h/BNBUSDT_4h.parquet",
+        "rows": 10960,
+        "first_open_utc": "2021-12-21 20:00:00+00:00",
+        "last_open_utc": "2026-12-22 08:00:00+00:00",
+        "last_complete_close_utc": "2026-12-22 12:00:00+00:00",
+        "monotonic": true,
+        "duplicates": 0,
+        "gaps": 0,
+        "ohlc_valid": true,
+        "expected_grid_rows": 10960
+      },
+      "rollup_1h_to_4h": {
+        "overlap_bars": 10960,
+        "ohlc_mismatch_fields": 0,
+        "volume_max_rel_diff": 0.0027600306670074364,
+        "volume_mismatch_over_0.5pct": 0
+      },
+      "funding": {
+        "rows": 6007,
+        "last_utc": "2026-12-22 08:00:00+00:00",
+        "interval_hours": {
+          "8.0": 6006
+        }
+      },
+      "oi": {
+        "rows": 48028,
+        "last_utc": "2026-12-22 15:00:00+00:00",
+        "nonpositive": 0
+      }
+    },
+    "SOLUSDT": {
+      "1h": {
+        "path": "/home/da/\u684c\u9762/iflow/database/03_governed_lake/v2_parquet_lake/crypto/bybit_perpetuals/SOLUSDT/1h/SOLUSDT_1h.parquet",
+        "rows": 43843,
+        "first_open_utc": "2021-12-21 20:00:00+00:00",
+        "last_open_utc": "2026-12-22 14:00:00+00:00",
+        "last_complete_close_utc": "2026-12-22 15:00:00+00:00",
+        "monotonic": true,
+        "duplicates": 0,
+        "gaps": 0,
+        "ohlc_valid": true,
+        "expected_grid_rows": 43843
+      },
+      "4h": {
+        "path": "/home/da/\u684c\u9762/iflow/database/03_governed_lake/v2_parquet_lake/crypto/bybit_perpetuals/SOLUSDT/4h/SOLUSDT_4h.parquet",
+        "rows": 10960,
+        "first_open_utc": "2021-12-21 20:00:00+00:00",
+        "last_open_utc": "2026-12-22 08:00:00+00:00",
+        "last_complete_close_utc": "2026-12-22 12:00:00+00:00",
+        "monotonic": true,
+        "duplicates": 0,
+        "gaps": 0,
+        "ohlc_valid": true,
+        "expected_grid_rows": 10960
+      },
+      "rollup_1h_to_4h": {
+        "overlap_bars": 10960,
+        "ohlc_mismatch_fields": 0,
+        "volume_max_rel_diff": 0.0019955074213530303,
+        "volume_mismatch_over_0.5pct": 0
+      },
+      "funding": {
+        "rows": 6367,
+        "last_utc": "2026-12-22 08:00:00+00:00",
+        "interval_hours": {
+          "8.0": 5886,
+          "2.0": 480
+        }
+      },
+      "oi": {
+        "rows": 48028,
+        "last_utc": "2026-12-22 15:00:00+00:00",
+        "nonpositive": 0
+      }
+    }
+  },
+  "failures": []
+}
