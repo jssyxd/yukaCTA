@@ -46,6 +46,7 @@ def run_share_ledger(
     max_leverage: float = 1.0,
     price_precision: int = 8,
     size_precision: int = 8,
+    periods_per_year: int = PERIODS_PER_YEAR,
 ) -> dict[str, Any]:
     """Replay a target-fraction series with fixed base-asset quantity.
 
@@ -162,7 +163,7 @@ def run_share_ledger(
     metrics = compute_metrics(
         net_returns,
         equity=net_equity_norm,
-        periods_per_year=PERIODS_PER_YEAR,
+        periods_per_year=int(periods_per_year),
         turnover=turnover,
         positions=pos_fraction,
     )
@@ -176,6 +177,8 @@ def run_share_ledger(
         "fills": fills_frame,
         "equity_usdt": equity_usdt,
         "net_equity_usdt": net_equity_usdt,
+        "net_equity_norm": net_equity_norm,
+        "net_returns": net_returns,
         "positions": pos_fraction,
         "turnover": turnover,
         "funding_cost_return": funding_cost_return,

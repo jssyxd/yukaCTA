@@ -28,9 +28,17 @@ import math
 import numpy as np
 import pandas as pd
 
-__all__ = ["compute_metrics", "PERIODS_PER_YEAR"]
+__all__ = ["compute_metrics", "PERIODS_PER_YEAR", "periods_per_year_for_timeframe"]
 
 PERIODS_PER_YEAR = 365 * 24  # 60-minute bars, crypto trades 24/7
+
+
+def periods_per_year_for_timeframe(timeframe: str) -> int:
+    """Annualisation factor for a 24/7 crypto bar timeframe (e.g. 4h -> 2190)."""
+    minutes = float(pd.Timedelta(timeframe).total_seconds() / 60.0)
+    if not math.isfinite(minutes) or minutes <= 0:
+        raise ValueError(f"timeframe must be positive, got {timeframe!r}")
+    return int(round(365.0 * 24.0 * 60.0 / minutes))
 
 #: Contract keys that ``compute_metrics`` always returns (order preserved).
 METRIC_KEYS = (

@@ -1,0 +1,22 @@
+# Strategy Card
+
+- **Slug:**
+- **Source URL:**
+- **Author:**
+- **License:**
+- **Source SHA-256:**
+- **Access evidence (open/401/paid):**
+- **Strategy family:**
+- **Native timeframe:**
+- **Universe tested:**
+- **Hypothesis (one sentence):**
+- **Alternative explanation to rule out:**
+- **Pure signals vs execution state:**
+- **Timing contract (signal bar → fill):**
+- **Parameters and defaults:**
+- **Warm-up / NaN semantics:**
+- **Known repaint / HTF risks:**
+- **Port status:** `fetched | ported | tested | unavailable`
+- **Test files:**
+- **Trial id:**
+- **Next step:**

@@ -3,6 +3,7 @@ data/
 *.parquet
 *.csv
 !reports/wave3/matrix/stage_table*.csv
+!reports/wave4/matrix/stage_table*.csv
 *.zip
 qlib_workflow/records/
 qlib_workflow/home/

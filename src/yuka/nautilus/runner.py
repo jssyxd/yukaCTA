@@ -19,7 +19,7 @@ import numpy as np
 import pandas as pd
 
 from ..backtest import compute_target_positions, run_backtest
-from ..metrics import PERIODS_PER_YEAR, compute_metrics
+from ..metrics import PERIODS_PER_YEAR, compute_metrics, periods_per_year_for_timeframe
 from .bars import nautilus_available, wrangle_frame
 from .costs import (
     COST_LADDER,
@@ -243,6 +243,7 @@ def run_nautilus_orchestrated(
     starting_balance: float = 100000.0,
     max_leverage: float = 1.0,
     path_name: str = "rule",
+    periods_per_year: int = PERIODS_PER_YEAR,
 ) -> dict[str, Any]:
     """Run the Nautilus adapter and align its series to the bar-close index."""
     cost_model = cost_model or CostModel()
@@ -262,6 +263,7 @@ def run_nautilus_orchestrated(
         frame, target, naut_frames, events, step_ms, starting_balance
     )
     aligned["n_frames"] = naut_frames
+    aligned["periods_per_year"] = int(periods_per_year)
     return aligned
 
 
@@ -275,6 +277,7 @@ def _cost_ladder(
     target_vol: float,
     vol_window: int,
     max_leverage: float,
+    periods_per_year: int = PERIODS_PER_YEAR,
 ) -> dict[str, Any]:
     ladder: dict[str, Any] = {}
     for mult in COST_LADDER:
@@ -290,7 +293,7 @@ def _cost_ladder(
             sizing=sizing,
             max_leverage=max_leverage,
             cost_model="taker",
-            periods_per_year=PERIODS_PER_YEAR,
+            periods_per_year=int(periods_per_year),
         )
         ladder[f"{mult:g}"] = {
             "multiplier": float(mult),
@@ -333,6 +336,7 @@ def run_slice(
     """Backtest one symbol x fold window and return metrics + reconciliation."""
     cost_model = cost_model or CostModel()
     step_ms = timeframe_ms(timeframe)
+    periods_per_year = periods_per_year_for_timeframe(timeframe)
     frame = wrangle_frame(
         symbol,
         timeframe,
@@ -361,7 +365,7 @@ def run_slice(
         vol_window=vol_window,
         sizing=sizing,
         max_leverage=max_leverage,
-        periods_per_year=PERIODS_PER_YEAR,
+        periods_per_year=periods_per_year,
     )
     target = pd.Series(
         pd.to_numeric(target, errors="coerce").fillna(0.0).to_numpy(dtype="float64"),
@@ -383,7 +387,7 @@ def run_slice(
         sizing=sizing,
         max_leverage=max_leverage,
         cost_model="taker",
-        periods_per_year=PERIODS_PER_YEAR,
+        periods_per_year=periods_per_year,
     )
     ref_eq_usdt = float(ref["equity"].iloc[-1]) * float(starting_balance)
     ref_metrics = augment_metrics(
@@ -436,6 +440,7 @@ def run_slice(
             target_vol=target_vol,
             vol_window=vol_window,
             max_leverage=max_leverage,
+            periods_per_year=periods_per_year,
         )
 
     if not include_nautilus:
@@ -466,11 +471,12 @@ def run_slice(
         starting_balance=starting_balance,
         max_leverage=max_leverage,
         path_name=path,
+        periods_per_year=periods_per_year,
     )
     naut_metrics_base = compute_metrics(
         naut["net_returns"],
         equity=naut["net_equity_norm"],
-        periods_per_year=PERIODS_PER_YEAR,
+        periods_per_year=periods_per_year,
         turnover=naut["turnover"],
         positions=naut["positions"],
     )
@@ -488,6 +494,7 @@ def run_slice(
         cost_model=cost_model,
         starting_balance=starting_balance,
         max_leverage=max_leverage,
+        periods_per_year=periods_per_year,
     )
     ledger_metrics = share_ledger_metrics(
         ledger,

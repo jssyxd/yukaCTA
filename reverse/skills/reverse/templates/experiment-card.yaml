@@ -1,0 +1,51 @@
+# Experiment Card (register before running)
+
+experiment_id: ""
+wave: ""
+owner: ""
+created_at_utc: ""
+
+hypothesis: ""
+alternative_hypothesis: ""
+strategy_family: ""        # momentum | mean_reversion | breakout | regime | carry | microstructure | cross_section
+source_trial_id: ""
+
+data:
+  lake: "bybit_governed_linear_perps"
+  symbols: []
+  timeframe: ""
+  history_start_utc: ""
+  holdout_start_utc: "2025-12-20T00:00:00Z"
+  holdout_untouched: true
+  auxiliary: []            # funding, oi, basis, borrow
+
+folds:
+  builder: "rolling"
+  train_bars: 1620
+  val_bars: 270
+  test_bars: 720
+  gap_bars: 49
+  history_reuse: "rolling_prior_test_allowed"
+  n_folds_expected: 6
+
+model:
+  kind: "rule"             # rule | lightgbm | rdagent | alphagpt
+  train_runner: "local|kaggle"
+  label_horizon_bars: 24
+  execution_lag_bars: 1
+  embargo_bars: 24
+
+costs:
+  fee_bps_one_way: 5.5
+  slippage_bps_one_way: 2.0
+  cost_ladder: [0.5, 1.0, 1.5, 2.0, 3.0]
+  funding_scaled: false
+
+metrics:
+  primary: "pooled_oos_sharpe"
+  min_oos_bars: 2190
+  n_trials_after_run: 0
+  kill_criteria: "S_worst <= 0 or cost break-even < 2x or reconciliation fails"
+
+expected_result: ""
+decision_rule: "accept | accept_with_caution | insufficient_evidence | reject"

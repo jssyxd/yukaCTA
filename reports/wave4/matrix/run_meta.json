@@ -1,0 +1,23 @@
+{
+  "n_trials": 457,
+  "folds": 6,
+  "n_slices": 168,
+  "n_ok": 167,
+  "n_reconciled": 167,
+  "timeframe": "4h",
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "BNBUSDT",
+    "SOLUSDT"
+  ],
+  "strategies": [
+    "bitcoin-momentum-strategy-zenandtheartoftrading",
+    "btc-4h-volume-breakout-momentum-atr-trail",
+    "btc-mean-reversion-rsi-bollinger",
+    "market-regime-transition-map-strategy",
+    "smart-trend-candles-strategy",
+    "stair-reversal-ladder-strategy"
+  ],
+  "folds_source": "/home/da/桌面/iflow/yukaCTA/reports/wave4/folds_4h.json"
+}

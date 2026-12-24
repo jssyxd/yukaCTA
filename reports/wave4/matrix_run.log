@@ -1,0 +1,30 @@
+OK pooled w4d-4h-bitcoin-momentum-strateg-btcusdt-pooled sharpe=0.248267 verdict=reject s_worst=-3.063921
+OK pooled w4d-4h-bitcoin-momentum-strateg-ethusdt-pooled sharpe=0.681013 verdict=reject s_worst=-2.620002
+OK pooled w4d-4h-bitcoin-momentum-strateg-bnbusdt-pooled sharpe=0.233897 verdict=reject s_worst=-3.091709
+OK pooled w4d-4h-bitcoin-momentum-strateg-solusdt-pooled sharpe=-0.345573 verdict=reject s_worst=-3.671345
+OK pooled w4d-4h-btc-4h-volume-breakout-m-btcusdt-pooled sharpe=-0.062706 verdict=reject s_worst=-3.392447
+OK pooled w4d-4h-btc-4h-volume-breakout-m-ethusdt-pooled sharpe=0.528563 verdict=reject s_worst=-2.737666
+OK pooled w4d-4h-btc-4h-volume-breakout-m-bnbusdt-pooled sharpe=1.991003 verdict=reject s_worst=-1.141329
+OK pooled w4d-4h-btc-4h-volume-breakout-m-solusdt-pooled sharpe=0.897509 verdict=reject s_worst=-2.371174
+OK pooled w4d-4h-btc-mean-reversion-rsi-b-btcusdt-pooled sharpe=-0.5046 verdict=reject s_worst=-3.817231
+OK pooled w4d-4h-btc-mean-reversion-rsi-b-ethusdt-pooled sharpe=-0.873895 verdict=reject s_worst=-4.165333
+OK pooled w4d-4h-btc-mean-reversion-rsi-b-bnbusdt-pooled sharpe=-0.242931 verdict=reject s_worst=-3.555161
+OK pooled w4d-4h-btc-mean-reversion-rsi-b-solusdt-pooled sharpe=0.308234 verdict=reject s_worst=-3.030073
+OK pooled w4d-4h-market-regime-transition-btcusdt-pooled sharpe=0.537992 verdict=reject s_worst=-2.809414
+OK pooled w4d-4h-market-regime-transition-ethusdt-pooled sharpe=0.797603 verdict=reject s_worst=-2.573645
+OK pooled w4d-4h-market-regime-transition-bnbusdt-pooled sharpe=0.485382 verdict=reject s_worst=-2.840618
+OK pooled w4d-4h-market-regime-transition-solusdt-pooled sharpe=0.235474 verdict=reject s_worst=-3.073832
+OK pooled w4d-4h-smart-trend-candles-stra-btcusdt-pooled sharpe=1.008103 verdict=reject s_worst=-2.290153
+OK pooled w4d-4h-smart-trend-candles-stra-ethusdt-pooled sharpe=0.645593 verdict=reject s_worst=-2.67462
+OK pooled w4d-4h-smart-trend-candles-stra-bnbusdt-pooled sharpe=1.52378 verdict=reject s_worst=-1.778782
+OK pooled w4d-4h-smart-trend-candles-stra-solusdt-pooled sharpe=1.318418 verdict=reject s_worst=-1.958977
+OK pooled w4d-4h-stair-reversal-ladder-st-btcusdt-pooled sharpe=1.506697 verdict=reject s_worst=-1.798158
+OK pooled w4d-4h-stair-reversal-ladder-st-ethusdt-pooled sharpe=0.33564 verdict=reject s_worst=-2.99724
+OK pooled w4d-4h-stair-reversal-ladder-st-bnbusdt-pooled sharpe=0.949617 verdict=reject s_worst=-2.392015
+OK pooled w4d-4h-stair-reversal-ladder-st-solusdt-pooled sharpe=1.045572 verdict=reject s_worst=-2.249935
+OK pooled w4d-4h-lgbm-bnbusdt-pooled sharpe=0.371395 verdict=reject s_worst=-2.958998
+OK pooled w4d-4h-lgbm-btcusdt-pooled sharpe=-0.750898 verdict=reject s_worst=-4.083966
+OK pooled w4d-4h-lgbm-ethusdt-pooled sharpe=-0.580088 verdict=reject s_worst=-3.902304
+ERR yuka_lgbm__SOLUSDT__4h__ml_direct__fold_00: equity must stay positive (compounding account)
+OK pooled w4d-4h-lgbm-solusdt-pooled sharpe=-0.453629 verdict=reject s_worst=-4.092133
+wrote /home/da/桌面/iflow/yukaCTA/reports/wave4/matrix/stage_table_wave_d.csv (168 rows), 28 pooled verdicts

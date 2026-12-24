@@ -2,7 +2,9 @@
 
 把 `yukaCTA.txt` 的中国商品期货 60 分钟“学生模型”思路迁移到加密永续合约（BTCUSDT、ETHUSDT 先行），用可审计的因子、规则策略、LightGBM、NautilusTrader 回测、RD-Agent 因子循环和 Credal 反过拟合门禁做研究。
 
-> 当前状态：Wave A/B/C 已产出矩阵结果，但**没有任何切片通过 Credal 晋升门禁**。这是如实结果，不是失败。Holdout `[2025-12-20T00:00Z, 2026-12-20T00:00Z)` 仍未解锁。
+> 当前状态：Wave A/B/C/D 已产出矩阵结果，但**没有任何切片通过 Credal 晋升门禁**。这是如实结果，不是失败。Holdout `[2025-12-20T00:00Z, 2026-12-20T00:00Z)` 仍未解锁。
+
+> 通用逆向开发 SOP、严格规范、playbooks 与 agent skill 在 `reverse/`；Wave 4 长出样本滚动矩阵在 `reports/wave4/`。
 
 ## 1. 已完成的工程
 
@@ -74,7 +76,20 @@
 - 主要原因：每个 fold 只有 179–180 根 4h bar，低于 Credal 默认的 2190 bar 样本门槛；同时 deflated Sharpe / Credal lower bound 未通过。30 天窗口、仅 1–17 笔交易，统计功效不足以支持晋升。
 - 负向测试：`python3 tools/review_round.py --input spec/examples/overfit.json --fail-on-reject` 返回 exit 3，审查器本身有效。
 
-### 1.7 RD-Agent 因子循环
+### 1.7 Wave 4 长样本滚动矩阵（4h，6 folds，滚动重训）
+
+`tools/run_wave4_rolling.py` 将 4h 研究从 3×30 天扩展到 6 个滚动 fold：270 天训练（1,620 bars）→ 45 天验证（270 bars）→ 120 天测试（720 bars），gap 49 bars；测试窗口为 half-open `[start, end)`，全部位于 holdout 之前。标的扩展为 BTC/ETH/BNB/SOL；6 个开源规则策略 + Kaggle 6-fold 滚动重训 LightGBM。
+
+- 修复 4h 年化：`periods_per_year_for_timeframe("4h") = 2190`。此前 4h 使用 1h 常量 8760，Sharpe 被高估约 `sqrt(6) ≈ 2.45`；Wave D 全部使用正确年化，旧 Wave C 的绝对 Sharpe 不可直接与此对比。
+- 修复信号变化率口径：Credal `signal_change_rate_per_bar` 使用 `mean(abs(diff(side)))`（名义换手单位），避免 -1→+1 被误报为 look-ahead。
+- 结果表：`reports/wave4/matrix/stage_table_wave_d.csv`（168 行；167 ok，1 blowup；167/167 对账通过）。
+- 观测：`reports/wave4/matrix/observation.md`；Credal：`reports/wave4/rounds/verdicts.json` / `.md`。
+- Trial ledger：`spec/trials/wave4_4h.jsonl`（28 个 pooled strategy/asset trials，`n_trials_total=457`）。
+- Kaggle：`opclown1/yukacta-wave4-4h-trainval` + `opclown1/yukacta-wave4-4h-train`，6 个 rolling model，结果在 `reports/wave4/kaggle/`。
+- 28 个 pooled Credal verdict 全部 `reject`（均因 selection-bias / DSR / `S_worst <= 0`）；没有可晋升策略。
+- 唯一 `blowup`：`yuka_lgbm__SOLUSDT__4h__ml_direct__fold_00`，SOL 上涨 66.6% 时模型持续做空，funding 后净权益为负，记录为 `status=blowup`，不静默丢弃。
+
+### 1.8 RD-Agent 因子循环
 
 RD-Agent 运行环境已安装到 `/home/da/.cache/venvs/rdagent`（uv + Python 3.11 + 最小依赖），并通过 `rdagent/env/conda-shim/conda` 适配本机无 conda 的情况。`rdagent/run_loop.sh` 自动加载 `rdagent-crypto (副本)/env/` 的 LLM/embedding/数据环境，并只读取 `2025-12-19T23:00:00Z` 之前的历史数据。
 
@@ -82,7 +97,7 @@ RD-Agent 运行环境已安装到 `/home/da/.cache/venvs/rdagent`（uv + Python 
 - 当前限制：Google Gemini embedding 端点在本网络 TLS 被阻断，OpenRouter embedding 返回区域限制 403；RD-Agent 知识库 embedding 可通过 `YUKA_RDAGENT_LOCAL_EMBEDDING=1` 使用确定性本地哈希向量回退。该回退只影响知识检索，不改变因子评估。
 - RD-Agent 已完成一轮真实循环（`iteration_001.json`）：提出并评估 `f_vwap_dev_24`、`f_vol_ratio_6_24`、`f_volume_z_24`，OOS Sharpe -4.75，IC 0.0089，反馈为不替换基线。运行证据在 `reports/wave3/rdagent/`（`iteration_001.json`、`state.json`、脱敏 `driver.log`、`summary.json`）；原始日志不进入仓库。
 
-### 1.8 会话记录
+### 1.9 会话记录
 
 `docs/conversation.html` 是本项目 OMP session 的完整用户/助手对话导出（含工具调用摘要，省略思考块和原始工具输出），已脱敏，见 `tools/export_session_html.py`。
 
@@ -96,7 +111,13 @@ yukaCTA/
 ├── spec/wave3/                # 数据契约、选择规则、策略 SPEC、Credal 映射
 ├── kaggle/                    # dataset 构建脚本、kernel 模板、metadata
 ├── rdagent/                   # RD-Agent 桥接、scenario、conda shim
-├── reports/wave3/             # 矩阵 stage_table、Kaggle 输出、Credal verdict、round records
+├── reports/wave3/             # Wave 3 矩阵 stage_table、Kaggle 输出、Credal verdict、round records
+├── reports/wave4/             # Wave 4 长滚动 4h 矩阵、folds、Kaggle 6-fold、Credal verdict、观测
+├── kaggle/wave4_4h/           # Wave 4 4h 数据集与 6-fold Kaggle kernel
+├── reverse/                   # 通用逆向开发 SOP、SPEC、skill、references、playbooks、checklists
+├── tools/rolling_splits.py    # 滚动 walk-forward fold 构建/校验
+├── tools/build_wave4_dataset.py
+├── tools/run_wave4_rolling.py
 ├── docs/                      # 设计、状态、会话 HTML、历史研究文档
 ├── alphagpt/                  # AlphaGPT 因子挖掘集成（既有）
 └── qlib_workflow/             # Qlib 资产与 comparing tools（既有）
@@ -113,7 +134,18 @@ python3 tools/lookahead_guard.py
 python3 tools/run_wave3_matrix.py
 python3 tools/run_wave3_ml_backtest.py
 
-# Wave C（4h 多 fold + 成本阶梯）
+# Wave 4（4h 长出样本滚动 fold + 数据集）
+python3 tools/build_wave4_dataset.py
+
+# Wave 4 Kaggle 6-fold 滚动重训（需本机 Kaggle 凭据）
+env -u KAGGLE_API_TOKEN kaggle datasets create -p kaggle/wave4_4h/dataset -t -r zip
+env -u KAGGLE_API_TOKEN kaggle kernels push -p kaggle/wave4_4h/kernel
+env -u KAGGLE_API_TOKEN kaggle kernels output opclown1/yukacta-wave4-4h-train -p reports/wave4/kaggle
+
+# Wave 4 矩阵：规则策略 + LightGBM，成本阶梯 + Credal
+python3 tools/run_wave4_rolling.py
+
+# Wave C（4h 多 fold + 成本阶梯，旧 3-fold 设计）
 python3 tools/run_wave3_4h_wave.py
 python3 tools/review_round.py --batch reports/wave3/rounds_4h \
   --out reports/wave3/rounds_4h_verdicts.json \
@@ -139,29 +171,34 @@ python3 tools/export_session_html.py \
 
 - `src/yuka/test_nautilus.py`：7/7 通过。
 - `src/yuka/test_credal.py`：39/39 通过。
-- ML 测试：`tests` 见 `src/yuka/ml/test_*.py`，配合 `pytest`。
+- `src/yuka/test_timeframe_annualization.py`：1h/4h/1d 年化与 ledger 回归通过。
+- `tools/test_rolling_splits.py`：滚动 fold、gap、half-open 边界、holdout 检查通过。
+- ML 测试：`src/yuka/ml/test_*.py` 配合 `pytest`（Wave 3 41 passed）。
 - `tools/split_guard.py`、`tools/trial_ledger.py`、`tools/lookahead_guard.py` 测试通过。
 - `tools/check_data_contract.py`：PASS。
+- Wave 4 矩阵：168 切片，167 ok / 1 blowup，167/167 对账通过。
 - Credal 负向测试：overfit 样例被拒绝，exit 3。
 
 ## 5. 矩阵结论（不下单建议）
 
-- Wave A 最新窗口：4h 较强的是 `btc-mean-reversion` 平均 Sharpe ~+2.93、`btc-4h-volume-breakout` ~+1.73、`market-regime` ~+1.90，但单窗口、少交易。
-- Wave C 三 fold：4h `btc-4h-volume-breakout` BTC 平均 +6.65（-0.16 到 +12.52）、`btc-mean-reversion` BTC -6.33、`market-regime` BTC -0.01；波动极大，交易数 1–17。
-- LightGBM `yuka_lgbm` 3 fold 测试 Sharpe 约 -4.90 到 +1.16，当前无稳定优势。
-- **所有切片均未通过 Credal 晋升门禁；holdout 未读；不要据此实盘。**
+- **4h 年化修正**：Wave C 的 4h Sharpe 使用 8760 年化，绝对数值被高估 `sqrt(6)`；Wave D 起使用 2190。旧 Wave C 数字仅保留为历史记录，不能与 Wave D 直接比大小。
+- **Wave D 长滚动**：6 folds × 120 天测试，每个策略/标的 pooled OOS 4,320 bars（720 天）。28 个 pooled Credal verdict 全部 `reject`；最强的 raw pooled Sharpe 是 volume-breakout BNB +1.991、smart-trend BNB +1.524、stair-reversal BTC +1.507、smart-trend SOL +1.318，但 fold 范围跨负值，且 `S_worst` 为 -1.14 到 -2.67。
+- **成本阶梯**：volume-breakout BNB 在 3x 成本下仍 +1.728，smart-trend BNB +1.292，stair-reversal BTC +1.266；但多重检验与稳定性门禁未通过，不能晋升。
+- **LightGBM 4h**：6-fold 滚动重训测试 hit rate 0.417–0.555、pearson -0.105–+0.128；pooled Sharpe -0.751（BTC）、-0.580（ETH）、+0.371（BNB）、-0.454（SOL，5 folds；fold0 blowup）。当前无稳定优势。
+- **所有切片均未通过 Credal 晋升门禁；holdout 未读；不要据此实盘。** 详见 `reports/wave4/matrix/observation.md`。
 
 ## 6. 之后待深入
 
-1. **延长 OOS 样本与 walk-forward**：4h fold 只有 30 天，下一步应使用更长的连续 OOS 窗口或扩展 fold 数，使 Credal 样本量达到统计功效要求；报告 MDE。
-2. **滚动训练/滚动回测自动化**：把 `run_wave3_4h_wave.py` 扩展为按 `split_guard` 自动生成滚动 fold，训练、回测、round record、trial ledger 一体化；每轮继承 `n_trials=363+`。
-3. **Credal 反过拟合深化**：接入按月聚类 bootstrap、cost break-even、subwindows、regime stats、feature drift；所有调参进入全局 trial ledger，保持 `--fail-on-reject` 门禁。
-4. **ML 模型改进**：4h 数据集、`ml_direct`/`ml_meta` 双路径、validation-only 选参、SHAP/importance、F56/F57/F58/F59 与 funding/OI 消融；Kaggle dataset version 与 kernel 版本化。
-5. **策略融合**：把 4h `btc-4h-volume-breakout`、`market-regime` 与 LightGBM meta-label 做低自由度组合，先做单品种/单参数消融，不直接调参堆策略。
+1. **下一代 OOS 与统计功效**：Wave 4 已完成 6-fold/720 天 pooled OOS；下一步应报告 MDE，并在新资产/新 timeframe/未触碰 holdout 上做预注册验证，而不是继续在这 6 折上调参。
+2. **交易程序架构**：把 `tools/run_wave4_rolling.py` 的 pooled Credal、cost ladder、round record 与 trial ledger 自动化串起来；每轮继承 `n_trials=457+`。
+3. **Credal 反过拟合深化**：接入按月聚类 bootstrap、feature drift 记录、随机符号置换基线；所有调参进入全局 trial ledger，保持 `--fail-on-reject` 门禁。
+4. **ML 模型改进**：`ml_direct`/`ml_meta` 双路径、validation-only 选参、SHAP/importance、F56/F57/F58/F59 与 funding/OI 消融；Kaggle dataset version 与 kernel 版本化；修复 ML 高换手与 SOL fold0 爆仓暴露的风险控制问题。
+5. **策略融合**：把 Wave 4 raw 较强的 volume-breakout、smart-trend、stair-reversal 做低自由度组合/元标签，先做消融，不直接调参堆策略。
 6. **RD-Agent 因子闭环**：修复 embedding 网络后切回真实 embedding；将 RD-Agent 因子候选接入 `src/yuka/backtest.py`、trial ledger 和 Credal round record，候选上限预注册。
 7. **白帽与稳健性**：截断点 lookahead、4h 重采样前视、cost ladder、Monte Carlo、regime 稳定性、数据源切换压力测试。
 8. **Credential 管理**：仓库不含密钥；本机 private env 在 `rdagent-crypto (副本)/env/90-local.env`，已 `.gitignore`。上线前请自行轮换所有曾出现在本地笔记里的 token。
 9. **Holdout 解锁**：只有在候选冻结、manifest/哈希记录齐全、独立 gatekeeper 审核通过后，单次解锁 holdout 评估。
+10. **通用逆向 SOP**：按 `reverse/README.md` 把新策略/新资产/新 timeframe 纳入同一矩阵与 Credal 门禁；不要跳过 `reverse/SPEC.md` 的硬约束。
 
 ## 7. 安全与免责声明
 
