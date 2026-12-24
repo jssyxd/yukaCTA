@@ -1,0 +1,57 @@
+{
+  "round_id": "wave6-ml",
+  "timeframe": "4h",
+  "n_trials_prior": 1796,
+  "n_trials_total": 1886,
+  "n_trials_total_global_corrected": 4343,
+  "n_folds": 9,
+  "n_slices": 81,
+  "n_ok": 76,
+  "n_reconciled": 76,
+  "n_errors": 5,
+  "n_blowups": 5,
+  "errors": [
+    {
+      "slice": "yuka_lgbm__SOLUSDT__4h__ml_direct__fold_01",
+      "error": "equity must stay positive (compounding account)"
+    },
+    {
+      "slice": "yuka_lgbm__SOLUSDT__4h__ml_direct__fold_03",
+      "error": "equity must stay positive (compounding account)"
+    },
+    {
+      "slice": "yuka_lgbm__ADAUSDT__4h__ml_direct__fold_03",
+      "error": "equity must stay positive (compounding account)"
+    },
+    {
+      "slice": "yuka_lgbm__LINKUSDT__4h__ml_direct__fold_03",
+      "error": "equity must stay positive (compounding account)"
+    },
+    {
+      "slice": "yuka_lgbm__AVAXUSDT__4h__ml_direct__fold_03",
+      "error": "equity must stay positive (compounding account)"
+    }
+  ],
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "BNBUSDT",
+    "SOLUSDT",
+    "XRPUSDT",
+    "DOGEUSDT",
+    "ADAUSDT",
+    "LINKUSDT",
+    "AVAXUSDT"
+  ],
+  "pred_dir": "/home/da/桌面/iflow/yukaCTA/reports/wave6/ml/kaggle/4h",
+  "folds_source": "/home/da/桌面/iflow/yukaCTA/reports/wave5/folds_4h.json",
+  "lake_dir": "/home/da/桌面/iflow/yukaCTA/data/wave5/governed",
+  "aux_dir": "/home/da/桌面/iflow/yukaCTA/data/wave5/aux",
+  "kernel_slug": "opclown1/yukacta-wave6-9assets-4h-train",
+  "lcb": {
+    "method": "monthly-cluster bootstrap",
+    "iterations": 2000,
+    "seed": 20261224
+  },
+  "holdout_excluded": true
+}

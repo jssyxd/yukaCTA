@@ -1,0 +1,36 @@
+# Wave 5 matrix — exact commands (worker w5-matrix, 2026-12-24)
+# interpreter: /home/da/.venv/bin/python  (repo venv is empty; the host venv holds pandas/nautilus/lightgbm)
+
+# 1) datasets + folds
+/home/da/.venv/bin/python tools/build_wave5_dataset.py --timeframe 1h
+/home/da/.venv/bin/python tools/build_wave5_dataset.py --timeframe 4h
+
+# 2) kernel self-check against the local dataset (no network, no LightGBM import)
+/home/da/.venv/bin/python kaggle/wave5_1h/kernel/train.py --dataset-dir kaggle/wave5_1h/dataset --dry-run --output-dir /tmp/w5dry_1h
+/home/da/.venv/bin/python kaggle/wave5_4h/kernel/train.py --dataset-dir kaggle/wave5_4h/dataset --dry-run --output-dir /tmp/w5dry_4h
+
+# 3) Kaggle (token file; env token stripped, token never printed)
+env -u KAGGLE_API_TOKEN kaggle datasets create -p kaggle/wave5_1h/dataset
+env -u KAGGLE_API_TOKEN kaggle datasets create -p kaggle/wave5_4h/dataset
+env -u KAGGLE_API_TOKEN kaggle kernels push -p kaggle/wave5_1h/kernel
+env -u KAGGLE_API_TOKEN kaggle kernels push -p kaggle/wave5_4h/kernel
+env -u KAGGLE_API_TOKEN kaggle kernels status opclown1/yukacta-wave5-1h-train
+env -u KAGGLE_API_TOKEN kaggle kernels status opclown1/yukacta-wave5-4h-train
+env -u KAGGLE_API_TOKEN kaggle kernels output opclown1/yukacta-wave5-1h-train -p reports/wave5/kaggle/1h
+env -u KAGGLE_API_TOKEN kaggle kernels output opclown1/yukacta-wave5-4h-train -p reports/wave5/kaggle/4h
+env -u KAGGLE_API_TOKEN kaggle datasets files opclown1/yukacta-wave5-1h-trainval
+env -u KAGGLE_API_TOKEN kaggle datasets files opclown1/yukacta-wave5-4h-trainval
+# transcript: reports/wave5/kaggle/kaggle_cli.log
+
+# 4) rolling matrix (logs: reports/wave5/matrix/run_4h.log, run_1h.log)
+/home/da/.venv/bin/python -u tools/run_wave5_matrix.py --timeframe 4h
+/home/da/.venv/bin/python -u tools/run_wave5_matrix.py --timeframe 1h
+/home/da/.venv/bin/python tools/run_wave5_matrix.py --merge-verdicts
+
+# 5) repo test suite (unchanged, green)
+/home/da/.venv/bin/python -m pytest tools/test_rolling_splits.py tools/test_split_guard.py \
+  tools/test_lookahead_guard.py tools/test_trial_ledger.py src/yuka/test_features.py \
+  src/yuka/test_nautilus.py -q     # 58 passed
+
+# 6) LCB module standalone
+/home/da/.venv/bin/python tools/wave5_lcb.py --returns <returns.json> --timestamps <timestamps.json>

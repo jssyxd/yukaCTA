@@ -1,0 +1,103 @@
+# Kaggle CLI log, wave 6 nine-asset (owner opclown1)
+2026-12-24T09:27:57Z
+== datasets create 4h ==
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.6)
+Starting upload for file train_val.parquet
+  0%|          | 0.00/22.5M [00:00<?, ?B/s]  0%|          | 16.0k/22.5M [00:00<15:58, 24.6kB/s]  2%|▏         | 352k/22.5M [00:00<00:41, 564kB/s]    2%|▏         | 480k/22.5M [00:01<00:41, 557kB/s]  5%|▌         | 1.19M/22.5M [00:01<00:14, 1.54MB/s]  6%|▋         | 1.44M/22.5M [00:01<00:13, 1.69MB/s]  8%|▊         | 1.81M/22.5M [00:01<00:10, 2.11MB/s] 13%|█▎        | 2.98M/22.5M [00:01<00:04, 4.32MB/s] 19%|█▉        | 4.28M/22.5M [00:01<00:02, 6.36MB/s] 25%|██▍       | 5.59M/22.5M [00:01<00:02, 7.92MB/s] 30%|███       | 6.83M/22.5M [00:01<00:01, 9.04MB/s] 35%|███▍      | 7.80M/22.5M [00:02<00:02, 7.48MB/s] 38%|███▊      | 8.62M/22.5M [00:02<00:02, 5.04MB/s] 41%|████▏     | 9.31M/22.5M [00:02<00:02, 4.74MB/s] 47%|████▋     | 10.6M/22.5M [00:02<00:02, 6.10MB/s] 50%|█████     | 11.3M/22.5M [00:02<00:01, 6.21MB/s] 56%|█████▌    | 12.5M/22.5M [00:02<00:01, 7.41MB/s] 61%|██████▏   | 13.8M/22.5M [00:03<00:01, 8.60MB/s] 65%|██████▌   | 14.7M/22.5M [00:03<00:00, 8.20MB/s] 73%|███████▎  | 16.3M/22.5M [00:03<00:00, 9.75MB/s] 79%|███████▊  | 17.7M/22.5M [00:03<00:00, 10.3MB/s] 84%|████████▎ | 18.8M/22.5M [00:03<00:00, 10.7MB/s] 89%|████████▉ | 20.0M/22.5M [00:03<00:00, 11.1MB/s] 94%|█████████▍| 21.1M/22.5M [00:03<00:00, 11.2MB/s] 99%|█████████▉| 22.3M/22.5M [00:03<00:00, 11.5MB/s]100%|██████████| 22.5M/22.5M [00:04<00:00, 4.97MB/s]
+Upload successful: train_val.parquet (22MB)
+Starting upload for file dataset_manifest.json
+  0%|          | 0.00/1.98k [00:00<?, ?B/s]100%|██████████| 1.98k/1.98k [00:00<00:00, 2.04kB/s]100%|██████████| 1.98k/1.98k [00:01<00:00, 1.05kB/s]
+Upload successful: dataset_manifest.json (2KB)
+Starting upload for file folds.json
+  0%|          | 0.00/4.75k [00:00<?, ?B/s]100%|██████████| 4.75k/4.75k [00:00<00:00, 7.33kB/s]100%|██████████| 4.75k/4.75k [00:01<00:00, 2.88kB/s]
+Upload successful: folds.json (5KB)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/opclown1/yukacta-wave6-9assets-4h-trainval
+== datasets create 1h ==
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.6)
+Starting upload for file train_val.parquet
+
+Upload successful: train_val.parquet (70MB)
+Starting upload for file dataset_manifest.json
+
+Upload successful: dataset_manifest.json (2KB)
+Starting upload for file folds.json
+
+Upload successful: folds.json (6KB)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/opclown1/yukacta-wave6-9assets-1h-trainval
+== datasets files ==
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.6)
+name                       size  creationDate                
+---------------------  --------  --------------------------  
+dataset_manifest.json      2028  2026-12-24 09:28:21.148000  
+folds.json                 4868  2026-12-24 09:28:21.126000  
+train_val.parquet      23574788  2026-12-24 09:28:22.595000  
+403 Client Error: Forbidden for url: https://api.kaggle.com/v1/datasets.DatasetApiService/ListDatasetFiles
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.6)
+== kernels push 4h ==
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.6)
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/opclown1/yukacta-wave6-9assets-4h-train
+== datasets files 1h (retry) ==
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.6)
+name                       size  creationDate                
+---------------------  --------  --------------------------  
+dataset_manifest.json      2032  2026-12-24 09:29:05.729000  
+folds.json                 6435  2026-12-24 09:29:05.709000  
+train_val.parquet      73862748  2026-12-24 09:29:08.504000  
+== kernels push 1h ==
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.6)
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/opclown1/yukacta-wave6-9assets-1h-train
+== status ==
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.6)
+opclown1/yukacta-wave6-9assets-1h-train has status "KernelWorkerStatus.RUNNING"
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.6)
+opclown1/yukacta-wave6-9assets-4h-train has status "KernelWorkerStatus.RUNNING"
+== kernels output 1h ==
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.6)
+Output file downloaded to reports/wave6/ml/kaggle/1h/model_fold0.txt
+Output file downloaded to reports/wave6/ml/kaggle/1h/model_fold1.txt
+Output file downloaded to reports/wave6/ml/kaggle/1h/model_fold10.txt
+Output file downloaded to reports/wave6/ml/kaggle/1h/model_fold11.txt
+Output file downloaded to reports/wave6/ml/kaggle/1h/model_fold2.txt
+Output file downloaded to reports/wave6/ml/kaggle/1h/model_fold3.txt
+Output file downloaded to reports/wave6/ml/kaggle/1h/model_fold4.txt
+Output file downloaded to reports/wave6/ml/kaggle/1h/model_fold5.txt
+Output file downloaded to reports/wave6/ml/kaggle/1h/model_fold6.txt
+Output file downloaded to reports/wave6/ml/kaggle/1h/model_fold7.txt
+Output file downloaded to reports/wave6/ml/kaggle/1h/model_fold8.txt
+Output file downloaded to reports/wave6/ml/kaggle/1h/model_fold9.txt
+Output file downloaded to reports/wave6/ml/kaggle/1h/predictions_fold0.parquet
+Output file downloaded to reports/wave6/ml/kaggle/1h/predictions_fold1.parquet
+Output file downloaded to reports/wave6/ml/kaggle/1h/predictions_fold10.parquet
+Output file downloaded to reports/wave6/ml/kaggle/1h/predictions_fold11.parquet
+Output file downloaded to reports/wave6/ml/kaggle/1h/predictions_fold2.parquet
+Output file downloaded to reports/wave6/ml/kaggle/1h/predictions_fold3.parquet
+Output file downloaded to reports/wave6/ml/kaggle/1h/predictions_fold4.parquet
+Output file downloaded to reports/wave6/ml/kaggle/1h/predictions_fold5.parquet
+Output file downloaded to reports/wave6/ml/kaggle/1h/predictions_fold6.parquet
+Output file downloaded to reports/wave6/ml/kaggle/1h/predictions_fold7.parquet
+Output file downloaded to reports/wave6/ml/kaggle/1h/predictions_fold8.parquet
+Output file downloaded to reports/wave6/ml/kaggle/1h/predictions_fold9.parquet
+Output file downloaded to reports/wave6/ml/kaggle/1h/results.json
+Kernel log downloaded to reports/wave6/ml/kaggle/1h/yukacta-wave6-9assets-1h-train.log 
+== kernels output 4h ==
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.2.4), please consider upgrading to the latest version (2.2.6)
+Output file downloaded to reports/wave6/ml/kaggle/4h/model_fold0.txt
+Output file downloaded to reports/wave6/ml/kaggle/4h/model_fold1.txt
+Output file downloaded to reports/wave6/ml/kaggle/4h/model_fold2.txt
+Output file downloaded to reports/wave6/ml/kaggle/4h/model_fold3.txt
+Output file downloaded to reports/wave6/ml/kaggle/4h/model_fold4.txt
+Output file downloaded to reports/wave6/ml/kaggle/4h/model_fold5.txt
+Output file downloaded to reports/wave6/ml/kaggle/4h/model_fold6.txt
+Output file downloaded to reports/wave6/ml/kaggle/4h/model_fold7.txt
+Output file downloaded to reports/wave6/ml/kaggle/4h/model_fold8.txt
+Output file downloaded to reports/wave6/ml/kaggle/4h/predictions_fold0.parquet
+Output file downloaded to reports/wave6/ml/kaggle/4h/predictions_fold1.parquet
+Output file downloaded to reports/wave6/ml/kaggle/4h/predictions_fold2.parquet
+Output file downloaded to reports/wave6/ml/kaggle/4h/predictions_fold3.parquet
+Output file downloaded to reports/wave6/ml/kaggle/4h/predictions_fold4.parquet
+Output file downloaded to reports/wave6/ml/kaggle/4h/predictions_fold5.parquet
+Output file downloaded to reports/wave6/ml/kaggle/4h/predictions_fold6.parquet
+Output file downloaded to reports/wave6/ml/kaggle/4h/predictions_fold7.parquet
+Output file downloaded to reports/wave6/ml/kaggle/4h/predictions_fold8.parquet
+Output file downloaded to reports/wave6/ml/kaggle/4h/results.json
+Kernel log downloaded to reports/wave6/ml/kaggle/4h/yukacta-wave6-9assets-4h-train.log 

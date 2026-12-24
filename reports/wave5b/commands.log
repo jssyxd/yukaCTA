@@ -1,0 +1,128 @@
+# Wave 5b — commands actually run (worker `w5b-newassets`, 2026-12-24)
+
+Working directory: /home/da/桌面/iflow/yukaCTA
+Interpreter: /home/da/.venv/bin/python
+
+## 0. Pre-flight (read-only)
+
+```
+ls data/wave5/governed                      # ADAUSDT AVAXUSDT BNBUSDT BTCUSDT DOGEUSDT ETHUSDT LINKUSDT MANIFEST.json SOLUSDT XRPUSDT
+ls data/wave5/aux                           # bybit_<SYM>_funding.parquet / _oi_1h.parquet for all 10 symbols
+ls reports/wave5                            # folds_1h.json folds_4h.json rounds/ matrix/
+wc -l spec/trials/*.jsonl                   # wave5_matrix.jsonl = 644 rows
+md5sum spec/trials/wave5_matrix.jsonl reports/wave5/rounds/verdicts.json > /tmp/yuka_wave5b/before.md5
+```
+
+MANIFEST coverage check (all five new assets span every fold date, all pre-holdout):
+
+```
+XRPUSDT  1h 40359 bars 2021-05-13 .. 2025-12-19   4h 10090 bars 2021-05-13 .. 2025-12-19
+DOGEUSDT 1h 39878 bars 2021-06-02 .. 2025-12-19   4h  9970 bars 2021-06-02 .. 2025-12-19
+ADAUSDT  1h 41705 bars 2021-03-18 .. 2025-12-19   4h 10427 bars 2021-03-18 .. 2025-12-19
+LINKUSDT 1h 45255 bars 2020-10-21 .. 2025-12-19   4h 11314 bars 2020-10-21 .. 2025-12-19
+AVAXUSDT 1h 37360 bars 2021-09-15 .. 2025-12-19   4h  9340 bars 2021-09-15 .. 2025-12-19
+```
+
+Folds reused unchanged: `reports/wave5/folds_1h.json` (12 folds, last test ends
+2025-12-19T18:00:00Z) and `reports/wave5/folds_4h.json` (9 folds, last test ends
+2025-12-19T08:00:00Z). Both end strictly before the holdout `2025-12-20T00:00:00Z`.
+
+## 1. Runner patch (required — the stock script writes to the original Wave 5 ledger)
+
+`tools/run_wave5_matrix.py` hard-codes `ROUND_ID = "wave5-matrix"` and
+`LEDGER = REPO/"spec"/"trials"/"wave5_matrix.jsonl"`, and `--out-dir` / `--records-dir`
+alone do not redirect the ledger. Per the brief, a copy was patched instead of running the
+original, so only `reports/wave5b/` and `spec/trials/wave5b_matrix.jsonl` are written.
+
+```
+cp tools/run_wave5_matrix.py /tmp/yuka_wave5b/run_wave5b_matrix.py
+```
+
+diff applied to the copy (3 hunks, nothing else):
+
+```
+42c42
+< REPO = Path(__file__).resolve().parent.parent
+---
+> REPO = Path("/home/da/桌面/iflow/yukaCTA")
+63,66c63,67
+< ROUND_ID = "wave5-matrix"
+< LEDGER = REPO / "spec" / "trials" / "wave5_matrix.jsonl"
+< #: Prior search size carried from wave 4 (457 = 429 base + wave-4 rows).
+< PRIOR_N_TRIALS = 457
+---
+> ROUND_ID = "wave5b-matrix"
+> LEDGER = REPO / "spec" / "trials" / "wave5b_matrix.jsonl"
+> #: Prior search size = wave-4 prior (457) + 644 trial rows already in
+> #: spec/trials/wave5_matrix.jsonl; this round appends to its own ledger.
+> PRIOR_N_TRIALS = 1101
+```
+
+`PRIOR_N_TRIALS = 1101` keeps the Credal deflation honest: a fresh ledger would otherwise
+have understated the search size by the 644 Wave 5 trials. The repo copy of the runner was
+NOT modified.
+
+## 2. Runs
+
+```
+export YUKA_LAKE_DIR=/home/da/桌面/iflow/yukaCTA/data/wave5/governed
+export YUKA_AUX_DIR=/home/da/桌面/iflow/yukaCTA/data/wave5/aux
+/home/da/.venv/bin/python -u /tmp/yuka_wave5b/run_wave5b_matrix.py --timeframe 1h \
+  --symbols XRPUSDT DOGEUSDT ADAUSDT LINKUSDT AVAXUSDT --skip-ml \
+  --out-dir reports/wave5b/matrix/1h --records-dir reports/wave5b/rounds
+```
+
+```
+export YUKA_LAKE_DIR=/home/da/桌面/iflow/yukaCTA/data/wave5/governed
+export YUKA_AUX_DIR=/home/da/桌面/iflow/yukaCTA/data/wave5/aux
+/home/da/.venv/bin/python -u /tmp/yuka_wave5b/run_wave5b_matrix.py --timeframe 4h \
+  --symbols XRPUSDT DOGEUSDT ADAUSDT LINKUSDT AVAXUSDT --skip-ml \
+  --out-dir reports/wave5b/matrix/4h --records-dir reports/wave5b/rounds \
+  > reports/wave5b/run_4h.log 2>&1
+```
+
+(These are the brief's commands with the runner path swapped for the patched copy; all other
+flags identical. Ledger appends were left enabled — no `--no-ledger`.)
+
+Result lines:
+
+```
+wrote reports/wave5b/matrix/1h/stage_table.csv (360 rows), 30 pooled verdicts
+wrote reports/wave5b/matrix/4h/stage_table.csv (270 rows), 30 pooled verdicts
+exit=0
+```
+
+Wall clock: ~11 min (1h), ~9 min (4h). The 1h run's `tee reports/wave5b/logs_1h.txt` failed
+because `reports/wave5b/` did not exist yet when the shell opened the file, so there is no
+1h stdout log; the run itself completed (the final "wrote ..." line is in the harness buffer)
+and every artefact it produced is on disk. The 4h stdout log is `reports/wave5b/run_4h.log`.
+
+## 3. Post-run integrity checks
+
+```
+md5sum -c /tmp/yuka_wave5b/before.md5
+# spec/trials/wave5_matrix.jsonl: OK
+# reports/wave5/rounds/verdicts.json: OK
+ls reports/wave5/rounds/records | wc -l        # 56, unchanged
+wc -l spec/trials/wave5b_matrix.jsonl          # 690
+```
+
+```
+/home/da/.venv/bin/python -   # ad-hoc read-only analysis, no files written
+# stage_table status/reconciled counters, pooled_summary dump, round-record dump
+# (gross + cost ladder + n_trials), ledger duplicate check, fold blowup scan
+```
+
+Verified from the artefacts:
+
+- 1h: 360 slices, 360 ok, 360 reconciled, 0 error, 30 pooled records.
+- 4h: 270 slices, 270 ok, 270 reconciled, 0 error, 30 pooled records.
+- every pooled record: `purge_applied: true`, `n_bars_oos` 17280 (1h) / 3240 (4h),
+  `lcb_n_clusters` 35 (1h) / 28 (4h), `lcb_underpowered: false`, verdict `reject`.
+- max `test_end` over all slices: 2025-12-19T18:00:00Z (1h), 2025-12-19T08:00:00Z (4h).
+- ledger: 690 rows, all trials, all status ok, no duplicate ids, no duplicate
+  (symbol, strategy, params, role) keys.
+
+## 4. Blockers
+
+None. No git commit, no push, no agent spawn.

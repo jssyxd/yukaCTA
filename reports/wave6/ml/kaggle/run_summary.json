@@ -1,0 +1,348 @@
+{
+  "schema": "yuka.wave6.kaggle-run-summary/1",
+  "owner": "opclown1",
+  "auth": "kaggle CLI with the token file (~/.kaggle/access_token); env -u KAGGLE_API_TOKEN kaggle ...",
+  "token_printed": false,
+  "timeframes": {
+    "1h": {
+      "dataset_id": "opclown1/yukacta-wave6-9assets-1h-trainval",
+      "dataset_sha256": "65d27f210c26fd5b1e4fbc9722dd28c2f2b9788660d7aa6c7182b7cf67f0f3e2",
+      "dataset_rows": 315171,
+      "dataset_symbols": [
+        "BTCUSDT",
+        "ETHUSDT",
+        "BNBUSDT",
+        "SOLUSDT",
+        "XRPUSDT",
+        "DOGEUSDT",
+        "ADAUSDT",
+        "LINKUSDT",
+        "AVAXUSDT"
+      ],
+      "n_bars_per_symbol": 35019,
+      "window_start_utc": "2021-12-21T21:00:00Z",
+      "max_close_utc": "2025-12-19 23:00:00+00:00",
+      "kernel_id": "opclown1/yukacta-wave6-9assets-1h-train",
+      "kernel_status": "COMPLETE",
+      "kernel_version": 1,
+      "label_column": "ret_h24",
+      "n_folds": 12,
+      "sample_weight": {
+        "half_life_days": 180.0,
+        "floor": 0.25,
+        "anchor": "val_start"
+      },
+      "holdout_start_utc": "2025-12-20T00:00:00Z",
+      "versions": {
+        "lightgbm": "4.6.0",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "python": "3.13.18"
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 38169,
+          "n_val": 6480,
+          "n_test": 12960,
+          "val_hit_rate": 0.45339506172839505,
+          "val_pearson": -0.027834981785566985,
+          "test_hit_rate": 0.5093364197530864,
+          "test_pearson": -0.039465495113169,
+          "model_file": "model_fold0.txt",
+          "predictions_file": "predictions_fold0.parquet"
+        },
+        {
+          "fold": 1,
+          "n_train": 38880,
+          "n_val": 6480,
+          "n_test": 12960,
+          "val_hit_rate": 0.5104938271604939,
+          "val_pearson": 0.05135408226181629,
+          "test_hit_rate": 0.5291666666666667,
+          "test_pearson": 0.047088409860665426,
+          "model_file": "model_fold1.txt",
+          "predictions_file": "predictions_fold1.parquet"
+        },
+        {
+          "fold": 2,
+          "n_train": 38880,
+          "n_val": 6480,
+          "n_test": 12960,
+          "val_hit_rate": 0.5219135802469136,
+          "val_pearson": 0.056231280532993526,
+          "test_hit_rate": 0.554320987654321,
+          "test_pearson": 0.040653797342529066,
+          "model_file": "model_fold2.txt",
+          "predictions_file": "predictions_fold2.parquet"
+        },
+        {
+          "fold": 3,
+          "n_train": 38880,
+          "n_val": 6480,
+          "n_test": 12960,
+          "val_hit_rate": 0.508641975308642,
+          "val_pearson": 0.03372774482475305,
+          "test_hit_rate": 0.5158179012345679,
+          "test_pearson": 0.035694248679450945,
+          "model_file": "model_fold3.txt",
+          "predictions_file": "predictions_fold3.parquet"
+        },
+        {
+          "fold": 4,
+          "n_train": 38880,
+          "n_val": 6480,
+          "n_test": 12960,
+          "val_hit_rate": 0.5148148148148148,
+          "val_pearson": -0.030760073894259728,
+          "test_hit_rate": 0.4297067901234568,
+          "test_pearson": -0.05965079115872483,
+          "model_file": "model_fold4.txt",
+          "predictions_file": "predictions_fold4.parquet"
+        },
+        {
+          "fold": 5,
+          "n_train": 38880,
+          "n_val": 6480,
+          "n_test": 12960,
+          "val_hit_rate": 0.4810185185185185,
+          "val_pearson": 0.0712874712288318,
+          "test_hit_rate": 0.5668981481481481,
+          "test_pearson": -0.0009107778174545467,
+          "model_file": "model_fold5.txt",
+          "predictions_file": "predictions_fold5.parquet"
+        },
+        {
+          "fold": 6,
+          "n_train": 38880,
+          "n_val": 6480,
+          "n_test": 12960,
+          "val_hit_rate": 0.4785493827160494,
+          "val_pearson": 0.04740541502723093,
+          "test_hit_rate": 0.4722222222222222,
+          "test_pearson": 0.07962334485599717,
+          "model_file": "model_fold6.txt",
+          "predictions_file": "predictions_fold6.parquet"
+        },
+        {
+          "fold": 7,
+          "n_train": 38880,
+          "n_val": 6480,
+          "n_test": 12960,
+          "val_hit_rate": 0.590895061728395,
+          "val_pearson": 0.2532456637817855,
+          "test_hit_rate": 0.5631944444444444,
+          "test_pearson": 0.10727807686330929,
+          "model_file": "model_fold7.txt",
+          "predictions_file": "predictions_fold7.parquet"
+        },
+        {
+          "fold": 8,
+          "n_train": 38880,
+          "n_val": 6480,
+          "n_test": 12960,
+          "val_hit_rate": 0.5128086419753086,
+          "val_pearson": 0.12697991118137988,
+          "test_hit_rate": 0.5131944444444444,
+          "test_pearson": 0.09140531801049633,
+          "model_file": "model_fold8.txt",
+          "predictions_file": "predictions_fold8.parquet"
+        },
+        {
+          "fold": 9,
+          "n_train": 38880,
+          "n_val": 6480,
+          "n_test": 12960,
+          "val_hit_rate": 0.4868827160493827,
+          "val_pearson": 0.035078691971453115,
+          "test_hit_rate": 0.5167438271604938,
+          "test_pearson": 0.15996481509311872,
+          "model_file": "model_fold9.txt",
+          "predictions_file": "predictions_fold9.parquet"
+        },
+        {
+          "fold": 10,
+          "n_train": 38880,
+          "n_val": 6480,
+          "n_test": 12960,
+          "val_hit_rate": 0.5189814814814815,
+          "val_pearson": 0.1406064153696808,
+          "test_hit_rate": 0.43996913580246916,
+          "test_pearson": -0.06887431904792153,
+          "model_file": "model_fold10.txt",
+          "predictions_file": "predictions_fold10.parquet"
+        },
+        {
+          "fold": 11,
+          "n_train": 38880,
+          "n_val": 6480,
+          "n_test": 12798,
+          "val_hit_rate": 0.4513888888888889,
+          "val_pearson": -0.03981818515828038,
+          "test_hit_rate": 0.4355368026254102,
+          "test_pearson": 0.024593335147538226,
+          "model_file": "model_fold11.txt",
+          "predictions_file": "predictions_fold11.parquet"
+        }
+      ]
+    },
+    "4h": {
+      "dataset_id": "opclown1/yukacta-wave6-9assets-4h-trainval",
+      "dataset_sha256": "7d851530ded89c0b162005d2c6b08316cd946cf56626c9fa035b5d538db6bb97",
+      "dataset_rows": 78786,
+      "dataset_symbols": [
+        "BTCUSDT",
+        "ETHUSDT",
+        "BNBUSDT",
+        "SOLUSDT",
+        "XRPUSDT",
+        "DOGEUSDT",
+        "ADAUSDT",
+        "LINKUSDT",
+        "AVAXUSDT"
+      ],
+      "n_bars_per_symbol": 8754,
+      "window_start_utc": "2021-12-22T00:00:00Z",
+      "max_close_utc": "2025-12-19 20:00:00+00:00",
+      "kernel_id": "opclown1/yukacta-wave6-9assets-4h-train",
+      "kernel_status": "COMPLETE",
+      "kernel_version": 1,
+      "label_column": "ret_h24",
+      "n_folds": 9,
+      "sample_weight": {
+        "half_life_days": 180.0,
+        "floor": 0.25,
+        "anchor": "val_start"
+      },
+      "holdout_start_utc": "2025-12-20T00:00:00Z",
+      "versions": {
+        "lightgbm": "4.6.0",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "python": "3.13.18"
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 9009,
+          "n_val": 1620,
+          "n_test": 3240,
+          "val_hit_rate": 0.37530864197530867,
+          "val_pearson": 0.4228159380864595,
+          "test_hit_rate": 0.5274691358024691,
+          "test_pearson": -0.17629982447182355,
+          "model_file": "model_fold0.txt",
+          "predictions_file": "predictions_fold0.parquet"
+        },
+        {
+          "fold": 1,
+          "n_train": 9720,
+          "n_val": 1620,
+          "n_test": 3240,
+          "val_hit_rate": 0.6160493827160494,
+          "val_pearson": 0.19279907544300182,
+          "test_hit_rate": 0.4444444444444444,
+          "test_pearson": 0.07155666544568037,
+          "model_file": "model_fold1.txt",
+          "predictions_file": "predictions_fold1.parquet"
+        },
+        {
+          "fold": 2,
+          "n_train": 9720,
+          "n_val": 1620,
+          "n_test": 3240,
+          "val_hit_rate": 0.44012345679012344,
+          "val_pearson": 0.11112469115137302,
+          "test_hit_rate": 0.5006172839506173,
+          "test_pearson": 0.05887006049261365,
+          "model_file": "model_fold2.txt",
+          "predictions_file": "predictions_fold2.parquet"
+        },
+        {
+          "fold": 3,
+          "n_train": 9720,
+          "n_val": 1620,
+          "n_test": 3240,
+          "val_hit_rate": 0.6024691358024692,
+          "val_pearson": 0.2955048568839344,
+          "test_hit_rate": 0.35,
+          "test_pearson": 0.11013783961927126,
+          "model_file": "model_fold3.txt",
+          "predictions_file": "predictions_fold3.parquet"
+        },
+        {
+          "fold": 4,
+          "n_train": 9720,
+          "n_val": 1620,
+          "n_test": 3240,
+          "val_hit_rate": 0.7518518518518519,
+          "val_pearson": 0.024106535255460658,
+          "test_hit_rate": 0.41172839506172837,
+          "test_pearson": 0.02260277990768435,
+          "model_file": "model_fold4.txt",
+          "predictions_file": "predictions_fold4.parquet"
+        },
+        {
+          "fold": 5,
+          "n_train": 9720,
+          "n_val": 1620,
+          "n_test": 3240,
+          "val_hit_rate": 0.4537037037037037,
+          "val_pearson": -0.07045196223736819,
+          "test_hit_rate": 0.4561728395061728,
+          "test_pearson": -0.07141938955400921,
+          "model_file": "model_fold5.txt",
+          "predictions_file": "predictions_fold5.parquet"
+        },
+        {
+          "fold": 6,
+          "n_train": 9720,
+          "n_val": 1620,
+          "n_test": 3240,
+          "val_hit_rate": 0.5092592592592593,
+          "val_pearson": 0.056926913343080046,
+          "test_hit_rate": 0.38580246913580246,
+          "test_pearson": 0.09507981698910714,
+          "model_file": "model_fold6.txt",
+          "predictions_file": "predictions_fold6.parquet"
+        },
+        {
+          "fold": 7,
+          "n_train": 9720,
+          "n_val": 1620,
+          "n_test": 3240,
+          "val_hit_rate": 0.5388888888888889,
+          "val_pearson": 0.05049946385229728,
+          "test_hit_rate": 0.45740740740740743,
+          "test_pearson": -0.047247001704775755,
+          "model_file": "model_fold7.txt",
+          "predictions_file": "predictions_fold7.parquet"
+        },
+        {
+          "fold": 8,
+          "n_train": 9720,
+          "n_val": 1620,
+          "n_test": 3060,
+          "val_hit_rate": 0.44814814814814813,
+          "val_pearson": -0.05108299131978977,
+          "test_hit_rate": 0.3607843137254902,
+          "test_pearson": -0.04894619999704867,
+          "model_file": "model_fold8.txt",
+          "predictions_file": "predictions_fold8.parquet"
+        }
+      ]
+    }
+  },
+  "commands": [
+    "env -u KAGGLE_API_TOKEN kaggle datasets create -p kaggle/wave6_9assets/4h/dataset",
+    "env -u KAGGLE_API_TOKEN kaggle datasets create -p kaggle/wave6_9assets/1h/dataset",
+    "env -u KAGGLE_API_TOKEN kaggle kernels push -p kaggle/wave6_9assets/4h/kernel",
+    "env -u KAGGLE_API_TOKEN kaggle kernels push -p kaggle/wave6_9assets/1h/kernel",
+    "env -u KAGGLE_API_TOKEN kaggle kernels status opclown1/yukacta-wave6-9assets-4h-train",
+    "env -u KAGGLE_API_TOKEN kaggle kernels status opclown1/yukacta-wave6-9assets-1h-train",
+    "env -u KAGGLE_API_TOKEN kaggle kernels output opclown1/yukacta-wave6-9assets-4h-train -p reports/wave6/ml/kaggle/4h",
+    "env -u KAGGLE_API_TOKEN kaggle kernels output opclown1/yukacta-wave6-9assets-1h-train -p reports/wave6/ml/kaggle/1h"
+  ],
+  "local_fallback_used": false,
+  "blockers": []
+}

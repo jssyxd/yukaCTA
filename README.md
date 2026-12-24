@@ -2,7 +2,7 @@
 
 把 `yukaCTA.txt` 的中国商品期货 60 分钟“学生模型”思路迁移到加密永续合约（BTCUSDT、ETHUSDT 先行），用可审计的因子、规则策略、LightGBM、NautilusTrader 回测、RD-Agent 因子循环和 Credal 反过拟合门禁做研究。
 
-> 当前状态：Wave A/B/C/D 已产出矩阵结果，但**没有任何切片通过 Credal 晋升门禁**。这是如实结果，不是失败。Holdout `[2025-12-20T00:00Z, 2026-12-20T00:00Z)` 仍未解锁。
+> 当前状态：Wave A/B/C/D、Wave 5/5b 与 Wave 6 已产出矩阵结果，但**没有任何切片通过 Credal 晋升门禁**。这是如实结果，不是失败。Holdout `[2025-12-20T00:00Z, 2026-12-20T00:00Z)` 仍未解锁。
 
 > 通用逆向开发 SOP、严格规范、playbooks 与 agent skill 在 `reverse/`；Wave 4 长出样本滚动矩阵在 `reports/wave4/`。
 
@@ -97,7 +97,15 @@ RD-Agent 运行环境已安装到 `/home/da/.cache/venvs/rdagent`（uv + Python 
 - 当前限制：Google Gemini embedding 端点在本网络 TLS 被阻断，OpenRouter embedding 返回区域限制 403；RD-Agent 知识库 embedding 可通过 `YUKA_RDAGENT_LOCAL_EMBEDDING=1` 使用确定性本地哈希向量回退。该回退只影响知识检索，不改变因子评估。
 - RD-Agent 已完成一轮真实循环（`iteration_001.json`）：提出并评估 `f_vwap_dev_24`、`f_vol_ratio_6_24`、`f_volume_z_24`，OOS Sharpe -4.75，IC 0.0089，反馈为不替换基线。运行证据在 `reports/wave3/rdagent/`（`iteration_001.json`、`state.json`、脱敏 `driver.log`、`summary.json`）；原始日志不进入仓库。
 
-### 1.9 会话记录
+### 1.9 Wave 5 / 5b / 6 研究结果（2026-12-24）
+
+- **数据**：新增 9 个 Bybit 永续标的（BTC/ETH/BNB/SOL/XRP/DOGE/ADA/LINK/AVAX）× 1h/4h/1d 的 pre-holdout 治理数据、funding/OI，严格排除 holdout；数据契约 `WAVE 5 DATA CONTRACT PASS`；Nautilus 1h/4h 对账通过，见 `reports/wave5/data/`、`reports/wave5/nautilus/`。
+- **Wave 5 滚动矩阵**：1h 12 folds / 4h 9 folds，4 个原资产，6 个 TradingView 规则策略 + Kaggle LightGBM。1h 335/336、4h 250/252 切片有效且全部对账，3 个 SOL ML 爆仓；56 个 pooled Credal verdict 全部 reject。见 `reports/wave5/matrix/`。
+- **Wave 5b 迁移**：新增 5 资产 XRP/DOGE/ADA/LINK/AVAX 上仅规则策略，1h 360/360、4h 270/270 全部对账；60 个 pooled 判决全部 reject。`btc-4h-volume-breakout` 在新资产上明显失效。见 `reports/wave5b/observation.md`。
+- **Wave 6 优先级矩阵（9 资产）**：对 4 个优先级族做 validation-only 参数选择，并比较 `full` 与 `vol_target`。`market_regime_1h` 平均 point Sharpe 从 0.7539 提升到 0.8242（9/9 正，3/9 正 LCB）；`smart_trend_1h` 从 0.4708 提升到 0.8120（9/9 正，4/9 正 LCB），是提升最大的族；`smart_trend_4h` 基本持平，`market_regime_4h` 回退。vol_target 显著降低回撤（例如 1h market-regime 平均 maxDD -0.2385 → -0.0353），但不统一提升 Sharpe。72 个 pooled verdict 仍全部 reject；756 个 fold 切片全部 ok/reconciled，27 个 market-regime 4h 零交易 fold 保留可见。见 `reports/wave6/priority/observation.md`。
+- **Wave 6 九资产 Kaggle ML**：通过 Kaggle CLI 重新训练 9 资产 1h/4h 数据集/核（`opclown1/yukacta-wave6-9assets-{1h,4h}-*`）；1h 105/105、4h 76/76 ok 对账，8 个 slice 爆仓（SOL/LINK/AVAX 等）；18 个 pooled 判决全部 reject，仅 1h SOL LCB +0.287、AVAX +0.105 为正。见 `reports/wave6/ml/observation.md`。
+- **RD-Agent**：Wave 5 在 pre-holdout Bybit 1h 上产出 10 个 round records、50 个 trial，全部 Credal reject；修复了 feedback `KeyError`、OOS 选择标记与 secret redaction 等治理问题。见 `reports/wave5/rdagent/observation.md`。
+### 1.10 会话记录
 
 `docs/conversation.html` 是本项目 OMP session 的完整用户/助手对话导出（含工具调用摘要，省略思考块和原始工具输出），已脱敏，见 `tools/export_session_html.py`。
 
@@ -185,7 +193,7 @@ python3 tools/export_session_html.py \
 - **Wave D 长滚动**：6 folds × 120 天测试，每个策略/标的 pooled OOS 4,320 bars（720 天）。28 个 pooled Credal verdict 全部 `reject`；最强的 raw pooled Sharpe 是 volume-breakout BNB +1.991、smart-trend BNB +1.524、stair-reversal BTC +1.507、smart-trend SOL +1.318，但 fold 范围跨负值，且 `S_worst` 为 -1.14 到 -2.67。
 - **成本阶梯**：volume-breakout BNB 在 3x 成本下仍 +1.728，smart-trend BNB +1.292，stair-reversal BTC +1.266；但多重检验与稳定性门禁未通过，不能晋升。
 - **LightGBM 4h**：6-fold 滚动重训测试 hit rate 0.417–0.555、pearson -0.105–+0.128；pooled Sharpe -0.751（BTC）、-0.580（ETH）、+0.371（BNB）、-0.454（SOL，5 folds；fold0 blowup）。当前无稳定优势。
-- **所有切片均未通过 Credal 晋升门禁；holdout 未读；不要据此实盘。** 详见 `reports/wave4/matrix/observation.md`。
+- **所有切片均未通过 Credal 晋升门禁；holdout 未读；不要据此实盘。** 详见 `reports/wave4/matrix/observation.md`。Wave 5/6 结论见 `reports/wave5/matrix/observation.md`、`reports/wave6/priority/observation.md`、`reports/wave6/ml/observation.md`。
 
 ## 6. 之后待深入
 

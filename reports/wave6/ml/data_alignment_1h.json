@@ -1,0 +1,116 @@
+{
+  "schema": "yuka.wave6.data-alignment/1",
+  "timeframe": "1h",
+  "lake_dir": "data/wave5/governed",
+  "aux_dir": "data/wave5/aux",
+  "window_rule": "[folds[0].train_start_ts, holdout_start)",
+  "window_start_utc": "2021-12-21T21:00:00Z",
+  "window_end_utc": "2025-12-19T23:00:00Z",
+  "holdout_start_utc": "2025-12-20T00:00:00Z",
+  "n_bars_intersection": 35019,
+  "n_bars_expected_by_folds": 35019,
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "BNBUSDT",
+    "SOLUSDT",
+    "XRPUSDT",
+    "DOGEUSDT",
+    "ADAUSDT",
+    "LINKUSDT",
+    "AVAXUSDT"
+  ],
+  "per_symbol": {
+    "BTCUSDT": {
+      "governed_rows_pre_holdout": 50294,
+      "governed_first_close_utc": "2020-03-25T11:00:00Z",
+      "governed_last_close_utc": "2025-12-20T00:00:00Z",
+      "rows_in_fold_window": 35019,
+      "window_first_close_utc": "2021-12-21T21:00:00Z",
+      "window_last_close_utc": "2025-12-19T23:00:00Z",
+      "bars_missing_vs_intersection": 0,
+      "bars_dropped_by_intersection": 0
+    },
+    "ETHUSDT": {
+      "governed_rows_pre_holdout": 41784,
+      "governed_first_close_utc": "2021-03-15T01:00:00Z",
+      "governed_last_close_utc": "2025-12-20T00:00:00Z",
+      "rows_in_fold_window": 35019,
+      "window_first_close_utc": "2021-12-21T21:00:00Z",
+      "window_last_close_utc": "2025-12-19T23:00:00Z",
+      "bars_missing_vs_intersection": 0,
+      "bars_dropped_by_intersection": 0
+    },
+    "BNBUSDT": {
+      "governed_rows_pre_holdout": 39233,
+      "governed_first_close_utc": "2021-06-29T08:00:00Z",
+      "governed_last_close_utc": "2025-12-20T00:00:00Z",
+      "rows_in_fold_window": 35019,
+      "window_first_close_utc": "2021-12-21T21:00:00Z",
+      "window_last_close_utc": "2025-12-19T23:00:00Z",
+      "bars_missing_vs_intersection": 0,
+      "bars_dropped_by_intersection": 0
+    },
+    "SOLUSDT": {
+      "governed_rows_pre_holdout": 36648,
+      "governed_first_close_utc": "2021-10-15T01:00:00Z",
+      "governed_last_close_utc": "2025-12-20T00:00:00Z",
+      "rows_in_fold_window": 35019,
+      "window_first_close_utc": "2021-12-21T21:00:00Z",
+      "window_last_close_utc": "2025-12-19T23:00:00Z",
+      "bars_missing_vs_intersection": 0,
+      "bars_dropped_by_intersection": 0
+    },
+    "XRPUSDT": {
+      "governed_rows_pre_holdout": 40359,
+      "governed_first_close_utc": "2021-05-13T10:00:00Z",
+      "governed_last_close_utc": "2025-12-20T00:00:00Z",
+      "rows_in_fold_window": 35019,
+      "window_first_close_utc": "2021-12-21T21:00:00Z",
+      "window_last_close_utc": "2025-12-19T23:00:00Z",
+      "bars_missing_vs_intersection": 0,
+      "bars_dropped_by_intersection": 0
+    },
+    "DOGEUSDT": {
+      "governed_rows_pre_holdout": 39878,
+      "governed_first_close_utc": "2021-06-02T11:00:00Z",
+      "governed_last_close_utc": "2025-12-20T00:00:00Z",
+      "rows_in_fold_window": 35019,
+      "window_first_close_utc": "2021-12-21T21:00:00Z",
+      "window_last_close_utc": "2025-12-19T23:00:00Z",
+      "bars_missing_vs_intersection": 0,
+      "bars_dropped_by_intersection": 0
+    },
+    "ADAUSDT": {
+      "governed_rows_pre_holdout": 41705,
+      "governed_first_close_utc": "2021-03-18T08:00:00Z",
+      "governed_last_close_utc": "2025-12-20T00:00:00Z",
+      "rows_in_fold_window": 35019,
+      "window_first_close_utc": "2021-12-21T21:00:00Z",
+      "window_last_close_utc": "2025-12-19T23:00:00Z",
+      "bars_missing_vs_intersection": 0,
+      "bars_dropped_by_intersection": 0
+    },
+    "LINKUSDT": {
+      "governed_rows_pre_holdout": 45255,
+      "governed_first_close_utc": "2020-10-21T10:00:00Z",
+      "governed_last_close_utc": "2025-12-20T00:00:00Z",
+      "rows_in_fold_window": 35019,
+      "window_first_close_utc": "2021-12-21T21:00:00Z",
+      "window_last_close_utc": "2025-12-19T23:00:00Z",
+      "bars_missing_vs_intersection": 0,
+      "bars_dropped_by_intersection": 0
+    },
+    "AVAXUSDT": {
+      "governed_rows_pre_holdout": 37360,
+      "governed_first_close_utc": "2021-09-15T09:00:00Z",
+      "governed_last_close_utc": "2025-12-20T00:00:00Z",
+      "rows_in_fold_window": 35019,
+      "window_first_close_utc": "2021-12-21T21:00:00Z",
+      "window_last_close_utc": "2025-12-19T23:00:00Z",
+      "bars_missing_vs_intersection": 0,
+      "bars_dropped_by_intersection": 0
+    }
+  },
+  "note": "The governed lake starts earlier than the reused Wave 5 fold window; the leading bars are outside every fold block and are excluded so the Wave 5 fold geometry stays bar-for-bar identical. The last governed close before the holdout is the end of the window."
+}

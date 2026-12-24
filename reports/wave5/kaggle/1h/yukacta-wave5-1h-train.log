@@ -1,0 +1,80 @@
+[{"stream_name":"stderr","time":15.148815417,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":15.148873526,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":15.151472858,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":15.151505574,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":15.260123122,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":15.260217356,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":16.363468737,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":16.363518024,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":16.366219537,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":16.366935427,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":16.443930619,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":16.443961752,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":17.463619133999998,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":17.463653815,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":17.466079382,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":17.46610973,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":17.545266592,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":17.545300355,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":18.556962985,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":18.556993909,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":18.559278402,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":18.559306493,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":18.636811387,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":18.63684344,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":19.660334956,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":19.660384695,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":19.662656139,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":19.662686687,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":19.737919094,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":19.737952072,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":20.749749348,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":20.749778258,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":20.752018507,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":20.752047102,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":20.829955671,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":20.82998622,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":21.874760167,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":21.874795772,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":21.877977754,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":21.878021226,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":21.95536395,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":21.955412176,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":23.046717234,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":23.046757345,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":23.049583375,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":23.04961617,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":23.129015118,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":23.129043492,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":24.236284565,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":24.236314292,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":24.238888114,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":24.238916513,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":24.321146996,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":24.321177456,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":25.466838164,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":25.466869937,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":25.469844565,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":25.469878795,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":25.550846812,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":25.55098069,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":26.688381153,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":26.688443502,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":26.691350544,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":26.691383777,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":26.769254153,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":26.76929344,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":27.849876423,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":27.849917575,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":27.852497428,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":27.852531341,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":27.931497645,"data":"/usr/local/lib/python3.13/dist-packages/sklearn/utils/validation.py:2739: UserWarning: X does not have valid feature names, but LGBMRegressor was fitted with feature names\n"}
+,{"stream_name":"stderr","time":27.931528325,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":27.940292536,"data":"{\"status\": \"ok\", \"folds\": 12}\n"}
+,{"stream_name":"stderr","time":31.438770548,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":31.438816924,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":31.800041677,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":31.800088316,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":32.837668815,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":34.586734755,"data":"[NbConvertApp] Writing 355485 bytes to __results__.html\n"}
+]

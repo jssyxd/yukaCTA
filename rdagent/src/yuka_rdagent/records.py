@@ -112,7 +112,9 @@ def build_round_record(
             "n_rounds_on_same_data": int(n_rounds_on_same_data),
             "n_features_selected": 60,
             "same_bars_reused_across_rounds": True,
-            "selection_used_oos": False,
+            # RD-Agent's feedback/incumbent loop reads OOS net metrics to choose
+            # the next hypothesis, so the review must price that selection.
+            "selection_used_oos": True,
             "preregistered": False,
             "trial_sharpes": [float(x) for x in trial_sharpes if x is not None],
             "search_space": (

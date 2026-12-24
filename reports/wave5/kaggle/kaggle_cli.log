@@ -1,0 +1,27 @@
+# Kaggle CLI log, wave 5 (owner opclown1)
+2026-12-24T07:35:39Z
+== kernels status opclown1/yukacta-wave5-1h-train
+opclown1/yukacta-wave5-1h-train has status "KernelWorkerStatus.COMPLETE"
+== datasets list
+usage: kaggle [-h] [-v] [-W]
+              {competitions,c,datasets,d,kernels,k,models,m,files,forums,f,benchmarks,b,config,auth,quota} ...
+kaggle: error: unrecognized arguments: yukaCTA Wave5 1h trainval
+== kernels status opclown1/yukacta-wave5-4h-train
+opclown1/yukacta-wave5-4h-train has status "KernelWorkerStatus.COMPLETE"
+== datasets list
+usage: kaggle [-h] [-v] [-W]
+              {competitions,c,datasets,d,kernels,k,models,m,files,forums,f,benchmarks,b,config,auth,quota} ...
+kaggle: error: unrecognized arguments: yukaCTA Wave5 4h trainval
+== datasets list (mine)
+== datasets files opclown1/yukacta-wave5-1h-trainval
+name                       size  creationDate                
+---------------------  --------  --------------------------  
+dataset_manifest.json      1563  2026-12-24 06:48:37.745000  
+folds.json                 6365  2026-12-24 06:48:37.838000  
+train_val.parquet      37025951  2026-12-24 06:48:39.276000  
+== datasets files opclown1/yukacta-wave5-4h-trainval
+name                       size  creationDate                
+---------------------  --------  --------------------------  
+dataset_manifest.json      1559  2026-12-24 06:49:07.009000  
+folds.json                 4798  2026-12-24 06:49:07.058000  
+train_val.parquet      11138243  2026-12-24 06:49:07.922000  

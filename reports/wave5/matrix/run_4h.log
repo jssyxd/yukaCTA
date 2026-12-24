@@ -1,0 +1,31 @@
+OK pooled w5-4h-bitcoin-momentum-strateg-btcusdt-pooled sharpe=0.436265 verdict=reject lcb_sharpe=-0.835319695325833 clusters=28
+OK pooled w5-4h-bitcoin-momentum-strateg-ethusdt-pooled sharpe=0.008533 verdict=reject lcb_sharpe=-1.1014228733866684 clusters=28
+OK pooled w5-4h-bitcoin-momentum-strateg-bnbusdt-pooled sharpe=-0.728583 verdict=reject lcb_sharpe=-1.451693793300526 clusters=28
+OK pooled w5-4h-bitcoin-momentum-strateg-solusdt-pooled sharpe=-0.258799 verdict=reject lcb_sharpe=-1.7222839099198601 clusters=28
+OK pooled w5-4h-btc-4h-volume-breakout-m-btcusdt-pooled sharpe=0.084166 verdict=reject lcb_sharpe=-1.5729049964044621 clusters=28
+OK pooled w5-4h-btc-4h-volume-breakout-m-ethusdt-pooled sharpe=0.676486 verdict=reject lcb_sharpe=-0.6583974790127839 clusters=28
+OK pooled w5-4h-btc-4h-volume-breakout-m-bnbusdt-pooled sharpe=0.067984 verdict=reject lcb_sharpe=-0.9102657970410502 clusters=28
+OK pooled w5-4h-btc-4h-volume-breakout-m-solusdt-pooled sharpe=0.683633 verdict=reject lcb_sharpe=-0.6290617129034609 clusters=28
+OK pooled w5-4h-btc-mean-reversion-rsi-b-btcusdt-pooled sharpe=0.317246 verdict=reject lcb_sharpe=-1.3262590818862667 clusters=28
+OK pooled w5-4h-btc-mean-reversion-rsi-b-ethusdt-pooled sharpe=0.171822 verdict=reject lcb_sharpe=-1.0743346799097253 clusters=28
+OK pooled w5-4h-btc-mean-reversion-rsi-b-bnbusdt-pooled sharpe=0.786474 verdict=reject lcb_sharpe=-0.19468504915515122 clusters=28
+OK pooled w5-4h-btc-mean-reversion-rsi-b-solusdt-pooled sharpe=-0.136063 verdict=reject lcb_sharpe=-0.8963206514435732 clusters=28
+OK pooled w5-4h-market-regime-transition-btcusdt-pooled sharpe=1.168517 verdict=reject lcb_sharpe=-0.6669251102759497 clusters=28
+OK pooled w5-4h-market-regime-transition-ethusdt-pooled sharpe=1.389353 verdict=reject lcb_sharpe=-0.23268976986186385 clusters=28
+OK pooled w5-4h-market-regime-transition-bnbusdt-pooled sharpe=0.233927 verdict=reject lcb_sharpe=-0.5494819261891094 clusters=28
+OK pooled w5-4h-market-regime-transition-solusdt-pooled sharpe=1.050492 verdict=reject lcb_sharpe=-0.16992356531322764 clusters=28
+OK pooled w5-4h-smart-trend-candles-stra-btcusdt-pooled sharpe=0.594874 verdict=reject lcb_sharpe=-0.8831374428173132 clusters=28
+OK pooled w5-4h-smart-trend-candles-stra-ethusdt-pooled sharpe=-0.123522 verdict=reject lcb_sharpe=-1.1657613267783553 clusters=28
+OK pooled w5-4h-smart-trend-candles-stra-bnbusdt-pooled sharpe=0.598826 verdict=reject lcb_sharpe=-0.1572850259725733 clusters=28
+OK pooled w5-4h-smart-trend-candles-stra-solusdt-pooled sharpe=1.690839 verdict=reject lcb_sharpe=0.31646902472028277 clusters=28
+OK pooled w5-4h-stair-reversal-ladder-st-btcusdt-pooled sharpe=0.723877 verdict=reject lcb_sharpe=-0.7919002487423382 clusters=28
+OK pooled w5-4h-stair-reversal-ladder-st-ethusdt-pooled sharpe=0.075978 verdict=reject lcb_sharpe=-1.239482218773007 clusters=28
+OK pooled w5-4h-stair-reversal-ladder-st-bnbusdt-pooled sharpe=-0.490163 verdict=reject lcb_sharpe=-1.6871224265433025 clusters=28
+OK pooled w5-4h-stair-reversal-ladder-st-solusdt-pooled sharpe=1.627935 verdict=reject lcb_sharpe=-0.23379010340604742 clusters=28
+OK pooled w5-4h-lgbm-bnbusdt-pooled sharpe=-0.513431 verdict=reject lcb_sharpe=-1.4562395396168324
+OK pooled w5-4h-lgbm-btcusdt-pooled sharpe=-0.993717 verdict=reject lcb_sharpe=-2.3270676368627354
+OK pooled w5-4h-lgbm-ethusdt-pooled sharpe=-1.613326 verdict=reject lcb_sharpe=-2.6990943177595947
+ERR yuka_lgbm__SOLUSDT__4h__ml_direct__fold_01: equity must stay positive (compounding account)
+ERR yuka_lgbm__SOLUSDT__4h__ml_direct__fold_03: equity must stay positive (compounding account)
+OK pooled w5-4h-lgbm-solusdt-pooled sharpe=0.078381 verdict=reject lcb_sharpe=-1.3679899407505074
+wrote /home/da/桌面/iflow/yukaCTA/reports/wave5/matrix/4h/stage_table.csv (252 rows), 28 pooled verdicts

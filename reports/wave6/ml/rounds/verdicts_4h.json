@@ -1,0 +1,3141 @@
+[
+  {
+    "verdict": "reject",
+    "credal_sharpe_lower": -5.392919,
+    "credal_sharpe_upper": 1.62324,
+    "credal_sharpe_lower_name": "S_worst",
+    "credal_sharpe_lower_description": "worst-case annualised Sharpe consistent with the evidence (point estimate minus expected selection bias minus one-sided 95% sampling error)",
+    "point_sharpe": -1.204683,
+    "effective_hypotheses": 1805,
+    "effective_hypotheses_basis": "declared n_trials=1805",
+    "adjusted_p_value": 1.0,
+    "deflated_sharpe_probability": 1e-06,
+    "minimum_detectable_sharpe": 2.316943,
+    "cost_break_even_multiple": null,
+    "stability_fraction_profitable": 0.333333,
+    "oos_bars": 3240,
+    "evidence_gaps": [],
+    "checks": [
+      {
+        "name": "deflated_sharpe",
+        "title": "Multiple-testing deflation of the reported Sharpe",
+        "statistic": {
+          "effective_hypotheses": 1805,
+          "effective_hypotheses_basis": "declared n_trials=1805",
+          "deflated_sharpe_probability": 1e-06,
+          "adjusted_p_value": 1.0,
+          "expected_max_noise_sharpe_annual": 2.827923
+        },
+        "null_hypothesis": "H0: the reported edge is what pure noise, selected as the best of N_eff trials, would produce (best-of-N noise)",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: the reported Sharpe exceeds the expected maximum of N_eff noise trials by enough that selection bias alone is unlikely to explain it",
+        "does_not_prove": "it does not prove the edge is causal, will persist, or is free of data snooping beyond the counted trials; N_eff is only as honest as the declared trial counts"
+      },
+      {
+        "name": "credal_sharpe_bounds",
+        "title": "Credal bounds on the true Sharpe",
+        "statistic": {
+          "point_sharpe": -1.204683,
+          "credal_sharpe_lower": -5.392919,
+          "credal_sharpe_upper": 1.62324,
+          "credal_sharpe_lower_name": "S_worst",
+          "se_annual": 0.827011,
+          "selection_bias_sharpe_annual": 2.827923,
+          "oos_bars": 3240
+        },
+        "null_hypothesis": "H0: 0 lies in the credal set of true Sharpes consistent with the evidence (equivalently S_worst <= 0)",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: every distribution of true Sharpe consistent with the observed moments, sample size and selection bias still implies a positive worst case (S_worst > 0)",
+        "does_not_prove": "it does not bound model risk, execution drift, or any bias absent from the record (e.g. unreported trials widen the set further)"
+      },
+      {
+        "name": "credal_win_rate",
+        "title": "Credal (imprecise-prior) bounds on the win rate",
+        "statistic": {
+          "win_rate_available": true,
+          "wins": 1577,
+          "observations": 3240,
+          "win_rate_point": 0.486728,
+          "win_rate_credal_lower": 0.469536,
+          "win_rate_credal_upper": 0.503949,
+          "credal_level": 0.95,
+          "prior_set": [
+            {
+              "prior_alpha": 0.5,
+              "prior_beta": 0.5,
+              "posterior_lower": 0.469536,
+              "posterior_upper": 0.503944,
+              "vacuity": 0.000617
+            },
+            {
+              "prior_alpha": 1.0,
+              "prior_beta": 1.0,
+              "posterior_lower": 0.469543,
+              "posterior_upper": 0.503946,
+              "vacuity": 0.000617
+            },
+            {
+              "prior_alpha": 2.0,
+              "prior_beta": 2.0,
+              "posterior_lower": 0.469556,
+              "posterior_upper": 0.503949,
+              "vacuity": 0.000617
+            }
+          ],
+          "win_rate_vacuity_min": 0.000617,
+          "win_rate_vacuity_max": 0.000617,
+          "sign_robust_at_50pct": false
+        },
+        "null_hypothesis": "H0: the win rate is <= 0.5 for every Beta prior in the ambiguity set (the edge's sign is an artefact of a few large wins)",
+        "verdict": "warn",
+        "advisory": true,
+        "proves": "if it passes: even under the most diffuse prior in the set the win rate is above 50%, so the sign of the edge survives prior imprecision",
+        "does_not_prove": "it says nothing about the *size* of the edge (that is S_worst) and nothing about why the wins occur; a high win rate can coexist with a Sharpe that collapses to zero after costs"
+      },
+      {
+        "name": "sample_size_adequacy",
+        "title": "OOS sample size vs claimed Sharpe",
+        "statistic": {
+          "oos_bars": 3240,
+          "minimum_detectable_sharpe": 2.316943,
+          "t_statistic_sharpe_vs_zero": -1.45667,
+          "oos_bars_needed_for_80pct_power": null
+        },
+        "null_hypothesis": "H0: with this OOS length the claimed Sharpe is statistically indistinguishable from 0 at 5% significance / 80% power",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: the OOS window is long enough for the claimed Sharpe to be distinguishable from zero at the stated confidence and power",
+        "does_not_prove": "it says nothing about whether the Sharpe is genuine (that is the deflation/credal checks) — only that the sample could reveal it"
+      },
+      {
+        "name": "purged_embargo_integrity",
+        "title": "Purge/embargo integrity of the IS/OOS split",
+        "statistic": {
+          "is_start": "2021-12-22T00:00:00+00:00",
+          "is_end": "2022-06-20T00:00:00+00:00",
+          "oos_start": "2022-08-05T08:00:00+00:00",
+          "oos_end": "2025-12-19T08:00:00+00:00",
+          "purge_horizon_bars": 49,
+          "embargo_horizon_bars": 49,
+          "required_gap_bars": 98,
+          "observed_gap_bars": 278.0,
+          "purge_applied_declared": true,
+          "derived_oos_bars": 7392.0,
+          "declared_oos_bars": 3240,
+          "bar_count_drift_fraction": 1.281481
+        },
+        "null_hypothesis": "H0: the IS and OOS windows overlap within the declared purge + embargo horizon (labels near the boundary leak into the test window)",
+        "verdict": "warn",
+        "advisory": false,
+        "proves": "if it passes: the actual timestamps leave at least purge+embargo bars between the end of IS and the start of OOS — no boundary label leakage at the declared horizons",
+        "does_not_prove": "it does not prove the horizon itself is long enough for the label length (that is the caller's modelling choice), nor that features, not just labels, avoid the boundary"
+      },
+      {
+        "name": "cost_sensitivity",
+        "title": "Gross/net collapse and cost robustness",
+        "statistic": {
+          "cost_multiples_tested": [
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            3.0
+          ],
+          "break_even_cost_multiple": null,
+          "break_even_display": "does not break even within tested multiples",
+          "net_sharpe_at_base_cost": -1.204683,
+          "gross_to_net_sharpe_drop_fraction": 0.066754
+        },
+        "null_hypothesis": "H0: the net edge is zero or negative at a modest multiple of the declared base costs (the gross-to-net gap is the whole story)",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: the reported net Sharpe survives at least 2x the declared base costs and the gross->net drop is under 50%",
+        "does_not_prove": "it cannot prove the declared costs are realistic (fee schedule, slippage and impact modelling belong to the producer of the record)"
+      },
+      {
+        "name": "stability",
+        "title": "Profitability across sub-windows",
+        "statistic": {
+          "mode": "declared_subwindows",
+          "n_subwindows": 9,
+          "fraction_profitable": 0.333333,
+          "subwindow_values": [
+            0.161036,
+            -0.41601,
+            0.188883,
+            -0.448805,
+            -0.186029,
+            -0.164091,
+            -0.093608,
+            0.234889,
+            -0.228661
+          ]
+        },
+        "null_hypothesis": "H0: the strategy is profitable only in a minority of sub-windows (profits are regime luck, not an edge)",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: the strategy is profitable in at least 2/3 of its sub-windows, so the result is not one lucky regime",
+        "does_not_prove": "sub-windows are still drawn from the same sample; a strategy can be stable and still overfit to the whole period"
+      },
+      {
+        "name": "look_ahead_red_flags",
+        "title": "Look-ahead red flags in the signal layer",
+        "statistic": {
+          "signal_lag_bars": 0,
+          "execution_price": "next_open",
+          "turnover_per_bar": 0.027806,
+          "signal_change_rate_per_bar": 0.02507,
+          "problems": [
+            "signal_lag_bars=0: only defensible with next_open execution; verify fills manually"
+          ]
+        },
+        "null_hypothesis": "H0: the observed turnover/behaviour is inconsistent with the declared signal lag and change rate (the signal layer peeks at the future)",
+        "verdict": "warn",
+        "advisory": false,
+        "proves": "if it passes: the declared lag, execution price and turnover are mutually consistent — no free lunch visible in the reported trading pattern",
+        "does_not_prove": "it cannot prove the absence of look-ahead inside feature construction; it only cross-checks the declared parameters against the observed trading statistics the record reports"
+      },
+      {
+        "name": "regime_transfer",
+        "title": "IS vs OOS regime distribution shift",
+        "statistic": {
+          "regimes": [
+            {
+              "regime": "all",
+              "vol_ratio_oos_over_is": 1.159392,
+              "mean_shift_z": 2.319242,
+              "is_bars": 1079,
+              "oos_bars": 3239
+            },
+            {
+              "regime": "trend_up",
+              "vol_ratio_oos_over_is": 1.632821,
+              "mean_shift_z": 0.60959,
+              "is_bars": 460,
+              "oos_bars": 1665
+            },
+            {
+              "regime": "trend_down",
+              "vol_ratio_oos_over_is": 0.762184,
+              "mean_shift_z": 1.659638,
+              "is_bars": 615,
+              "oos_bars": 1568
+            }
+          ]
+        },
+        "null_hypothesis": "H0: the OOS regime statistics are shifted beyond tolerance relative to IS (volatility ratio outside [0.6, 1.67], or mean shift z > 2.5)",
+        "verdict": "pass",
+        "advisory": false,
+        "proves": "if it passes: the in-sample and out-of-sample regime statistics agree within tolerance, so the IS fit is not obviously regime-specific",
+        "does_not_prove": "with few bars per regime the mean-shift z has low power; the check is mainly sensitive to volatility/shape shifts, and cannot rule out unseen future regimes (crypto regimes differ from the original Chinese-futures sample — that transfer risk is NOT covered here)"
+      },
+      {
+        "name": "feature_drift",
+        "title": "Feature-level OOD drift (PSI / KS)",
+        "statistic": {
+          "feature_drift_available": false
+        },
+        "null_hypothesis": "H0: OOS feature distributions are not shifted relative to the train fold",
+        "verdict": "insufficient",
+        "advisory": true,
+        "proves": "nothing — the record has no feature_drift block",
+        "does_not_prove": "it cannot certify that features are in-distribution on OOS"
+      },
+      {
+        "name": "data_snooping_reuse",
+        "title": "Data snooping / reuse across rounds",
+        "statistic": {
+          "same_bars_reused_across_rounds": true,
+          "n_rounds_on_same_data": 5,
+          "selection_used_oos": false,
+          "effective_hypotheses": 1805
+        },
+        "null_hypothesis": "H0: the same bars were reused for selection across rounds without the reuse being counted in the hypothesis budget (the OOS window has quietly become part of the training set)",
+        "verdict": "warn",
+        "advisory": false,
+        "proves": "if it passes: the record declares no cross-round reuse of the same bars and no selection on the OOS window",
+        "does_not_prove": "it audits only what the record declares; undeclared reuse cannot be detected from a JSON record — pair it with the effective-hypotheses deflation, which at least prices the declared search"
+      },
+      {
+        "name": "hyperparameter_load",
+        "title": "Feature/threshold selection load vs OOS size",
+        "statistic": {
+          "n_features_selected": 0,
+          "n_thresholds_tuned": 0,
+          "oos_bars": 3240,
+          "oos_bars_per_tuned_parameter": 3240.0
+        },
+        "null_hypothesis": "H0: the number of hand-selected features and thresholds is too large relative to the OOS sample for the reported fit to be distinguishable from selection noise",
+        "verdict": "pass",
+        "advisory": false,
+        "proves": "if it passes: the OOS window carries at least ~100 bars per feature/threshold knob that was selected, so per-knob selection noise is small",
+        "does_not_prove": "it is a crude load ratio, not a formal degrees-of-freedom correction; correlated features make the real load smaller, hand-tuning on IS makes the effective load larger"
+      }
+    ],
+    "blocking_reasons": [
+      "deflated_sharpe: check failed — H0: the reported edge is what pure noise, selected as the best of N_eff trials, would produce (best-of-N noise)",
+      "credal_sharpe_bounds: check failed — H0: 0 lies in the credal set of true Sharpes consistent with the evidence (equivalently S_worst <= 0)",
+      "sample_size_adequacy: check failed — H0: with this OOS length the claimed Sharpe is statistically indistinguishable from 0 at 5% significance / 80% power",
+      "cost_sensitivity: check failed — H0: the net edge is zero or negative at a modest multiple of the declared base costs (the gross-to-net gap is the whole story)",
+      "stability: check failed — H0: the strategy is profitable only in a minority of sub-windows (profits are regime luck, not an edge)"
+    ],
+    "required_next_actions": [
+      "re-run the round with the declared purge+embargo gap actually present between IS end and OOS start (check timestamps, not flags)",
+      "audit the signal layer: declare signal_lag_bars and signal_change_rate_per_bar, execute at next_open, and explain any turnover above 1.0 per bar",
+      "report every trial (expressions, thresholds, rounds) and re-estimate the Sharpe with multiple-testing deflation, or pre-register the strategy before touching new data",
+      "the claimed OOS Sharpe is not positive, so no window length makes it detectable — fix the strategy before asking for more data (the minimum detectable Sharpe for this window is 2.316943)",
+      "re-run cost sensitivity to >= 2x base costs and report the gross/net decomposition; if the edge dies at 1x, kill the strategy",
+      "report per-sub-window (half-year / vol-regime) performance; a strategy profitable in < 2/3 of sub-windows is regime luck",
+      "stop reusing the same bars for selection across rounds without counting each round in the hypothesis budget; hold out a truly untouched final window"
+    ],
+    "provenance": {
+      "round_id": "w6-4h-lgbm-btcusdt-pooled",
+      "source": "harness",
+      "created_at": "2026-12-24T09:35:44.378866Z",
+      "record_sha256": "f586e8bfcdca31ac9ebc83ed3d76dcd1d9053a977a50a6f59cdeda5b23d50f36",
+      "code_version": "0.2.1",
+      "schema_version": "yuka.credal.round-record/1",
+      "record_path": "/home/da/桌面/iflow/yukaCTA/reports/wave6/ml/rounds/records/w6-4h-lgbm-btcusdt-pooled.json",
+      "slice_type": "pooled"
+    },
+    "lcb": {
+      "n_returns": 3240,
+      "n_clusters": 28,
+      "months": [
+        "2022-08",
+        "2022-09",
+        "2022-10",
+        "2022-12",
+        "2023-01",
+        "2023-02",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "point_mean_return_per_bar": -0.0003316118979151808,
+      "point_sharpe": -1.2046828480135616,
+      "bootstrap_mean_return_per_bar": -0.0003363640676640575,
+      "bootstrap_mean_sharpe": -1.2111584461033202,
+      "lcb_mean_return_per_bar": -0.0006831636714537297,
+      "ucb_mean_return_per_bar": -2.3481921593733398e-06,
+      "lcb_sharpe": -2.4232494465365324,
+      "ucb_sharpe": -0.00931504653555469,
+      "p_mean_sharpe_le_zero": 0.9515,
+      "underpowered": false,
+      "min_clusters": 6,
+      "n_iter": 2000,
+      "seed": 20261224,
+      "periods_per_year": 2190.0,
+      "method": "monthly-cluster bootstrap (calendar months, resampled with replacement)"
+    }
+  },
+  {
+    "verdict": "reject",
+    "credal_sharpe_lower": -4.962588,
+    "credal_sharpe_upper": 2.006415,
+    "credal_sharpe_lower_name": "S_worst",
+    "credal_sharpe_lower_description": "worst-case annualised Sharpe consistent with the evidence (point estimate minus expected selection bias minus one-sided 95% sampling error)",
+    "point_sharpe": -0.802741,
+    "effective_hypotheses": 1815,
+    "effective_hypotheses_basis": "declared n_trials=1815",
+    "adjusted_p_value": 1.0,
+    "deflated_sharpe_probability": 5e-06,
+    "minimum_detectable_sharpe": 2.300555,
+    "cost_break_even_multiple": null,
+    "stability_fraction_profitable": 0.333333,
+    "oos_bars": 3240,
+    "evidence_gaps": [],
+    "checks": [
+      {
+        "name": "deflated_sharpe",
+        "title": "Multiple-testing deflation of the reported Sharpe",
+        "statistic": {
+          "effective_hypotheses": 1815,
+          "effective_hypotheses_basis": "declared n_trials=1815",
+          "deflated_sharpe_probability": 5e-06,
+          "adjusted_p_value": 1.0,
+          "expected_max_noise_sharpe_annual": 2.809156
+        },
+        "null_hypothesis": "H0: the reported edge is what pure noise, selected as the best of N_eff trials, would produce (best-of-N noise)",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: the reported Sharpe exceeds the expected maximum of N_eff noise trials by enough that selection bias alone is unlikely to explain it",
+        "does_not_prove": "it does not prove the edge is causal, will persist, or is free of data snooping beyond the counted trials; N_eff is only as honest as the declared trial counts"
+      },
+      {
+        "name": "credal_sharpe_bounds",
+        "title": "Credal bounds on the true Sharpe",
+        "statistic": {
+          "point_sharpe": -0.802741,
+          "credal_sharpe_lower": -4.962588,
+          "credal_sharpe_upper": 2.006415,
+          "credal_sharpe_lower_name": "S_worst",
+          "se_annual": 0.821162,
+          "selection_bias_sharpe_annual": 2.809156,
+          "oos_bars": 3240
+        },
+        "null_hypothesis": "H0: 0 lies in the credal set of true Sharpes consistent with the evidence (equivalently S_worst <= 0)",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: every distribution of true Sharpe consistent with the observed moments, sample size and selection bias still implies a positive worst case (S_worst > 0)",
+        "does_not_prove": "it does not bound model risk, execution drift, or any bias absent from the record (e.g. unreported trials widen the set further)"
+      },
+      {
+        "name": "credal_win_rate",
+        "title": "Credal (imprecise-prior) bounds on the win rate",
+        "statistic": {
+          "win_rate_available": true,
+          "wins": 1580,
+          "observations": 3240,
+          "win_rate_point": 0.487654,
+          "win_rate_credal_lower": 0.47046,
+          "win_rate_credal_upper": 0.504874,
+          "credal_level": 0.95,
+          "prior_set": [
+            {
+              "prior_alpha": 0.5,
+              "prior_beta": 0.5,
+              "posterior_lower": 0.47046,
+              "posterior_upper": 0.50487,
+              "vacuity": 0.000617
+            },
+            {
+              "prior_alpha": 1.0,
+              "prior_beta": 1.0,
+              "posterior_lower": 0.470467,
+              "posterior_upper": 0.504871,
+              "vacuity": 0.000617
+            },
+            {
+              "prior_alpha": 2.0,
+              "prior_beta": 2.0,
+              "posterior_lower": 0.47048,
+              "posterior_upper": 0.504874,
+              "vacuity": 0.000617
+            }
+          ],
+          "win_rate_vacuity_min": 0.000617,
+          "win_rate_vacuity_max": 0.000617,
+          "sign_robust_at_50pct": false
+        },
+        "null_hypothesis": "H0: the win rate is <= 0.5 for every Beta prior in the ambiguity set (the edge's sign is an artefact of a few large wins)",
+        "verdict": "warn",
+        "advisory": true,
+        "proves": "if it passes: even under the most diffuse prior in the set the win rate is above 50%, so the sign of the edge survives prior imprecision",
+        "does_not_prove": "it says nothing about the *size* of the edge (that is S_worst) and nothing about why the wins occur; a high win rate can coexist with a Sharpe that collapses to zero after costs"
+      },
+      {
+        "name": "sample_size_adequacy",
+        "title": "OOS sample size vs claimed Sharpe",
+        "statistic": {
+          "oos_bars": 3240,
+          "minimum_detectable_sharpe": 2.300555,
+          "t_statistic_sharpe_vs_zero": -0.977568,
+          "oos_bars_needed_for_80pct_power": null
+        },
+        "null_hypothesis": "H0: with this OOS length the claimed Sharpe is statistically indistinguishable from 0 at 5% significance / 80% power",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: the OOS window is long enough for the claimed Sharpe to be distinguishable from zero at the stated confidence and power",
+        "does_not_prove": "it says nothing about whether the Sharpe is genuine (that is the deflation/credal checks) — only that the sample could reveal it"
+      },
+      {
+        "name": "purged_embargo_integrity",
+        "title": "Purge/embargo integrity of the IS/OOS split",
+        "statistic": {
+          "is_start": "2021-12-22T00:00:00+00:00",
+          "is_end": "2022-06-20T00:00:00+00:00",
+          "oos_start": "2022-08-05T08:00:00+00:00",
+          "oos_end": "2025-12-19T08:00:00+00:00",
+          "purge_horizon_bars": 49,
+          "embargo_horizon_bars": 49,
+          "required_gap_bars": 98,
+          "observed_gap_bars": 278.0,
+          "purge_applied_declared": true,
+          "derived_oos_bars": 7392.0,
+          "declared_oos_bars": 3240,
+          "bar_count_drift_fraction": 1.281481
+        },
+        "null_hypothesis": "H0: the IS and OOS windows overlap within the declared purge + embargo horizon (labels near the boundary leak into the test window)",
+        "verdict": "warn",
+        "advisory": false,
+        "proves": "if it passes: the actual timestamps leave at least purge+embargo bars between the end of IS and the start of OOS — no boundary label leakage at the declared horizons",
+        "does_not_prove": "it does not prove the horizon itself is long enough for the label length (that is the caller's modelling choice), nor that features, not just labels, avoid the boundary"
+      },
+      {
+        "name": "cost_sensitivity",
+        "title": "Gross/net collapse and cost robustness",
+        "statistic": {
+          "cost_multiples_tested": [
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            3.0
+          ],
+          "break_even_cost_multiple": null,
+          "break_even_display": "does not break even within tested multiples",
+          "net_sharpe_at_base_cost": -0.802741,
+          "gross_to_net_sharpe_drop_fraction": 0.079592
+        },
+        "null_hypothesis": "H0: the net edge is zero or negative at a modest multiple of the declared base costs (the gross-to-net gap is the whole story)",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: the reported net Sharpe survives at least 2x the declared base costs and the gross->net drop is under 50%",
+        "does_not_prove": "it cannot prove the declared costs are realistic (fee schedule, slippage and impact modelling belong to the producer of the record)"
+      },
+      {
+        "name": "stability",
+        "title": "Profitability across sub-windows",
+        "statistic": {
+          "mode": "declared_subwindows",
+          "n_subwindows": 9,
+          "fraction_profitable": 0.333333,
+          "subwindow_values": [
+            0.187813,
+            -0.361431,
+            0.159643,
+            -0.323175,
+            -0.299278,
+            -0.074313,
+            -0.336396,
+            0.581774,
+            -0.273407
+          ]
+        },
+        "null_hypothesis": "H0: the strategy is profitable only in a minority of sub-windows (profits are regime luck, not an edge)",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: the strategy is profitable in at least 2/3 of its sub-windows, so the result is not one lucky regime",
+        "does_not_prove": "sub-windows are still drawn from the same sample; a strategy can be stable and still overfit to the whole period"
+      },
+      {
+        "name": "look_ahead_red_flags",
+        "title": "Look-ahead red flags in the signal layer",
+        "statistic": {
+          "signal_lag_bars": 0,
+          "execution_price": "next_open",
+          "turnover_per_bar": 0.026099,
+          "signal_change_rate_per_bar": 0.023213,
+          "problems": [
+            "signal_lag_bars=0: only defensible with next_open execution; verify fills manually"
+          ]
+        },
+        "null_hypothesis": "H0: the observed turnover/behaviour is inconsistent with the declared signal lag and change rate (the signal layer peeks at the future)",
+        "verdict": "warn",
+        "advisory": false,
+        "proves": "if it passes: the declared lag, execution price and turnover are mutually consistent — no free lunch visible in the reported trading pattern",
+        "does_not_prove": "it cannot prove the absence of look-ahead inside feature construction; it only cross-checks the declared parameters against the observed trading statistics the record reports"
+      },
+      {
+        "name": "regime_transfer",
+        "title": "IS vs OOS regime distribution shift",
+        "statistic": {
+          "regimes": [
+            {
+              "regime": "all",
+              "vol_ratio_oos_over_is": 1.024773,
+              "mean_shift_z": 2.075782,
+              "is_bars": 1079,
+              "oos_bars": 3239
+            },
+            {
+              "regime": "trend_up",
+              "vol_ratio_oos_over_is": 1.377745,
+              "mean_shift_z": 0.474528,
+              "is_bars": 481,
+              "oos_bars": 1677
+            },
+            {
+              "regime": "trend_down",
+              "vol_ratio_oos_over_is": 0.801437,
+              "mean_shift_z": 1.575735,
+              "is_bars": 594,
+              "oos_bars": 1557
+            }
+          ]
+        },
+        "null_hypothesis": "H0: the OOS regime statistics are shifted beyond tolerance relative to IS (volatility ratio outside [0.6, 1.67], or mean shift z > 2.5)",
+        "verdict": "pass",
+        "advisory": false,
+        "proves": "if it passes: the in-sample and out-of-sample regime statistics agree within tolerance, so the IS fit is not obviously regime-specific",
+        "does_not_prove": "with few bars per regime the mean-shift z has low power; the check is mainly sensitive to volatility/shape shifts, and cannot rule out unseen future regimes (crypto regimes differ from the original Chinese-futures sample — that transfer risk is NOT covered here)"
+      },
+      {
+        "name": "feature_drift",
+        "title": "Feature-level OOD drift (PSI / KS)",
+        "statistic": {
+          "feature_drift_available": false
+        },
+        "null_hypothesis": "H0: OOS feature distributions are not shifted relative to the train fold",
+        "verdict": "insufficient",
+        "advisory": true,
+        "proves": "nothing — the record has no feature_drift block",
+        "does_not_prove": "it cannot certify that features are in-distribution on OOS"
+      },
+      {
+        "name": "data_snooping_reuse",
+        "title": "Data snooping / reuse across rounds",
+        "statistic": {
+          "same_bars_reused_across_rounds": true,
+          "n_rounds_on_same_data": 5,
+          "selection_used_oos": false,
+          "effective_hypotheses": 1815
+        },
+        "null_hypothesis": "H0: the same bars were reused for selection across rounds without the reuse being counted in the hypothesis budget (the OOS window has quietly become part of the training set)",
+        "verdict": "warn",
+        "advisory": false,
+        "proves": "if it passes: the record declares no cross-round reuse of the same bars and no selection on the OOS window",
+        "does_not_prove": "it audits only what the record declares; undeclared reuse cannot be detected from a JSON record — pair it with the effective-hypotheses deflation, which at least prices the declared search"
+      },
+      {
+        "name": "hyperparameter_load",
+        "title": "Feature/threshold selection load vs OOS size",
+        "statistic": {
+          "n_features_selected": 0,
+          "n_thresholds_tuned": 0,
+          "oos_bars": 3240,
+          "oos_bars_per_tuned_parameter": 3240.0
+        },
+        "null_hypothesis": "H0: the number of hand-selected features and thresholds is too large relative to the OOS sample for the reported fit to be distinguishable from selection noise",
+        "verdict": "pass",
+        "advisory": false,
+        "proves": "if it passes: the OOS window carries at least ~100 bars per feature/threshold knob that was selected, so per-knob selection noise is small",
+        "does_not_prove": "it is a crude load ratio, not a formal degrees-of-freedom correction; correlated features make the real load smaller, hand-tuning on IS makes the effective load larger"
+      }
+    ],
+    "blocking_reasons": [
+      "deflated_sharpe: check failed — H0: the reported edge is what pure noise, selected as the best of N_eff trials, would produce (best-of-N noise)",
+      "credal_sharpe_bounds: check failed — H0: 0 lies in the credal set of true Sharpes consistent with the evidence (equivalently S_worst <= 0)",
+      "sample_size_adequacy: check failed — H0: with this OOS length the claimed Sharpe is statistically indistinguishable from 0 at 5% significance / 80% power",
+      "cost_sensitivity: check failed — H0: the net edge is zero or negative at a modest multiple of the declared base costs (the gross-to-net gap is the whole story)",
+      "stability: check failed — H0: the strategy is profitable only in a minority of sub-windows (profits are regime luck, not an edge)"
+    ],
+    "required_next_actions": [
+      "re-run the round with the declared purge+embargo gap actually present between IS end and OOS start (check timestamps, not flags)",
+      "audit the signal layer: declare signal_lag_bars and signal_change_rate_per_bar, execute at next_open, and explain any turnover above 1.0 per bar",
+      "report every trial (expressions, thresholds, rounds) and re-estimate the Sharpe with multiple-testing deflation, or pre-register the strategy before touching new data",
+      "the claimed OOS Sharpe is not positive, so no window length makes it detectable — fix the strategy before asking for more data (the minimum detectable Sharpe for this window is 2.300555)",
+      "re-run cost sensitivity to >= 2x base costs and report the gross/net decomposition; if the edge dies at 1x, kill the strategy",
+      "report per-sub-window (half-year / vol-regime) performance; a strategy profitable in < 2/3 of sub-windows is regime luck",
+      "stop reusing the same bars for selection across rounds without counting each round in the hypothesis budget; hold out a truly untouched final window"
+    ],
+    "provenance": {
+      "round_id": "w6-4h-lgbm-ethusdt-pooled",
+      "source": "harness",
+      "created_at": "2026-12-24T09:35:54.791979Z",
+      "record_sha256": "ebd6f4daa280ba3b639b7d2710b62c23d2eba1ff2a4ec016aa7372e76a7d6eda",
+      "code_version": "0.2.1",
+      "schema_version": "yuka.credal.round-record/1",
+      "record_path": "/home/da/桌面/iflow/yukaCTA/reports/wave6/ml/rounds/records/w6-4h-lgbm-ethusdt-pooled.json",
+      "slice_type": "pooled"
+    },
+    "lcb": {
+      "n_returns": 3240,
+      "n_clusters": 28,
+      "months": [
+        "2022-08",
+        "2022-09",
+        "2022-10",
+        "2022-12",
+        "2023-01",
+        "2023-02",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "point_mean_return_per_bar": -0.00026105243390182214,
+      "point_sharpe": -0.8027414783264735,
+      "bootstrap_mean_return_per_bar": -0.0002632298642670659,
+      "bootstrap_mean_sharpe": -0.8003040740836136,
+      "lcb_mean_return_per_bar": -0.0006147044760475341,
+      "ucb_mean_return_per_bar": 9.857141474167642e-05,
+      "lcb_sharpe": -1.8647256399499483,
+      "ucb_sharpe": 0.3052918707347836,
+      "p_mean_sharpe_le_zero": 0.882,
+      "underpowered": false,
+      "min_clusters": 6,
+      "n_iter": 2000,
+      "seed": 20261224,
+      "periods_per_year": 2190.0,
+      "method": "monthly-cluster bootstrap (calendar months, resampled with replacement)"
+    }
+  },
+  {
+    "verdict": "reject",
+    "credal_sharpe_lower": -4.740194,
+    "credal_sharpe_upper": 2.224468,
+    "credal_sharpe_lower_name": "S_worst",
+    "credal_sharpe_lower_description": "worst-case annualised Sharpe consistent with the evidence (point estimate minus expected selection bias minus one-sided 95% sampling error)",
+    "point_sharpe": -0.583176,
+    "effective_hypotheses": 1825,
+    "effective_hypotheses_basis": "declared n_trials=1825",
+    "adjusted_p_value": 1.0,
+    "deflated_sharpe_probability": 1.8e-05,
+    "minimum_detectable_sharpe": 2.298312,
+    "cost_break_even_multiple": null,
+    "stability_fraction_profitable": 0.444444,
+    "oos_bars": 3240,
+    "evidence_gaps": [],
+    "checks": [
+      {
+        "name": "deflated_sharpe",
+        "title": "Multiple-testing deflation of the reported Sharpe",
+        "statistic": {
+          "effective_hypotheses": 1825,
+          "effective_hypotheses_basis": "declared n_trials=1825",
+          "deflated_sharpe_probability": 1.8e-05,
+          "adjusted_p_value": 1.0,
+          "expected_max_noise_sharpe_annual": 2.807644
+        },
+        "null_hypothesis": "H0: the reported edge is what pure noise, selected as the best of N_eff trials, would produce (best-of-N noise)",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: the reported Sharpe exceeds the expected maximum of N_eff noise trials by enough that selection bias alone is unlikely to explain it",
+        "does_not_prove": "it does not prove the edge is causal, will persist, or is free of data snooping beyond the counted trials; N_eff is only as honest as the declared trial counts"
+      },
+      {
+        "name": "credal_sharpe_bounds",
+        "title": "Credal bounds on the true Sharpe",
+        "statistic": {
+          "point_sharpe": -0.583176,
+          "credal_sharpe_lower": -4.740194,
+          "credal_sharpe_upper": 2.224468,
+          "credal_sharpe_lower_name": "S_worst",
+          "se_annual": 0.820361,
+          "selection_bias_sharpe_annual": 2.807644,
+          "oos_bars": 3240
+        },
+        "null_hypothesis": "H0: 0 lies in the credal set of true Sharpes consistent with the evidence (equivalently S_worst <= 0)",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: every distribution of true Sharpe consistent with the observed moments, sample size and selection bias still implies a positive worst case (S_worst > 0)",
+        "does_not_prove": "it does not bound model risk, execution drift, or any bias absent from the record (e.g. unreported trials widen the set further)"
+      },
+      {
+        "name": "credal_win_rate",
+        "title": "Credal (imprecise-prior) bounds on the win rate",
+        "statistic": {
+          "win_rate_available": true,
+          "wins": 1583,
+          "observations": 3240,
+          "win_rate_point": 0.48858,
+          "win_rate_credal_lower": 0.471385,
+          "win_rate_credal_upper": 0.505799,
+          "credal_level": 0.95,
+          "prior_set": [
+            {
+              "prior_alpha": 0.5,
+              "prior_beta": 0.5,
+              "posterior_lower": 0.471385,
+              "posterior_upper": 0.505796,
+              "vacuity": 0.000617
+            },
+            {
+              "prior_alpha": 1.0,
+              "prior_beta": 1.0,
+              "posterior_lower": 0.471391,
+              "posterior_upper": 0.505797,
+              "vacuity": 0.000617
+            },
+            {
+              "prior_alpha": 2.0,
+              "prior_beta": 2.0,
+              "posterior_lower": 0.471403,
+              "posterior_upper": 0.505799,
+              "vacuity": 0.000617
+            }
+          ],
+          "win_rate_vacuity_min": 0.000617,
+          "win_rate_vacuity_max": 0.000617,
+          "sign_robust_at_50pct": false
+        },
+        "null_hypothesis": "H0: the win rate is <= 0.5 for every Beta prior in the ambiguity set (the edge's sign is an artefact of a few large wins)",
+        "verdict": "warn",
+        "advisory": true,
+        "proves": "if it passes: even under the most diffuse prior in the set the win rate is above 50%, so the sign of the edge survives prior imprecision",
+        "does_not_prove": "it says nothing about the *size* of the edge (that is S_worst) and nothing about why the wins occur; a high win rate can coexist with a Sharpe that collapses to zero after costs"
+      },
+      {
+        "name": "sample_size_adequacy",
+        "title": "OOS sample size vs claimed Sharpe",
+        "statistic": {
+          "oos_bars": 3240,
+          "minimum_detectable_sharpe": 2.298312,
+          "t_statistic_sharpe_vs_zero": -0.710877,
+          "oos_bars_needed_for_80pct_power": null
+        },
+        "null_hypothesis": "H0: with this OOS length the claimed Sharpe is statistically indistinguishable from 0 at 5% significance / 80% power",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: the OOS window is long enough for the claimed Sharpe to be distinguishable from zero at the stated confidence and power",
+        "does_not_prove": "it says nothing about whether the Sharpe is genuine (that is the deflation/credal checks) — only that the sample could reveal it"
+      },
+      {
+        "name": "purged_embargo_integrity",
+        "title": "Purge/embargo integrity of the IS/OOS split",
+        "statistic": {
+          "is_start": "2021-12-22T00:00:00+00:00",
+          "is_end": "2022-06-20T00:00:00+00:00",
+          "oos_start": "2022-08-05T08:00:00+00:00",
+          "oos_end": "2025-12-19T08:00:00+00:00",
+          "purge_horizon_bars": 49,
+          "embargo_horizon_bars": 49,
+          "required_gap_bars": 98,
+          "observed_gap_bars": 278.0,
+          "purge_applied_declared": true,
+          "derived_oos_bars": 7392.0,
+          "declared_oos_bars": 3240,
+          "bar_count_drift_fraction": 1.281481
+        },
+        "null_hypothesis": "H0: the IS and OOS windows overlap within the declared purge + embargo horizon (labels near the boundary leak into the test window)",
+        "verdict": "warn",
+        "advisory": false,
+        "proves": "if it passes: the actual timestamps leave at least purge+embargo bars between the end of IS and the start of OOS — no boundary label leakage at the declared horizons",
+        "does_not_prove": "it does not prove the horizon itself is long enough for the label length (that is the caller's modelling choice), nor that features, not just labels, avoid the boundary"
+      },
+      {
+        "name": "cost_sensitivity",
+        "title": "Gross/net collapse and cost robustness",
+        "statistic": {
+          "cost_multiples_tested": [
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            3.0
+          ],
+          "break_even_cost_multiple": null,
+          "break_even_display": "does not break even within tested multiples",
+          "net_sharpe_at_base_cost": -0.583176,
+          "gross_to_net_sharpe_drop_fraction": 0.226583
+        },
+        "null_hypothesis": "H0: the net edge is zero or negative at a modest multiple of the declared base costs (the gross-to-net gap is the whole story)",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: the reported net Sharpe survives at least 2x the declared base costs and the gross->net drop is under 50%",
+        "does_not_prove": "it cannot prove the declared costs are realistic (fee schedule, slippage and impact modelling belong to the producer of the record)"
+      },
+      {
+        "name": "stability",
+        "title": "Profitability across sub-windows",
+        "statistic": {
+          "mode": "declared_subwindows",
+          "n_subwindows": 9,
+          "fraction_profitable": 0.444444,
+          "subwindow_values": [
+            0.086613,
+            -0.210192,
+            -0.236557,
+            0.127418,
+            0.058695,
+            -0.223785,
+            -0.158809,
+            0.240996,
+            -0.239533
+          ]
+        },
+        "null_hypothesis": "H0: the strategy is profitable only in a minority of sub-windows (profits are regime luck, not an edge)",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: the strategy is profitable in at least 2/3 of its sub-windows, so the result is not one lucky regime",
+        "does_not_prove": "sub-windows are still drawn from the same sample; a strategy can be stable and still overfit to the whole period"
+      },
+      {
+        "name": "look_ahead_red_flags",
+        "title": "Look-ahead red flags in the signal layer",
+        "statistic": {
+          "signal_lag_bars": 0,
+          "execution_price": "next_open",
+          "turnover_per_bar": 0.037288,
+          "signal_change_rate_per_bar": 0.034355,
+          "problems": [
+            "signal_lag_bars=0: only defensible with next_open execution; verify fills manually"
+          ]
+        },
+        "null_hypothesis": "H0: the observed turnover/behaviour is inconsistent with the declared signal lag and change rate (the signal layer peeks at the future)",
+        "verdict": "warn",
+        "advisory": false,
+        "proves": "if it passes: the declared lag, execution price and turnover are mutually consistent — no free lunch visible in the reported trading pattern",
+        "does_not_prove": "it cannot prove the absence of look-ahead inside feature construction; it only cross-checks the declared parameters against the observed trading statistics the record reports"
+      },
+      {
+        "name": "regime_transfer",
+        "title": "IS vs OOS regime distribution shift",
+        "statistic": {
+          "regimes": [
+            {
+              "regime": "all",
+              "vol_ratio_oos_over_is": 1.217184,
+              "mean_shift_z": 1.767739,
+              "is_bars": 1079,
+              "oos_bars": 3239
+            },
+            {
+              "regime": "trend_up",
+              "vol_ratio_oos_over_is": 1.745561,
+              "mean_shift_z": 0.352422,
+              "is_bars": 465,
+              "oos_bars": 1724
+            },
+            {
+              "regime": "trend_down",
+              "vol_ratio_oos_over_is": 0.789825,
+              "mean_shift_z": 1.047522,
+              "is_bars": 605,
+              "oos_bars": 1504
+            }
+          ]
+        },
+        "null_hypothesis": "H0: the OOS regime statistics are shifted beyond tolerance relative to IS (volatility ratio outside [0.6, 1.67], or mean shift z > 2.5)",
+        "verdict": "warn",
+        "advisory": false,
+        "proves": "if it passes: the in-sample and out-of-sample regime statistics agree within tolerance, so the IS fit is not obviously regime-specific",
+        "does_not_prove": "with few bars per regime the mean-shift z has low power; the check is mainly sensitive to volatility/shape shifts, and cannot rule out unseen future regimes (crypto regimes differ from the original Chinese-futures sample — that transfer risk is NOT covered here)"
+      },
+      {
+        "name": "feature_drift",
+        "title": "Feature-level OOD drift (PSI / KS)",
+        "statistic": {
+          "feature_drift_available": false
+        },
+        "null_hypothesis": "H0: OOS feature distributions are not shifted relative to the train fold",
+        "verdict": "insufficient",
+        "advisory": true,
+        "proves": "nothing — the record has no feature_drift block",
+        "does_not_prove": "it cannot certify that features are in-distribution on OOS"
+      },
+      {
+        "name": "data_snooping_reuse",
+        "title": "Data snooping / reuse across rounds",
+        "statistic": {
+          "same_bars_reused_across_rounds": true,
+          "n_rounds_on_same_data": 5,
+          "selection_used_oos": false,
+          "effective_hypotheses": 1825
+        },
+        "null_hypothesis": "H0: the same bars were reused for selection across rounds without the reuse being counted in the hypothesis budget (the OOS window has quietly become part of the training set)",
+        "verdict": "warn",
+        "advisory": false,
+        "proves": "if it passes: the record declares no cross-round reuse of the same bars and no selection on the OOS window",
+        "does_not_prove": "it audits only what the record declares; undeclared reuse cannot be detected from a JSON record — pair it with the effective-hypotheses deflation, which at least prices the declared search"
+      },
+      {
+        "name": "hyperparameter_load",
+        "title": "Feature/threshold selection load vs OOS size",
+        "statistic": {
+          "n_features_selected": 0,
+          "n_thresholds_tuned": 0,
+          "oos_bars": 3240,
+          "oos_bars_per_tuned_parameter": 3240.0
+        },
+        "null_hypothesis": "H0: the number of hand-selected features and thresholds is too large relative to the OOS sample for the reported fit to be distinguishable from selection noise",
+        "verdict": "pass",
+        "advisory": false,
+        "proves": "if it passes: the OOS window carries at least ~100 bars per feature/threshold knob that was selected, so per-knob selection noise is small",
+        "does_not_prove": "it is a crude load ratio, not a formal degrees-of-freedom correction; correlated features make the real load smaller, hand-tuning on IS makes the effective load larger"
+      }
+    ],
+    "blocking_reasons": [
+      "deflated_sharpe: check failed — H0: the reported edge is what pure noise, selected as the best of N_eff trials, would produce (best-of-N noise)",
+      "credal_sharpe_bounds: check failed — H0: 0 lies in the credal set of true Sharpes consistent with the evidence (equivalently S_worst <= 0)",
+      "sample_size_adequacy: check failed — H0: with this OOS length the claimed Sharpe is statistically indistinguishable from 0 at 5% significance / 80% power",
+      "cost_sensitivity: check failed — H0: the net edge is zero or negative at a modest multiple of the declared base costs (the gross-to-net gap is the whole story)",
+      "stability: check failed — H0: the strategy is profitable only in a minority of sub-windows (profits are regime luck, not an edge)"
+    ],
+    "required_next_actions": [
+      "re-run the round with the declared purge+embargo gap actually present between IS end and OOS start (check timestamps, not flags)",
+      "audit the signal layer: declare signal_lag_bars and signal_change_rate_per_bar, execute at next_open, and explain any turnover above 1.0 per bar",
+      "report every trial (expressions, thresholds, rounds) and re-estimate the Sharpe with multiple-testing deflation, or pre-register the strategy before touching new data",
+      "the claimed OOS Sharpe is not positive, so no window length makes it detectable — fix the strategy before asking for more data (the minimum detectable Sharpe for this window is 2.298312)",
+      "re-run cost sensitivity to >= 2x base costs and report the gross/net decomposition; if the edge dies at 1x, kill the strategy",
+      "report per-sub-window (half-year / vol-regime) performance; a strategy profitable in < 2/3 of sub-windows is regime luck",
+      "compare IS vs OOS regime statistics and either re-fit per regime or state explicitly that the edge is regime-conditional",
+      "stop reusing the same bars for selection across rounds without counting each round in the hypothesis budget; hold out a truly untouched final window"
+    ],
+    "provenance": {
+      "round_id": "w6-4h-lgbm-bnbusdt-pooled",
+      "source": "harness",
+      "created_at": "2026-12-24T09:36:06.244038Z",
+      "record_sha256": "840c02b819cdb9223777b921139eb19f489369cbf29bfb625918b271e0331c35",
+      "code_version": "0.2.1",
+      "schema_version": "yuka.credal.round-record/1",
+      "record_path": "/home/da/桌面/iflow/yukaCTA/reports/wave6/ml/rounds/records/w6-4h-lgbm-bnbusdt-pooled.json",
+      "slice_type": "pooled"
+    },
+    "lcb": {
+      "n_returns": 3240,
+      "n_clusters": 28,
+      "months": [
+        "2022-08",
+        "2022-09",
+        "2022-10",
+        "2022-12",
+        "2023-01",
+        "2023-02",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "point_mean_return_per_bar": -0.0001512920607975647,
+      "point_sharpe": -0.5831755402202696,
+      "bootstrap_mean_return_per_bar": -0.0001456524137742268,
+      "bootstrap_mean_sharpe": -0.5582186433871802,
+      "lcb_mean_return_per_bar": -0.00040973748297578195,
+      "ucb_mean_return_per_bar": 0.00011462997539630748,
+      "lcb_sharpe": -1.5852925376144515,
+      "ucb_sharpe": 0.4441010508134735,
+      "p_mean_sharpe_le_zero": 0.8215,
+      "underpowered": false,
+      "min_clusters": 6,
+      "n_iter": 2000,
+      "seed": 20261224,
+      "periods_per_year": 2190.0,
+      "method": "monthly-cluster bootstrap (calendar months, resampled with replacement)"
+    }
+  },
+  {
+    "verdict": "reject",
+    "credal_sharpe_lower": -4.955069,
+    "credal_sharpe_upper": 2.966346,
+    "credal_sharpe_lower_name": "S_worst",
+    "credal_sharpe_lower_description": "worst-case annualised Sharpe consistent with the evidence (point estimate minus expected selection bias minus one-sided 95% sampling error)",
+    "point_sharpe": -0.22726,
+    "effective_hypotheses": 1835,
+    "effective_hypotheses_basis": "declared n_trials=1835",
+    "adjusted_p_value": 1.0,
+    "deflated_sharpe_probability": 0.000122,
+    "minimum_detectable_sharpe": 2.613121,
+    "cost_break_even_multiple": null,
+    "stability_fraction_profitable": 0.285714,
+    "oos_bars": 2520,
+    "evidence_gaps": [],
+    "checks": [
+      {
+        "name": "deflated_sharpe",
+        "title": "Multiple-testing deflation of the reported Sharpe",
+        "statistic": {
+          "effective_hypotheses": 1835,
+          "effective_hypotheses_basis": "declared n_trials=1835",
+          "deflated_sharpe_probability": 0.000122,
+          "adjusted_p_value": 1.0,
+          "expected_max_noise_sharpe_annual": 3.193606
+        },
+        "null_hypothesis": "H0: the reported edge is what pure noise, selected as the best of N_eff trials, would produce (best-of-N noise)",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: the reported Sharpe exceeds the expected maximum of N_eff noise trials by enough that selection bias alone is unlikely to explain it",
+        "does_not_prove": "it does not prove the edge is causal, will persist, or is free of data snooping beyond the counted trials; N_eff is only as honest as the declared trial counts"
+      },
+      {
+        "name": "credal_sharpe_bounds",
+        "title": "Credal bounds on the true Sharpe",
+        "statistic": {
+          "point_sharpe": -0.22726,
+          "credal_sharpe_lower": -4.955069,
+          "credal_sharpe_upper": 2.966346,
+          "credal_sharpe_lower_name": "S_worst",
+          "se_annual": 0.93273,
+          "selection_bias_sharpe_annual": 3.193606,
+          "oos_bars": 2520
+        },
+        "null_hypothesis": "H0: 0 lies in the credal set of true Sharpes consistent with the evidence (equivalently S_worst <= 0)",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: every distribution of true Sharpe consistent with the observed moments, sample size and selection bias still implies a positive worst case (S_worst > 0)",
+        "does_not_prove": "it does not bound model risk, execution drift, or any bias absent from the record (e.g. unreported trials widen the set further)"
+      },
+      {
+        "name": "credal_win_rate",
+        "title": "Credal (imprecise-prior) bounds on the win rate",
+        "statistic": {
+          "win_rate_available": true,
+          "wins": 1231,
+          "observations": 2520,
+          "win_rate_point": 0.488492,
+          "win_rate_credal_lower": 0.468998,
+          "win_rate_credal_upper": 0.508015,
+          "credal_level": 0.95,
+          "prior_set": [
+            {
+              "prior_alpha": 0.5,
+              "prior_beta": 0.5,
+              "posterior_lower": 0.468998,
+              "posterior_upper": 0.508012,
+              "vacuity": 0.000793
+            },
+            {
+              "prior_alpha": 1.0,
+              "prior_beta": 1.0,
+              "posterior_lower": 0.469007,
+              "posterior_upper": 0.508013,
+              "vacuity": 0.000793
+            },
+            {
+              "prior_alpha": 2.0,
+              "prior_beta": 2.0,
+              "posterior_lower": 0.469023,
+              "posterior_upper": 0.508015,
+              "vacuity": 0.000792
+            }
+          ],
+          "win_rate_vacuity_min": 0.000792,
+          "win_rate_vacuity_max": 0.000793,
+          "sign_robust_at_50pct": false
+        },
+        "null_hypothesis": "H0: the win rate is <= 0.5 for every Beta prior in the ambiguity set (the edge's sign is an artefact of a few large wins)",
+        "verdict": "warn",
+        "advisory": true,
+        "proves": "if it passes: even under the most diffuse prior in the set the win rate is above 50%, so the sign of the edge survives prior imprecision",
+        "does_not_prove": "it says nothing about the *size* of the edge (that is S_worst) and nothing about why the wins occur; a high win rate can coexist with a Sharpe that collapses to zero after costs"
+      },
+      {
+        "name": "sample_size_adequacy",
+        "title": "OOS sample size vs claimed Sharpe",
+        "statistic": {
+          "oos_bars": 2520,
+          "minimum_detectable_sharpe": 2.613121,
+          "t_statistic_sharpe_vs_zero": -0.24365,
+          "oos_bars_needed_for_80pct_power": null
+        },
+        "null_hypothesis": "H0: with this OOS length the claimed Sharpe is statistically indistinguishable from 0 at 5% significance / 80% power",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: the OOS window is long enough for the claimed Sharpe to be distinguishable from zero at the stated confidence and power",
+        "does_not_prove": "it says nothing about whether the Sharpe is genuine (that is the deflation/credal checks) — only that the sample could reveal it"
+      },
+      {
+        "name": "purged_embargo_integrity",
+        "title": "Purge/embargo integrity of the IS/OOS split",
+        "statistic": {
+          "is_start": "2021-12-22T00:00:00+00:00",
+          "is_end": "2022-06-20T00:00:00+00:00",
+          "oos_start": "2022-08-05T08:00:00+00:00",
+          "oos_end": "2025-12-19T08:00:00+00:00",
+          "purge_horizon_bars": 49,
+          "embargo_horizon_bars": 49,
+          "required_gap_bars": 98,
+          "observed_gap_bars": 278.0,
+          "purge_applied_declared": true,
+          "derived_oos_bars": 7392.0,
+          "declared_oos_bars": 2520,
+          "bar_count_drift_fraction": 1.933333
+        },
+        "null_hypothesis": "H0: the IS and OOS windows overlap within the declared purge + embargo horizon (labels near the boundary leak into the test window)",
+        "verdict": "warn",
+        "advisory": false,
+        "proves": "if it passes: the actual timestamps leave at least purge+embargo bars between the end of IS and the start of OOS — no boundary label leakage at the declared horizons",
+        "does_not_prove": "it does not prove the horizon itself is long enough for the label length (that is the caller's modelling choice), nor that features, not just labels, avoid the boundary"
+      },
+      {
+        "name": "cost_sensitivity",
+        "title": "Gross/net collapse and cost robustness",
+        "statistic": {
+          "cost_multiples_tested": [
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            3.0
+          ],
+          "break_even_cost_multiple": null,
+          "break_even_display": "does not break even within tested multiples",
+          "net_sharpe_at_base_cost": -0.22726,
+          "gross_to_net_sharpe_drop_fraction": 0.358871
+        },
+        "null_hypothesis": "H0: the net edge is zero or negative at a modest multiple of the declared base costs (the gross-to-net gap is the whole story)",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: the reported net Sharpe survives at least 2x the declared base costs and the gross->net drop is under 50%",
+        "does_not_prove": "it cannot prove the declared costs are realistic (fee schedule, slippage and impact modelling belong to the producer of the record)"
+      },
+      {
+        "name": "stability",
+        "title": "Profitability across sub-windows",
+        "statistic": {
+          "mode": "declared_subwindows",
+          "n_subwindows": 7,
+          "fraction_profitable": 0.285714,
+          "subwindow_values": [
+            0.17447,
+            0.36701,
+            -0.065869,
+            -0.119279,
+            -0.241332,
+            -0.230484,
+            -0.338688
+          ]
+        },
+        "null_hypothesis": "H0: the strategy is profitable only in a minority of sub-windows (profits are regime luck, not an edge)",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: the strategy is profitable in at least 2/3 of its sub-windows, so the result is not one lucky regime",
+        "does_not_prove": "sub-windows are still drawn from the same sample; a strategy can be stable and still overfit to the whole period"
+      },
+      {
+        "name": "look_ahead_red_flags",
+        "title": "Look-ahead red flags in the signal layer",
+        "statistic": {
+          "signal_lag_bars": 0,
+          "execution_price": "next_open",
+          "turnover_per_bar": 0.032018,
+          "signal_change_rate_per_bar": 0.023832,
+          "problems": [
+            "signal_lag_bars=0: only defensible with next_open execution; verify fills manually"
+          ]
+        },
+        "null_hypothesis": "H0: the observed turnover/behaviour is inconsistent with the declared signal lag and change rate (the signal layer peeks at the future)",
+        "verdict": "warn",
+        "advisory": false,
+        "proves": "if it passes: the declared lag, execution price and turnover are mutually consistent — no free lunch visible in the reported trading pattern",
+        "does_not_prove": "it cannot prove the absence of look-ahead inside feature construction; it only cross-checks the declared parameters against the observed trading statistics the record reports"
+      },
+      {
+        "name": "regime_transfer",
+        "title": "IS vs OOS regime distribution shift",
+        "statistic": {
+          "regimes": [
+            {
+              "regime": "all",
+              "vol_ratio_oos_over_is": 1.297567,
+              "mean_shift_z": 1.890295,
+              "is_bars": 1079,
+              "oos_bars": 3239
+            },
+            {
+              "regime": "trend_up",
+              "vol_ratio_oos_over_is": 1.231408,
+              "mean_shift_z": 0.714862,
+              "is_bars": 444,
+              "oos_bars": 1654
+            },
+            {
+              "regime": "trend_down",
+              "vol_ratio_oos_over_is": 1.39081,
+              "mean_shift_z": 0.912216,
+              "is_bars": 631,
+              "oos_bars": 1581
+            }
+          ]
+        },
+        "null_hypothesis": "H0: the OOS regime statistics are shifted beyond tolerance relative to IS (volatility ratio outside [0.6, 1.67], or mean shift z > 2.5)",
+        "verdict": "pass",
+        "advisory": false,
+        "proves": "if it passes: the in-sample and out-of-sample regime statistics agree within tolerance, so the IS fit is not obviously regime-specific",
+        "does_not_prove": "with few bars per regime the mean-shift z has low power; the check is mainly sensitive to volatility/shape shifts, and cannot rule out unseen future regimes (crypto regimes differ from the original Chinese-futures sample — that transfer risk is NOT covered here)"
+      },
+      {
+        "name": "feature_drift",
+        "title": "Feature-level OOD drift (PSI / KS)",
+        "statistic": {
+          "feature_drift_available": false
+        },
+        "null_hypothesis": "H0: OOS feature distributions are not shifted relative to the train fold",
+        "verdict": "insufficient",
+        "advisory": true,
+        "proves": "nothing — the record has no feature_drift block",
+        "does_not_prove": "it cannot certify that features are in-distribution on OOS"
+      },
+      {
+        "name": "data_snooping_reuse",
+        "title": "Data snooping / reuse across rounds",
+        "statistic": {
+          "same_bars_reused_across_rounds": true,
+          "n_rounds_on_same_data": 5,
+          "selection_used_oos": false,
+          "effective_hypotheses": 1835
+        },
+        "null_hypothesis": "H0: the same bars were reused for selection across rounds without the reuse being counted in the hypothesis budget (the OOS window has quietly become part of the training set)",
+        "verdict": "warn",
+        "advisory": false,
+        "proves": "if it passes: the record declares no cross-round reuse of the same bars and no selection on the OOS window",
+        "does_not_prove": "it audits only what the record declares; undeclared reuse cannot be detected from a JSON record — pair it with the effective-hypotheses deflation, which at least prices the declared search"
+      },
+      {
+        "name": "hyperparameter_load",
+        "title": "Feature/threshold selection load vs OOS size",
+        "statistic": {
+          "n_features_selected": 0,
+          "n_thresholds_tuned": 0,
+          "oos_bars": 2520,
+          "oos_bars_per_tuned_parameter": 2520.0
+        },
+        "null_hypothesis": "H0: the number of hand-selected features and thresholds is too large relative to the OOS sample for the reported fit to be distinguishable from selection noise",
+        "verdict": "pass",
+        "advisory": false,
+        "proves": "if it passes: the OOS window carries at least ~100 bars per feature/threshold knob that was selected, so per-knob selection noise is small",
+        "does_not_prove": "it is a crude load ratio, not a formal degrees-of-freedom correction; correlated features make the real load smaller, hand-tuning on IS makes the effective load larger"
+      }
+    ],
+    "blocking_reasons": [
+      "deflated_sharpe: check failed — H0: the reported edge is what pure noise, selected as the best of N_eff trials, would produce (best-of-N noise)",
+      "credal_sharpe_bounds: check failed — H0: 0 lies in the credal set of true Sharpes consistent with the evidence (equivalently S_worst <= 0)",
+      "sample_size_adequacy: check failed — H0: with this OOS length the claimed Sharpe is statistically indistinguishable from 0 at 5% significance / 80% power",
+      "cost_sensitivity: check failed — H0: the net edge is zero or negative at a modest multiple of the declared base costs (the gross-to-net gap is the whole story)",
+      "stability: check failed — H0: the strategy is profitable only in a minority of sub-windows (profits are regime luck, not an edge)"
+    ],
+    "required_next_actions": [
+      "re-run the round with the declared purge+embargo gap actually present between IS end and OOS start (check timestamps, not flags)",
+      "audit the signal layer: declare signal_lag_bars and signal_change_rate_per_bar, execute at next_open, and explain any turnover above 1.0 per bar",
+      "report every trial (expressions, thresholds, rounds) and re-estimate the Sharpe with multiple-testing deflation, or pre-register the strategy before touching new data",
+      "the claimed OOS Sharpe is not positive, so no window length makes it detectable — fix the strategy before asking for more data (the minimum detectable Sharpe for this window is 2.613121)",
+      "re-run cost sensitivity to >= 2x base costs and report the gross/net decomposition; if the edge dies at 1x, kill the strategy",
+      "report per-sub-window (half-year / vol-regime) performance; a strategy profitable in < 2/3 of sub-windows is regime luck",
+      "stop reusing the same bars for selection across rounds without counting each round in the hypothesis budget; hold out a truly untouched final window"
+    ],
+    "provenance": {
+      "round_id": "w6-4h-lgbm-solusdt-pooled",
+      "source": "harness",
+      "created_at": "2026-12-24T09:36:17.675641Z",
+      "record_sha256": "e3fb48effe32418752ec35c421942837507b1c2853af1b8aad160c0e3f778660",
+      "code_version": "0.2.1",
+      "schema_version": "yuka.credal.round-record/1",
+      "record_path": "/home/da/桌面/iflow/yukaCTA/reports/wave6/ml/rounds/records/w6-4h-lgbm-solusdt-pooled.json",
+      "slice_type": "pooled"
+    },
+    "lcb": {
+      "n_returns": 2520,
+      "n_clusters": 22,
+      "months": [
+        "2022-08",
+        "2022-09",
+        "2022-10",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "point_mean_return_per_bar": -9.112889639356059e-05,
+      "point_sharpe": -0.22725975462032103,
+      "bootstrap_mean_return_per_bar": -7.343948846620005e-05,
+      "bootstrap_mean_sharpe": -0.18161372694784467,
+      "lcb_mean_return_per_bar": -0.0007614583878709083,
+      "ucb_mean_return_per_bar": 0.0006192591432887222,
+      "lcb_sharpe": -1.9004833847177882,
+      "ucb_sharpe": 1.5599070832614335,
+      "p_mean_sharpe_le_zero": 0.578,
+      "underpowered": false,
+      "min_clusters": 6,
+      "n_iter": 2000,
+      "seed": 20261224,
+      "periods_per_year": 2190.0,
+      "method": "monthly-cluster bootstrap (calendar months, resampled with replacement)"
+    }
+  },
+  {
+    "verdict": "reject",
+    "credal_sharpe_lower": -3.845154,
+    "credal_sharpe_upper": 3.087625,
+    "credal_sharpe_lower_name": "S_worst",
+    "credal_sharpe_lower_description": "worst-case annualised Sharpe consistent with the evidence (point estimate minus expected selection bias minus one-sided 95% sampling error)",
+    "point_sharpe": 0.292365,
+    "effective_hypotheses": 1845,
+    "effective_hypotheses_basis": "declared n_trials=1845",
+    "adjusted_p_value": 1.0,
+    "deflated_sharpe_probability": 0.001081,
+    "minimum_detectable_sharpe": 2.286193,
+    "cost_break_even_multiple": null,
+    "stability_fraction_profitable": 0.555556,
+    "oos_bars": 3240,
+    "evidence_gaps": [],
+    "checks": [
+      {
+        "name": "deflated_sharpe",
+        "title": "Multiple-testing deflation of the reported Sharpe",
+        "statistic": {
+          "effective_hypotheses": 1845,
+          "effective_hypotheses_basis": "declared n_trials=1845",
+          "deflated_sharpe_probability": 0.001081,
+          "adjusted_p_value": 1.0,
+          "expected_max_noise_sharpe_annual": 2.79526
+        },
+        "null_hypothesis": "H0: the reported edge is what pure noise, selected as the best of N_eff trials, would produce (best-of-N noise)",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: the reported Sharpe exceeds the expected maximum of N_eff noise trials by enough that selection bias alone is unlikely to explain it",
+        "does_not_prove": "it does not prove the edge is causal, will persist, or is free of data snooping beyond the counted trials; N_eff is only as honest as the declared trial counts"
+      },
+      {
+        "name": "credal_sharpe_bounds",
+        "title": "Credal bounds on the true Sharpe",
+        "statistic": {
+          "point_sharpe": 0.292365,
+          "credal_sharpe_lower": -3.845154,
+          "credal_sharpe_upper": 3.087625,
+          "credal_sharpe_lower_name": "S_worst",
+          "se_annual": 0.816036,
+          "selection_bias_sharpe_annual": 2.79526,
+          "oos_bars": 3240
+        },
+        "null_hypothesis": "H0: 0 lies in the credal set of true Sharpes consistent with the evidence (equivalently S_worst <= 0)",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: every distribution of true Sharpe consistent with the observed moments, sample size and selection bias still implies a positive worst case (S_worst > 0)",
+        "does_not_prove": "it does not bound model risk, execution drift, or any bias absent from the record (e.g. unreported trials widen the set further)"
+      },
+      {
+        "name": "credal_win_rate",
+        "title": "Credal (imprecise-prior) bounds on the win rate",
+        "statistic": {
+          "win_rate_available": true,
+          "wins": 1590,
+          "observations": 3240,
+          "win_rate_point": 0.490741,
+          "win_rate_credal_lower": 0.473542,
+          "win_rate_credal_upper": 0.507957,
+          "credal_level": 0.95,
+          "prior_set": [
+            {
+              "prior_alpha": 0.5,
+              "prior_beta": 0.5,
+              "posterior_lower": 0.473542,
+              "posterior_upper": 0.507956,
+              "vacuity": 0.000617
+            },
+            {
+              "prior_alpha": 1.0,
+              "prior_beta": 1.0,
+              "posterior_lower": 0.473547,
+              "posterior_upper": 0.507956,
+              "vacuity": 0.000617
+            },
+            {
+              "prior_alpha": 2.0,
+              "prior_beta": 2.0,
+              "posterior_lower": 0.473558,
+              "posterior_upper": 0.507957,
+              "vacuity": 0.000617
+            }
+          ],
+          "win_rate_vacuity_min": 0.000617,
+          "win_rate_vacuity_max": 0.000617,
+          "sign_robust_at_50pct": false
+        },
+        "null_hypothesis": "H0: the win rate is <= 0.5 for every Beta prior in the ambiguity set (the edge's sign is an artefact of a few large wins)",
+        "verdict": "warn",
+        "advisory": true,
+        "proves": "if it passes: even under the most diffuse prior in the set the win rate is above 50%, so the sign of the edge survives prior imprecision",
+        "does_not_prove": "it says nothing about the *size* of the edge (that is S_worst) and nothing about why the wins occur; a high win rate can coexist with a Sharpe that collapses to zero after costs"
+      },
+      {
+        "name": "sample_size_adequacy",
+        "title": "OOS sample size vs claimed Sharpe",
+        "statistic": {
+          "oos_bars": 3240,
+          "minimum_detectable_sharpe": 2.286193,
+          "t_statistic_sharpe_vs_zero": 0.358275,
+          "oos_bars_needed_for_80pct_power": 201233
+        },
+        "null_hypothesis": "H0: with this OOS length the claimed Sharpe is statistically indistinguishable from 0 at 5% significance / 80% power",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: the OOS window is long enough for the claimed Sharpe to be distinguishable from zero at the stated confidence and power",
+        "does_not_prove": "it says nothing about whether the Sharpe is genuine (that is the deflation/credal checks) — only that the sample could reveal it"
+      },
+      {
+        "name": "purged_embargo_integrity",
+        "title": "Purge/embargo integrity of the IS/OOS split",
+        "statistic": {
+          "is_start": "2021-12-22T00:00:00+00:00",
+          "is_end": "2022-06-20T00:00:00+00:00",
+          "oos_start": "2022-08-05T08:00:00+00:00",
+          "oos_end": "2025-12-19T08:00:00+00:00",
+          "purge_horizon_bars": 49,
+          "embargo_horizon_bars": 49,
+          "required_gap_bars": 98,
+          "observed_gap_bars": 278.0,
+          "purge_applied_declared": true,
+          "derived_oos_bars": 7392.0,
+          "declared_oos_bars": 3240,
+          "bar_count_drift_fraction": 1.281481
+        },
+        "null_hypothesis": "H0: the IS and OOS windows overlap within the declared purge + embargo horizon (labels near the boundary leak into the test window)",
+        "verdict": "warn",
+        "advisory": false,
+        "proves": "if it passes: the actual timestamps leave at least purge+embargo bars between the end of IS and the start of OOS — no boundary label leakage at the declared horizons",
+        "does_not_prove": "it does not prove the horizon itself is long enough for the label length (that is the caller's modelling choice), nor that features, not just labels, avoid the boundary"
+      },
+      {
+        "name": "cost_sensitivity",
+        "title": "Gross/net collapse and cost robustness",
+        "statistic": {
+          "cost_multiples_tested": [
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            3.0
+          ],
+          "break_even_cost_multiple": null,
+          "break_even_display": "> 3.0x (edge survives every tested multiple)",
+          "net_sharpe_at_base_cost": 0.292365,
+          "gross_to_net_sharpe_drop_fraction": 0.204172
+        },
+        "null_hypothesis": "H0: the net edge is zero or negative at a modest multiple of the declared base costs (the gross-to-net gap is the whole story)",
+        "verdict": "pass",
+        "advisory": false,
+        "proves": "if it passes: the reported net Sharpe survives at least 2x the declared base costs and the gross->net drop is under 50%",
+        "does_not_prove": "it cannot prove the declared costs are realistic (fee schedule, slippage and impact modelling belong to the producer of the record)"
+      },
+      {
+        "name": "stability",
+        "title": "Profitability across sub-windows",
+        "statistic": {
+          "mode": "declared_subwindows",
+          "n_subwindows": 9,
+          "fraction_profitable": 0.555556,
+          "subwindow_values": [
+            -0.213417,
+            -0.128369,
+            0.335924,
+            0.136141,
+            -0.297272,
+            0.084276,
+            0.057272,
+            0.264238,
+            -0.236014
+          ]
+        },
+        "null_hypothesis": "H0: the strategy is profitable only in a minority of sub-windows (profits are regime luck, not an edge)",
+        "verdict": "warn",
+        "advisory": false,
+        "proves": "if it passes: the strategy is profitable in at least 2/3 of its sub-windows, so the result is not one lucky regime",
+        "does_not_prove": "sub-windows are still drawn from the same sample; a strategy can be stable and still overfit to the whole period"
+      },
+      {
+        "name": "look_ahead_red_flags",
+        "title": "Look-ahead red flags in the signal layer",
+        "statistic": {
+          "signal_lag_bars": 0,
+          "execution_price": "next_open",
+          "turnover_per_bar": 0.042329,
+          "signal_change_rate_per_bar": 0.039307,
+          "problems": [
+            "signal_lag_bars=0: only defensible with next_open execution; verify fills manually"
+          ]
+        },
+        "null_hypothesis": "H0: the observed turnover/behaviour is inconsistent with the declared signal lag and change rate (the signal layer peeks at the future)",
+        "verdict": "warn",
+        "advisory": false,
+        "proves": "if it passes: the declared lag, execution price and turnover are mutually consistent — no free lunch visible in the reported trading pattern",
+        "does_not_prove": "it cannot prove the absence of look-ahead inside feature construction; it only cross-checks the declared parameters against the observed trading statistics the record reports"
+      },
+      {
+        "name": "regime_transfer",
+        "title": "IS vs OOS regime distribution shift",
+        "statistic": {
+          "regimes": [
+            {
+              "regime": "all",
+              "vol_ratio_oos_over_is": 1.674217,
+              "mean_shift_z": 1.899431,
+              "is_bars": 1079,
+              "oos_bars": 3239
+            },
+            {
+              "regime": "trend_up",
+              "vol_ratio_oos_over_is": 2.344338,
+              "mean_shift_z": 1.309238,
+              "is_bars": 431,
+              "oos_bars": 1631
+            },
+            {
+              "regime": "trend_down",
+              "vol_ratio_oos_over_is": 1.043178,
+              "mean_shift_z": 0.233518,
+              "is_bars": 644,
+              "oos_bars": 1597
+            }
+          ]
+        },
+        "null_hypothesis": "H0: the OOS regime statistics are shifted beyond tolerance relative to IS (volatility ratio outside [0.6, 1.67], or mean shift z > 2.5)",
+        "verdict": "warn",
+        "advisory": false,
+        "proves": "if it passes: the in-sample and out-of-sample regime statistics agree within tolerance, so the IS fit is not obviously regime-specific",
+        "does_not_prove": "with few bars per regime the mean-shift z has low power; the check is mainly sensitive to volatility/shape shifts, and cannot rule out unseen future regimes (crypto regimes differ from the original Chinese-futures sample — that transfer risk is NOT covered here)"
+      },
+      {
+        "name": "feature_drift",
+        "title": "Feature-level OOD drift (PSI / KS)",
+        "statistic": {
+          "feature_drift_available": false
+        },
+        "null_hypothesis": "H0: OOS feature distributions are not shifted relative to the train fold",
+        "verdict": "insufficient",
+        "advisory": true,
+        "proves": "nothing — the record has no feature_drift block",
+        "does_not_prove": "it cannot certify that features are in-distribution on OOS"
+      },
+      {
+        "name": "data_snooping_reuse",
+        "title": "Data snooping / reuse across rounds",
+        "statistic": {
+          "same_bars_reused_across_rounds": true,
+          "n_rounds_on_same_data": 5,
+          "selection_used_oos": false,
+          "effective_hypotheses": 1845
+        },
+        "null_hypothesis": "H0: the same bars were reused for selection across rounds without the reuse being counted in the hypothesis budget (the OOS window has quietly become part of the training set)",
+        "verdict": "warn",
+        "advisory": false,
+        "proves": "if it passes: the record declares no cross-round reuse of the same bars and no selection on the OOS window",
+        "does_not_prove": "it audits only what the record declares; undeclared reuse cannot be detected from a JSON record — pair it with the effective-hypotheses deflation, which at least prices the declared search"
+      },
+      {
+        "name": "hyperparameter_load",
+        "title": "Feature/threshold selection load vs OOS size",
+        "statistic": {
+          "n_features_selected": 0,
+          "n_thresholds_tuned": 0,
+          "oos_bars": 3240,
+          "oos_bars_per_tuned_parameter": 3240.0
+        },
+        "null_hypothesis": "H0: the number of hand-selected features and thresholds is too large relative to the OOS sample for the reported fit to be distinguishable from selection noise",
+        "verdict": "pass",
+        "advisory": false,
+        "proves": "if it passes: the OOS window carries at least ~100 bars per feature/threshold knob that was selected, so per-knob selection noise is small",
+        "does_not_prove": "it is a crude load ratio, not a formal degrees-of-freedom correction; correlated features make the real load smaller, hand-tuning on IS makes the effective load larger"
+      }
+    ],
+    "blocking_reasons": [
+      "deflated_sharpe: check failed — H0: the reported edge is what pure noise, selected as the best of N_eff trials, would produce (best-of-N noise)",
+      "credal_sharpe_bounds: check failed — H0: 0 lies in the credal set of true Sharpes consistent with the evidence (equivalently S_worst <= 0)",
+      "sample_size_adequacy: check failed — H0: with this OOS length the claimed Sharpe is statistically indistinguishable from 0 at 5% significance / 80% power",
+      "selection_bias: the reported Sharpe is consistent with the best of N_eff=1845 noise trials (adjusted_p=1.0 > 0.1); the selection is biased upward and the claim does not survive multiple-testing adjustment"
+    ],
+    "required_next_actions": [
+      "re-run the round with the declared purge+embargo gap actually present between IS end and OOS start (check timestamps, not flags)",
+      "audit the signal layer: declare signal_lag_bars and signal_change_rate_per_bar, execute at next_open, and explain any turnover above 1.0 per bar",
+      "report every trial (expressions, thresholds, rounds) and re-estimate the Sharpe with multiple-testing deflation, or pre-register the strategy before touching new data",
+      "extend the OOS window to >= 201233 bars (or lower the claimed Sharpe) so the claim is detectable at 5% significance / 80% power",
+      "report per-sub-window (half-year / vol-regime) performance; a strategy profitable in < 2/3 of sub-windows is regime luck",
+      "compare IS vs OOS regime statistics and either re-fit per regime or state explicitly that the edge is regime-conditional",
+      "stop reusing the same bars for selection across rounds without counting each round in the hypothesis budget; hold out a truly untouched final window"
+    ],
+    "provenance": {
+      "round_id": "w6-4h-lgbm-xrpusdt-pooled",
+      "source": "harness",
+      "created_at": "2026-12-24T09:36:29.796677Z",
+      "record_sha256": "26b511c1ffd0ceb868a1ee828e4f013c1e1f10cea2c4dc3e896a8ea6559fdf85",
+      "code_version": "0.2.1",
+      "schema_version": "yuka.credal.round-record/1",
+      "record_path": "/home/da/桌面/iflow/yukaCTA/reports/wave6/ml/rounds/records/w6-4h-lgbm-xrpusdt-pooled.json",
+      "slice_type": "pooled"
+    },
+    "lcb": {
+      "n_returns": 3240,
+      "n_clusters": 28,
+      "months": [
+        "2022-08",
+        "2022-09",
+        "2022-10",
+        "2022-12",
+        "2023-01",
+        "2023-02",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "point_mean_return_per_bar": 0.00012242179939272392,
+      "point_sharpe": 0.29236518635736314,
+      "bootstrap_mean_return_per_bar": 0.00012441313054627133,
+      "bootstrap_mean_sharpe": 0.28683772061027785,
+      "lcb_mean_return_per_bar": -0.0003891580559256476,
+      "ucb_mean_return_per_bar": 0.0006840791955676733,
+      "lcb_sharpe": -0.9559144383530506,
+      "ucb_sharpe": 1.619038315198732,
+      "p_mean_sharpe_le_zero": 0.366,
+      "underpowered": false,
+      "min_clusters": 6,
+      "n_iter": 2000,
+      "seed": 20261224,
+      "periods_per_year": 2190.0,
+      "method": "monthly-cluster bootstrap (calendar months, resampled with replacement)"
+    }
+  },
+  {
+    "verdict": "reject",
+    "credal_sharpe_lower": -4.636161,
+    "credal_sharpe_upper": 2.351773,
+    "credal_sharpe_lower_name": "S_worst",
+    "credal_sharpe_lower_description": "worst-case annualised Sharpe consistent with the evidence (point estimate minus expected selection bias minus one-sided 95% sampling error)",
+    "point_sharpe": -0.465959,
+    "effective_hypotheses": 1855,
+    "effective_hypotheses_basis": "declared n_trials=1855",
+    "adjusted_p_value": 1.0,
+    "deflated_sharpe_probability": 3.3e-05,
+    "minimum_detectable_sharpe": 2.303584,
+    "cost_break_even_multiple": null,
+    "stability_fraction_profitable": 0.222222,
+    "oos_bars": 3240,
+    "evidence_gaps": [],
+    "checks": [
+      {
+        "name": "deflated_sharpe",
+        "title": "Multiple-testing deflation of the reported Sharpe",
+        "statistic": {
+          "effective_hypotheses": 1855,
+          "effective_hypotheses_basis": "declared n_trials=1855",
+          "deflated_sharpe_probability": 3.3e-05,
+          "adjusted_p_value": 1.0,
+          "expected_max_noise_sharpe_annual": 2.817732
+        },
+        "null_hypothesis": "H0: the reported edge is what pure noise, selected as the best of N_eff trials, would produce (best-of-N noise)",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: the reported Sharpe exceeds the expected maximum of N_eff noise trials by enough that selection bias alone is unlikely to explain it",
+        "does_not_prove": "it does not prove the edge is causal, will persist, or is free of data snooping beyond the counted trials; N_eff is only as honest as the declared trial counts"
+      },
+      {
+        "name": "credal_sharpe_bounds",
+        "title": "Credal bounds on the true Sharpe",
+        "statistic": {
+          "point_sharpe": -0.465959,
+          "credal_sharpe_lower": -4.636161,
+          "credal_sharpe_upper": 2.351773,
+          "credal_sharpe_lower_name": "S_worst",
+          "se_annual": 0.822243,
+          "selection_bias_sharpe_annual": 2.817732,
+          "oos_bars": 3240
+        },
+        "null_hypothesis": "H0: 0 lies in the credal set of true Sharpes consistent with the evidence (equivalently S_worst <= 0)",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: every distribution of true Sharpe consistent with the observed moments, sample size and selection bias still implies a positive worst case (S_worst > 0)",
+        "does_not_prove": "it does not bound model risk, execution drift, or any bias absent from the record (e.g. unreported trials widen the set further)"
+      },
+      {
+        "name": "credal_win_rate",
+        "title": "Credal (imprecise-prior) bounds on the win rate",
+        "statistic": {
+          "win_rate_available": true,
+          "wins": 1564,
+          "observations": 3240,
+          "win_rate_point": 0.482716,
+          "win_rate_credal_lower": 0.465532,
+          "win_rate_credal_upper": 0.499939,
+          "credal_level": 0.95,
+          "prior_set": [
+            {
+              "prior_alpha": 0.5,
+              "prior_beta": 0.5,
+              "posterior_lower": 0.465532,
+              "posterior_upper": 0.499931,
+              "vacuity": 0.000617
+            },
+            {
+              "prior_alpha": 1.0,
+              "prior_beta": 1.0,
+              "posterior_lower": 0.46554,
+              "posterior_upper": 0.499934,
+              "vacuity": 0.000617
+            },
+            {
+              "prior_alpha": 2.0,
+              "prior_beta": 2.0,
+              "posterior_lower": 0.465556,
+              "posterior_upper": 0.499939,
+              "vacuity": 0.000617
+            }
+          ],
+          "win_rate_vacuity_min": 0.000617,
+          "win_rate_vacuity_max": 0.000617,
+          "sign_robust_at_50pct": false
+        },
+        "null_hypothesis": "H0: the win rate is <= 0.5 for every Beta prior in the ambiguity set (the edge's sign is an artefact of a few large wins)",
+        "verdict": "warn",
+        "advisory": true,
+        "proves": "if it passes: even under the most diffuse prior in the set the win rate is above 50%, so the sign of the edge survives prior imprecision",
+        "does_not_prove": "it says nothing about the *size* of the edge (that is S_worst) and nothing about why the wins occur; a high win rate can coexist with a Sharpe that collapses to zero after costs"
+      },
+      {
+        "name": "sample_size_adequacy",
+        "title": "OOS sample size vs claimed Sharpe",
+        "statistic": {
+          "oos_bars": 3240,
+          "minimum_detectable_sharpe": 2.303584,
+          "t_statistic_sharpe_vs_zero": -0.566693,
+          "oos_bars_needed_for_80pct_power": null
+        },
+        "null_hypothesis": "H0: with this OOS length the claimed Sharpe is statistically indistinguishable from 0 at 5% significance / 80% power",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: the OOS window is long enough for the claimed Sharpe to be distinguishable from zero at the stated confidence and power",
+        "does_not_prove": "it says nothing about whether the Sharpe is genuine (that is the deflation/credal checks) — only that the sample could reveal it"
+      },
+      {
+        "name": "purged_embargo_integrity",
+        "title": "Purge/embargo integrity of the IS/OOS split",
+        "statistic": {
+          "is_start": "2021-12-22T00:00:00+00:00",
+          "is_end": "2022-06-20T00:00:00+00:00",
+          "oos_start": "2022-08-05T08:00:00+00:00",
+          "oos_end": "2025-12-19T08:00:00+00:00",
+          "purge_horizon_bars": 49,
+          "embargo_horizon_bars": 49,
+          "required_gap_bars": 98,
+          "observed_gap_bars": 278.0,
+          "purge_applied_declared": true,
+          "derived_oos_bars": 7392.0,
+          "declared_oos_bars": 3240,
+          "bar_count_drift_fraction": 1.281481
+        },
+        "null_hypothesis": "H0: the IS and OOS windows overlap within the declared purge + embargo horizon (labels near the boundary leak into the test window)",
+        "verdict": "warn",
+        "advisory": false,
+        "proves": "if it passes: the actual timestamps leave at least purge+embargo bars between the end of IS and the start of OOS — no boundary label leakage at the declared horizons",
+        "does_not_prove": "it does not prove the horizon itself is long enough for the label length (that is the caller's modelling choice), nor that features, not just labels, avoid the boundary"
+      },
+      {
+        "name": "cost_sensitivity",
+        "title": "Gross/net collapse and cost robustness",
+        "statistic": {
+          "cost_multiples_tested": [
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            3.0
+          ],
+          "break_even_cost_multiple": null,
+          "break_even_display": "does not break even within tested multiples",
+          "net_sharpe_at_base_cost": -0.465959,
+          "gross_to_net_sharpe_drop_fraction": 0.196877
+        },
+        "null_hypothesis": "H0: the net edge is zero or negative at a modest multiple of the declared base costs (the gross-to-net gap is the whole story)",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: the reported net Sharpe survives at least 2x the declared base costs and the gross->net drop is under 50%",
+        "does_not_prove": "it cannot prove the declared costs are realistic (fee schedule, slippage and impact modelling belong to the producer of the record)"
+      },
+      {
+        "name": "stability",
+        "title": "Profitability across sub-windows",
+        "statistic": {
+          "mode": "declared_subwindows",
+          "n_subwindows": 9,
+          "fraction_profitable": 0.222222,
+          "subwindow_values": [
+            0.144864,
+            -0.100426,
+            0.206122,
+            -0.06544,
+            -0.202611,
+            -0.21146,
+            -0.353232,
+            -0.033587,
+            -0.360183
+          ]
+        },
+        "null_hypothesis": "H0: the strategy is profitable only in a minority of sub-windows (profits are regime luck, not an edge)",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: the strategy is profitable in at least 2/3 of its sub-windows, so the result is not one lucky regime",
+        "does_not_prove": "sub-windows are still drawn from the same sample; a strategy can be stable and still overfit to the whole period"
+      },
+      {
+        "name": "look_ahead_red_flags",
+        "title": "Look-ahead red flags in the signal layer",
+        "statistic": {
+          "signal_lag_bars": 0,
+          "execution_price": "next_open",
+          "turnover_per_bar": 0.042395,
+          "signal_change_rate_per_bar": 0.039307,
+          "problems": [
+            "signal_lag_bars=0: only defensible with next_open execution; verify fills manually"
+          ]
+        },
+        "null_hypothesis": "H0: the observed turnover/behaviour is inconsistent with the declared signal lag and change rate (the signal layer peeks at the future)",
+        "verdict": "warn",
+        "advisory": false,
+        "proves": "if it passes: the declared lag, execution price and turnover are mutually consistent — no free lunch visible in the reported trading pattern",
+        "does_not_prove": "it cannot prove the absence of look-ahead inside feature construction; it only cross-checks the declared parameters against the observed trading statistics the record reports"
+      },
+      {
+        "name": "regime_transfer",
+        "title": "IS vs OOS regime distribution shift",
+        "statistic": {
+          "regimes": [
+            {
+              "regime": "all",
+              "vol_ratio_oos_over_is": 1.36337,
+              "mean_shift_z": 1.369792,
+              "is_bars": 1079,
+              "oos_bars": 3239
+            },
+            {
+              "regime": "trend_up",
+              "vol_ratio_oos_over_is": 1.630475,
+              "mean_shift_z": 0.734952,
+              "is_bars": 420,
+              "oos_bars": 1571
+            },
+            {
+              "regime": "trend_down",
+              "vol_ratio_oos_over_is": 1.049183,
+              "mean_shift_z": 0.236876,
+              "is_bars": 651,
+              "oos_bars": 1658
+            }
+          ]
+        },
+        "null_hypothesis": "H0: the OOS regime statistics are shifted beyond tolerance relative to IS (volatility ratio outside [0.6, 1.67], or mean shift z > 2.5)",
+        "verdict": "pass",
+        "advisory": false,
+        "proves": "if it passes: the in-sample and out-of-sample regime statistics agree within tolerance, so the IS fit is not obviously regime-specific",
+        "does_not_prove": "with few bars per regime the mean-shift z has low power; the check is mainly sensitive to volatility/shape shifts, and cannot rule out unseen future regimes (crypto regimes differ from the original Chinese-futures sample — that transfer risk is NOT covered here)"
+      },
+      {
+        "name": "feature_drift",
+        "title": "Feature-level OOD drift (PSI / KS)",
+        "statistic": {
+          "feature_drift_available": false
+        },
+        "null_hypothesis": "H0: OOS feature distributions are not shifted relative to the train fold",
+        "verdict": "insufficient",
+        "advisory": true,
+        "proves": "nothing — the record has no feature_drift block",
+        "does_not_prove": "it cannot certify that features are in-distribution on OOS"
+      },
+      {
+        "name": "data_snooping_reuse",
+        "title": "Data snooping / reuse across rounds",
+        "statistic": {
+          "same_bars_reused_across_rounds": true,
+          "n_rounds_on_same_data": 5,
+          "selection_used_oos": false,
+          "effective_hypotheses": 1855
+        },
+        "null_hypothesis": "H0: the same bars were reused for selection across rounds without the reuse being counted in the hypothesis budget (the OOS window has quietly become part of the training set)",
+        "verdict": "warn",
+        "advisory": false,
+        "proves": "if it passes: the record declares no cross-round reuse of the same bars and no selection on the OOS window",
+        "does_not_prove": "it audits only what the record declares; undeclared reuse cannot be detected from a JSON record — pair it with the effective-hypotheses deflation, which at least prices the declared search"
+      },
+      {
+        "name": "hyperparameter_load",
+        "title": "Feature/threshold selection load vs OOS size",
+        "statistic": {
+          "n_features_selected": 0,
+          "n_thresholds_tuned": 0,
+          "oos_bars": 3240,
+          "oos_bars_per_tuned_parameter": 3240.0
+        },
+        "null_hypothesis": "H0: the number of hand-selected features and thresholds is too large relative to the OOS sample for the reported fit to be distinguishable from selection noise",
+        "verdict": "pass",
+        "advisory": false,
+        "proves": "if it passes: the OOS window carries at least ~100 bars per feature/threshold knob that was selected, so per-knob selection noise is small",
+        "does_not_prove": "it is a crude load ratio, not a formal degrees-of-freedom correction; correlated features make the real load smaller, hand-tuning on IS makes the effective load larger"
+      }
+    ],
+    "blocking_reasons": [
+      "deflated_sharpe: check failed — H0: the reported edge is what pure noise, selected as the best of N_eff trials, would produce (best-of-N noise)",
+      "credal_sharpe_bounds: check failed — H0: 0 lies in the credal set of true Sharpes consistent with the evidence (equivalently S_worst <= 0)",
+      "sample_size_adequacy: check failed — H0: with this OOS length the claimed Sharpe is statistically indistinguishable from 0 at 5% significance / 80% power",
+      "cost_sensitivity: check failed — H0: the net edge is zero or negative at a modest multiple of the declared base costs (the gross-to-net gap is the whole story)",
+      "stability: check failed — H0: the strategy is profitable only in a minority of sub-windows (profits are regime luck, not an edge)"
+    ],
+    "required_next_actions": [
+      "re-run the round with the declared purge+embargo gap actually present between IS end and OOS start (check timestamps, not flags)",
+      "audit the signal layer: declare signal_lag_bars and signal_change_rate_per_bar, execute at next_open, and explain any turnover above 1.0 per bar",
+      "report every trial (expressions, thresholds, rounds) and re-estimate the Sharpe with multiple-testing deflation, or pre-register the strategy before touching new data",
+      "the claimed OOS Sharpe is not positive, so no window length makes it detectable — fix the strategy before asking for more data (the minimum detectable Sharpe for this window is 2.303584)",
+      "re-run cost sensitivity to >= 2x base costs and report the gross/net decomposition; if the edge dies at 1x, kill the strategy",
+      "report per-sub-window (half-year / vol-regime) performance; a strategy profitable in < 2/3 of sub-windows is regime luck",
+      "stop reusing the same bars for selection across rounds without counting each round in the hypothesis budget; hold out a truly untouched final window"
+    ],
+    "provenance": {
+      "round_id": "w6-4h-lgbm-dogeusdt-pooled",
+      "source": "harness",
+      "created_at": "2026-12-24T09:36:40.221223Z",
+      "record_sha256": "49fbc511e704be8a707820488868c829f4ed8872f9f988179deed9de08865749",
+      "code_version": "0.2.1",
+      "schema_version": "yuka.credal.round-record/1",
+      "record_path": "/home/da/桌面/iflow/yukaCTA/reports/wave6/ml/rounds/records/w6-4h-lgbm-dogeusdt-pooled.json",
+      "slice_type": "pooled"
+    },
+    "lcb": {
+      "n_returns": 3240,
+      "n_clusters": 28,
+      "months": [
+        "2022-08",
+        "2022-09",
+        "2022-10",
+        "2022-12",
+        "2023-01",
+        "2023-02",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "point_mean_return_per_bar": -0.00019255673423077194,
+      "point_sharpe": -0.4659592656397552,
+      "bootstrap_mean_return_per_bar": -0.00019096028856739643,
+      "bootstrap_mean_sharpe": -0.45210186363380894,
+      "lcb_mean_return_per_bar": -0.0006637148908675245,
+      "ucb_mean_return_per_bar": 0.00025616498660823583,
+      "lcb_sharpe": -1.5549999258791847,
+      "ucb_sharpe": 0.6488768278017496,
+      "p_mean_sharpe_le_zero": 0.752,
+      "underpowered": false,
+      "min_clusters": 6,
+      "n_iter": 2000,
+      "seed": 20261224,
+      "periods_per_year": 2190.0,
+      "method": "monthly-cluster bootstrap (calendar months, resampled with replacement)"
+    }
+  },
+  {
+    "verdict": "reject",
+    "credal_sharpe_lower": -5.421658,
+    "credal_sharpe_upper": 1.959347,
+    "credal_sharpe_lower_name": "S_worst",
+    "credal_sharpe_lower_description": "worst-case annualised Sharpe consistent with the evidence (point estimate minus expected selection bias minus one-sided 95% sampling error)",
+    "point_sharpe": -1.017128,
+    "effective_hypotheses": 1865,
+    "effective_hypotheses_basis": "declared n_trials=1865",
+    "adjusted_p_value": 1.0,
+    "deflated_sharpe_probability": 2e-06,
+    "minimum_detectable_sharpe": 2.432325,
+    "cost_break_even_multiple": null,
+    "stability_fraction_profitable": 0.125,
+    "oos_bars": 2880,
+    "evidence_gaps": [],
+    "checks": [
+      {
+        "name": "deflated_sharpe",
+        "title": "Multiple-testing deflation of the reported Sharpe",
+        "statistic": {
+          "effective_hypotheses": 1865,
+          "effective_hypotheses_basis": "declared n_trials=1865",
+          "deflated_sharpe_probability": 2e-06,
+          "adjusted_p_value": 1.0,
+          "expected_max_noise_sharpe_annual": 2.976475
+        },
+        "null_hypothesis": "H0: the reported edge is what pure noise, selected as the best of N_eff trials, would produce (best-of-N noise)",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: the reported Sharpe exceeds the expected maximum of N_eff noise trials by enough that selection bias alone is unlikely to explain it",
+        "does_not_prove": "it does not prove the edge is causal, will persist, or is free of data snooping beyond the counted trials; N_eff is only as honest as the declared trial counts"
+      },
+      {
+        "name": "credal_sharpe_bounds",
+        "title": "Credal bounds on the true Sharpe",
+        "statistic": {
+          "point_sharpe": -1.017128,
+          "credal_sharpe_lower": -5.421658,
+          "credal_sharpe_upper": 1.959347,
+          "credal_sharpe_lower_name": "S_worst",
+          "se_annual": 0.868196,
+          "selection_bias_sharpe_annual": 2.976475,
+          "oos_bars": 2880
+        },
+        "null_hypothesis": "H0: 0 lies in the credal set of true Sharpes consistent with the evidence (equivalently S_worst <= 0)",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: every distribution of true Sharpe consistent with the observed moments, sample size and selection bias still implies a positive worst case (S_worst > 0)",
+        "does_not_prove": "it does not bound model risk, execution drift, or any bias absent from the record (e.g. unreported trials widen the set further)"
+      },
+      {
+        "name": "credal_win_rate",
+        "title": "Credal (imprecise-prior) bounds on the win rate",
+        "statistic": {
+          "win_rate_available": true,
+          "wins": 1376,
+          "observations": 2880,
+          "win_rate_point": 0.477778,
+          "win_rate_credal_lower": 0.459565,
+          "win_rate_credal_upper": 0.496049,
+          "credal_level": 0.95,
+          "prior_set": [
+            {
+              "prior_alpha": 0.5,
+              "prior_beta": 0.5,
+              "posterior_lower": 0.459565,
+              "posterior_upper": 0.496035,
+              "vacuity": 0.000694
+            },
+            {
+              "prior_alpha": 1.0,
+              "prior_beta": 1.0,
+              "posterior_lower": 0.459576,
+              "posterior_upper": 0.49604,
+              "vacuity": 0.000694
+            },
+            {
+              "prior_alpha": 2.0,
+              "prior_beta": 2.0,
+              "posterior_lower": 0.459597,
+              "posterior_upper": 0.496049,
+              "vacuity": 0.000693
+            }
+          ],
+          "win_rate_vacuity_min": 0.000693,
+          "win_rate_vacuity_max": 0.000694,
+          "sign_robust_at_50pct": false
+        },
+        "null_hypothesis": "H0: the win rate is <= 0.5 for every Beta prior in the ambiguity set (the edge's sign is an artefact of a few large wins)",
+        "verdict": "warn",
+        "advisory": true,
+        "proves": "if it passes: even under the most diffuse prior in the set the win rate is above 50%, so the sign of the edge survives prior imprecision",
+        "does_not_prove": "it says nothing about the *size* of the edge (that is S_worst) and nothing about why the wins occur; a high win rate can coexist with a Sharpe that collapses to zero after costs"
+      },
+      {
+        "name": "sample_size_adequacy",
+        "title": "OOS sample size vs claimed Sharpe",
+        "statistic": {
+          "oos_bars": 2880,
+          "minimum_detectable_sharpe": 2.432325,
+          "t_statistic_sharpe_vs_zero": -1.171542,
+          "oos_bars_needed_for_80pct_power": null
+        },
+        "null_hypothesis": "H0: with this OOS length the claimed Sharpe is statistically indistinguishable from 0 at 5% significance / 80% power",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: the OOS window is long enough for the claimed Sharpe to be distinguishable from zero at the stated confidence and power",
+        "does_not_prove": "it says nothing about whether the Sharpe is genuine (that is the deflation/credal checks) — only that the sample could reveal it"
+      },
+      {
+        "name": "purged_embargo_integrity",
+        "title": "Purge/embargo integrity of the IS/OOS split",
+        "statistic": {
+          "is_start": "2021-12-22T00:00:00+00:00",
+          "is_end": "2022-06-20T00:00:00+00:00",
+          "oos_start": "2022-08-05T08:00:00+00:00",
+          "oos_end": "2025-12-19T08:00:00+00:00",
+          "purge_horizon_bars": 49,
+          "embargo_horizon_bars": 49,
+          "required_gap_bars": 98,
+          "observed_gap_bars": 278.0,
+          "purge_applied_declared": true,
+          "derived_oos_bars": 7392.0,
+          "declared_oos_bars": 2880,
+          "bar_count_drift_fraction": 1.566667
+        },
+        "null_hypothesis": "H0: the IS and OOS windows overlap within the declared purge + embargo horizon (labels near the boundary leak into the test window)",
+        "verdict": "warn",
+        "advisory": false,
+        "proves": "if it passes: the actual timestamps leave at least purge+embargo bars between the end of IS and the start of OOS — no boundary label leakage at the declared horizons",
+        "does_not_prove": "it does not prove the horizon itself is long enough for the label length (that is the caller's modelling choice), nor that features, not just labels, avoid the boundary"
+      },
+      {
+        "name": "cost_sensitivity",
+        "title": "Gross/net collapse and cost robustness",
+        "statistic": {
+          "cost_multiples_tested": [
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            3.0
+          ],
+          "break_even_cost_multiple": null,
+          "break_even_display": "does not break even within tested multiples",
+          "net_sharpe_at_base_cost": -1.017128,
+          "gross_to_net_sharpe_drop_fraction": 0.016844
+        },
+        "null_hypothesis": "H0: the net edge is zero or negative at a modest multiple of the declared base costs (the gross-to-net gap is the whole story)",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: the reported net Sharpe survives at least 2x the declared base costs and the gross->net drop is under 50%",
+        "does_not_prove": "it cannot prove the declared costs are realistic (fee schedule, slippage and impact modelling belong to the producer of the record)"
+      },
+      {
+        "name": "stability",
+        "title": "Profitability across sub-windows",
+        "statistic": {
+          "mode": "declared_subwindows",
+          "n_subwindows": 8,
+          "fraction_profitable": 0.125,
+          "subwindow_values": [
+            0.160915,
+            -0.398991,
+            -0.093012,
+            -0.446458,
+            -0.077783,
+            -0.25138,
+            -0.090244,
+            -0.424956
+          ]
+        },
+        "null_hypothesis": "H0: the strategy is profitable only in a minority of sub-windows (profits are regime luck, not an edge)",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: the strategy is profitable in at least 2/3 of its sub-windows, so the result is not one lucky regime",
+        "does_not_prove": "sub-windows are still drawn from the same sample; a strategy can be stable and still overfit to the whole period"
+      },
+      {
+        "name": "look_ahead_red_flags",
+        "title": "Look-ahead red flags in the signal layer",
+        "statistic": {
+          "signal_lag_bars": 0,
+          "execution_price": "next_open",
+          "turnover_per_bar": 0.011539,
+          "signal_change_rate_per_bar": 0.008357,
+          "problems": [
+            "signal_lag_bars=0: only defensible with next_open execution; verify fills manually"
+          ]
+        },
+        "null_hypothesis": "H0: the observed turnover/behaviour is inconsistent with the declared signal lag and change rate (the signal layer peeks at the future)",
+        "verdict": "warn",
+        "advisory": false,
+        "proves": "if it passes: the declared lag, execution price and turnover are mutually consistent — no free lunch visible in the reported trading pattern",
+        "does_not_prove": "it cannot prove the absence of look-ahead inside feature construction; it only cross-checks the declared parameters against the observed trading statistics the record reports"
+      },
+      {
+        "name": "regime_transfer",
+        "title": "IS vs OOS regime distribution shift",
+        "statistic": {
+          "regimes": [
+            {
+              "regime": "all",
+              "vol_ratio_oos_over_is": 1.153702,
+              "mean_shift_z": 0.948804,
+              "is_bars": 1079,
+              "oos_bars": 3239
+            },
+            {
+              "regime": "trend_up",
+              "vol_ratio_oos_over_is": 1.355254,
+              "mean_shift_z": 0.22624,
+              "is_bars": 461,
+              "oos_bars": 1601
+            },
+            {
+              "regime": "trend_down",
+              "vol_ratio_oos_over_is": 1.025915,
+              "mean_shift_z": 0.343978,
+              "is_bars": 613,
+              "oos_bars": 1630
+            }
+          ]
+        },
+        "null_hypothesis": "H0: the OOS regime statistics are shifted beyond tolerance relative to IS (volatility ratio outside [0.6, 1.67], or mean shift z > 2.5)",
+        "verdict": "pass",
+        "advisory": false,
+        "proves": "if it passes: the in-sample and out-of-sample regime statistics agree within tolerance, so the IS fit is not obviously regime-specific",
+        "does_not_prove": "with few bars per regime the mean-shift z has low power; the check is mainly sensitive to volatility/shape shifts, and cannot rule out unseen future regimes (crypto regimes differ from the original Chinese-futures sample — that transfer risk is NOT covered here)"
+      },
+      {
+        "name": "feature_drift",
+        "title": "Feature-level OOD drift (PSI / KS)",
+        "statistic": {
+          "feature_drift_available": false
+        },
+        "null_hypothesis": "H0: OOS feature distributions are not shifted relative to the train fold",
+        "verdict": "insufficient",
+        "advisory": true,
+        "proves": "nothing — the record has no feature_drift block",
+        "does_not_prove": "it cannot certify that features are in-distribution on OOS"
+      },
+      {
+        "name": "data_snooping_reuse",
+        "title": "Data snooping / reuse across rounds",
+        "statistic": {
+          "same_bars_reused_across_rounds": true,
+          "n_rounds_on_same_data": 5,
+          "selection_used_oos": false,
+          "effective_hypotheses": 1865
+        },
+        "null_hypothesis": "H0: the same bars were reused for selection across rounds without the reuse being counted in the hypothesis budget (the OOS window has quietly become part of the training set)",
+        "verdict": "warn",
+        "advisory": false,
+        "proves": "if it passes: the record declares no cross-round reuse of the same bars and no selection on the OOS window",
+        "does_not_prove": "it audits only what the record declares; undeclared reuse cannot be detected from a JSON record — pair it with the effective-hypotheses deflation, which at least prices the declared search"
+      },
+      {
+        "name": "hyperparameter_load",
+        "title": "Feature/threshold selection load vs OOS size",
+        "statistic": {
+          "n_features_selected": 0,
+          "n_thresholds_tuned": 0,
+          "oos_bars": 2880,
+          "oos_bars_per_tuned_parameter": 2880.0
+        },
+        "null_hypothesis": "H0: the number of hand-selected features and thresholds is too large relative to the OOS sample for the reported fit to be distinguishable from selection noise",
+        "verdict": "pass",
+        "advisory": false,
+        "proves": "if it passes: the OOS window carries at least ~100 bars per feature/threshold knob that was selected, so per-knob selection noise is small",
+        "does_not_prove": "it is a crude load ratio, not a formal degrees-of-freedom correction; correlated features make the real load smaller, hand-tuning on IS makes the effective load larger"
+      }
+    ],
+    "blocking_reasons": [
+      "deflated_sharpe: check failed — H0: the reported edge is what pure noise, selected as the best of N_eff trials, would produce (best-of-N noise)",
+      "credal_sharpe_bounds: check failed — H0: 0 lies in the credal set of true Sharpes consistent with the evidence (equivalently S_worst <= 0)",
+      "sample_size_adequacy: check failed — H0: with this OOS length the claimed Sharpe is statistically indistinguishable from 0 at 5% significance / 80% power",
+      "cost_sensitivity: check failed — H0: the net edge is zero or negative at a modest multiple of the declared base costs (the gross-to-net gap is the whole story)",
+      "stability: check failed — H0: the strategy is profitable only in a minority of sub-windows (profits are regime luck, not an edge)"
+    ],
+    "required_next_actions": [
+      "re-run the round with the declared purge+embargo gap actually present between IS end and OOS start (check timestamps, not flags)",
+      "audit the signal layer: declare signal_lag_bars and signal_change_rate_per_bar, execute at next_open, and explain any turnover above 1.0 per bar",
+      "report every trial (expressions, thresholds, rounds) and re-estimate the Sharpe with multiple-testing deflation, or pre-register the strategy before touching new data",
+      "the claimed OOS Sharpe is not positive, so no window length makes it detectable — fix the strategy before asking for more data (the minimum detectable Sharpe for this window is 2.432325)",
+      "re-run cost sensitivity to >= 2x base costs and report the gross/net decomposition; if the edge dies at 1x, kill the strategy",
+      "report per-sub-window (half-year / vol-regime) performance; a strategy profitable in < 2/3 of sub-windows is regime luck",
+      "stop reusing the same bars for selection across rounds without counting each round in the hypothesis budget; hold out a truly untouched final window"
+    ],
+    "provenance": {
+      "round_id": "w6-4h-lgbm-adausdt-pooled",
+      "source": "harness",
+      "created_at": "2026-12-24T09:36:50.460879Z",
+      "record_sha256": "3c4a77032a7cca61a0623da4a8a26b62a988de11789c7a646341c328706bd003",
+      "code_version": "0.2.1",
+      "schema_version": "yuka.credal.round-record/1",
+      "record_path": "/home/da/桌面/iflow/yukaCTA/reports/wave6/ml/rounds/records/w6-4h-lgbm-adausdt-pooled.json",
+      "slice_type": "pooled"
+    },
+    "lcb": {
+      "n_returns": 2880,
+      "n_clusters": 25,
+      "months": [
+        "2022-08",
+        "2022-09",
+        "2022-10",
+        "2022-12",
+        "2023-01",
+        "2023-02",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "point_mean_return_per_bar": -0.00047557120223661666,
+      "point_sharpe": -1.0171276158753129,
+      "bootstrap_mean_return_per_bar": -0.0004644633205316468,
+      "bootstrap_mean_sharpe": -1.0166917271557543,
+      "lcb_mean_return_per_bar": -0.0010379921873877932,
+      "ucb_mean_return_per_bar": 0.00011515995386143588,
+      "lcb_sharpe": -2.2715321025462236,
+      "ucb_sharpe": 0.2349541105275419,
+      "p_mean_sharpe_le_zero": 0.904,
+      "underpowered": false,
+      "min_clusters": 6,
+      "n_iter": 2000,
+      "seed": 20261224,
+      "periods_per_year": 2190.0,
+      "method": "monthly-cluster bootstrap (calendar months, resampled with replacement)"
+    }
+  },
+  {
+    "verdict": "reject",
+    "credal_sharpe_lower": -5.084085,
+    "credal_sharpe_upper": 2.331128,
+    "credal_sharpe_lower_name": "S_worst",
+    "credal_sharpe_lower_description": "worst-case annualised Sharpe consistent with the evidence (point estimate minus expected selection bias minus one-sided 95% sampling error)",
+    "point_sharpe": -0.659387,
+    "effective_hypotheses": 1875,
+    "effective_hypotheses_basis": "declared n_trials=1875",
+    "adjusted_p_value": 1.0,
+    "deflated_sharpe_probability": 1.4e-05,
+    "minimum_detectable_sharpe": 2.442763,
+    "cost_break_even_multiple": null,
+    "stability_fraction_profitable": 0.375,
+    "oos_bars": 2880,
+    "evidence_gaps": [],
+    "checks": [
+      {
+        "name": "deflated_sharpe",
+        "title": "Multiple-testing deflation of the reported Sharpe",
+        "statistic": {
+          "effective_hypotheses": 1875,
+          "effective_hypotheses_basis": "declared n_trials=1875",
+          "deflated_sharpe_probability": 1.4e-05,
+          "adjusted_p_value": 1.0,
+          "expected_max_noise_sharpe_annual": 2.990515
+        },
+        "null_hypothesis": "H0: the reported edge is what pure noise, selected as the best of N_eff trials, would produce (best-of-N noise)",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: the reported Sharpe exceeds the expected maximum of N_eff noise trials by enough that selection bias alone is unlikely to explain it",
+        "does_not_prove": "it does not prove the edge is causal, will persist, or is free of data snooping beyond the counted trials; N_eff is only as honest as the declared trial counts"
+      },
+      {
+        "name": "credal_sharpe_bounds",
+        "title": "Credal bounds on the true Sharpe",
+        "statistic": {
+          "point_sharpe": -0.659387,
+          "credal_sharpe_lower": -5.084085,
+          "credal_sharpe_upper": 2.331128,
+          "credal_sharpe_lower_name": "S_worst",
+          "se_annual": 0.871922,
+          "selection_bias_sharpe_annual": 2.990515,
+          "oos_bars": 2880
+        },
+        "null_hypothesis": "H0: 0 lies in the credal set of true Sharpes consistent with the evidence (equivalently S_worst <= 0)",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: every distribution of true Sharpe consistent with the observed moments, sample size and selection bias still implies a positive worst case (S_worst > 0)",
+        "does_not_prove": "it does not bound model risk, execution drift, or any bias absent from the record (e.g. unreported trials widen the set further)"
+      },
+      {
+        "name": "credal_win_rate",
+        "title": "Credal (imprecise-prior) bounds on the win rate",
+        "statistic": {
+          "win_rate_available": true,
+          "wins": 1429,
+          "observations": 2880,
+          "win_rate_point": 0.496181,
+          "win_rate_credal_lower": 0.477932,
+          "win_rate_credal_upper": 0.514437,
+          "credal_level": 0.95,
+          "prior_set": [
+            {
+              "prior_alpha": 0.5,
+              "prior_beta": 0.5,
+              "posterior_lower": 0.477932,
+              "posterior_upper": 0.514437,
+              "vacuity": 0.000694
+            },
+            {
+              "prior_alpha": 1.0,
+              "prior_beta": 1.0,
+              "posterior_lower": 0.477936,
+              "posterior_upper": 0.514435,
+              "vacuity": 0.000694
+            },
+            {
+              "prior_alpha": 2.0,
+              "prior_beta": 2.0,
+              "posterior_lower": 0.477945,
+              "posterior_upper": 0.514432,
+              "vacuity": 0.000693
+            }
+          ],
+          "win_rate_vacuity_min": 0.000693,
+          "win_rate_vacuity_max": 0.000694,
+          "sign_robust_at_50pct": false
+        },
+        "null_hypothesis": "H0: the win rate is <= 0.5 for every Beta prior in the ambiguity set (the edge's sign is an artefact of a few large wins)",
+        "verdict": "warn",
+        "advisory": true,
+        "proves": "if it passes: even under the most diffuse prior in the set the win rate is above 50%, so the sign of the edge survives prior imprecision",
+        "does_not_prove": "it says nothing about the *size* of the edge (that is S_worst) and nothing about why the wins occur; a high win rate can coexist with a Sharpe that collapses to zero after costs"
+      },
+      {
+        "name": "sample_size_adequacy",
+        "title": "OOS sample size vs claimed Sharpe",
+        "statistic": {
+          "oos_bars": 2880,
+          "minimum_detectable_sharpe": 2.442763,
+          "t_statistic_sharpe_vs_zero": -0.756245,
+          "oos_bars_needed_for_80pct_power": null
+        },
+        "null_hypothesis": "H0: with this OOS length the claimed Sharpe is statistically indistinguishable from 0 at 5% significance / 80% power",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: the OOS window is long enough for the claimed Sharpe to be distinguishable from zero at the stated confidence and power",
+        "does_not_prove": "it says nothing about whether the Sharpe is genuine (that is the deflation/credal checks) — only that the sample could reveal it"
+      },
+      {
+        "name": "purged_embargo_integrity",
+        "title": "Purge/embargo integrity of the IS/OOS split",
+        "statistic": {
+          "is_start": "2021-12-22T00:00:00+00:00",
+          "is_end": "2022-06-20T00:00:00+00:00",
+          "oos_start": "2022-08-05T08:00:00+00:00",
+          "oos_end": "2025-12-19T08:00:00+00:00",
+          "purge_horizon_bars": 49,
+          "embargo_horizon_bars": 49,
+          "required_gap_bars": 98,
+          "observed_gap_bars": 278.0,
+          "purge_applied_declared": true,
+          "derived_oos_bars": 7392.0,
+          "declared_oos_bars": 2880,
+          "bar_count_drift_fraction": 1.566667
+        },
+        "null_hypothesis": "H0: the IS and OOS windows overlap within the declared purge + embargo horizon (labels near the boundary leak into the test window)",
+        "verdict": "warn",
+        "advisory": false,
+        "proves": "if it passes: the actual timestamps leave at least purge+embargo bars between the end of IS and the start of OOS — no boundary label leakage at the declared horizons",
+        "does_not_prove": "it does not prove the horizon itself is long enough for the label length (that is the caller's modelling choice), nor that features, not just labels, avoid the boundary"
+      },
+      {
+        "name": "cost_sensitivity",
+        "title": "Gross/net collapse and cost robustness",
+        "statistic": {
+          "cost_multiples_tested": [
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            3.0
+          ],
+          "break_even_cost_multiple": null,
+          "break_even_display": "does not break even within tested multiples",
+          "net_sharpe_at_base_cost": -0.659387,
+          "gross_to_net_sharpe_drop_fraction": 0.074257
+        },
+        "null_hypothesis": "H0: the net edge is zero or negative at a modest multiple of the declared base costs (the gross-to-net gap is the whole story)",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: the reported net Sharpe survives at least 2x the declared base costs and the gross->net drop is under 50%",
+        "does_not_prove": "it cannot prove the declared costs are realistic (fee schedule, slippage and impact modelling belong to the producer of the record)"
+      },
+      {
+        "name": "stability",
+        "title": "Profitability across sub-windows",
+        "statistic": {
+          "mode": "declared_subwindows",
+          "n_subwindows": 8,
+          "fraction_profitable": 0.375,
+          "subwindow_values": [
+            0.032657,
+            -0.224045,
+            0.205242,
+            -0.382012,
+            -0.111264,
+            -0.285197,
+            0.008143,
+            -0.315508
+          ]
+        },
+        "null_hypothesis": "H0: the strategy is profitable only in a minority of sub-windows (profits are regime luck, not an edge)",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: the strategy is profitable in at least 2/3 of its sub-windows, so the result is not one lucky regime",
+        "does_not_prove": "sub-windows are still drawn from the same sample; a strategy can be stable and still overfit to the whole period"
+      },
+      {
+        "name": "look_ahead_red_flags",
+        "title": "Look-ahead red flags in the signal layer",
+        "statistic": {
+          "signal_lag_bars": 0,
+          "execution_price": "next_open",
+          "turnover_per_bar": 0.02547,
+          "signal_change_rate_per_bar": 0.020118,
+          "problems": [
+            "signal_lag_bars=0: only defensible with next_open execution; verify fills manually"
+          ]
+        },
+        "null_hypothesis": "H0: the observed turnover/behaviour is inconsistent with the declared signal lag and change rate (the signal layer peeks at the future)",
+        "verdict": "warn",
+        "advisory": false,
+        "proves": "if it passes: the declared lag, execution price and turnover are mutually consistent — no free lunch visible in the reported trading pattern",
+        "does_not_prove": "it cannot prove the absence of look-ahead inside feature construction; it only cross-checks the declared parameters against the observed trading statistics the record reports"
+      },
+      {
+        "name": "regime_transfer",
+        "title": "IS vs OOS regime distribution shift",
+        "statistic": {
+          "regimes": [
+            {
+              "regime": "all",
+              "vol_ratio_oos_over_is": 0.956302,
+              "mean_shift_z": 1.331764,
+              "is_bars": 1079,
+              "oos_bars": 3239
+            },
+            {
+              "regime": "trend_up",
+              "vol_ratio_oos_over_is": 1.119466,
+              "mean_shift_z": 0.35333,
+              "is_bars": 515,
+              "oos_bars": 1595
+            },
+            {
+              "regime": "trend_down",
+              "vol_ratio_oos_over_is": 0.830756,
+              "mean_shift_z": 1.397631,
+              "is_bars": 560,
+              "oos_bars": 1638
+            }
+          ]
+        },
+        "null_hypothesis": "H0: the OOS regime statistics are shifted beyond tolerance relative to IS (volatility ratio outside [0.6, 1.67], or mean shift z > 2.5)",
+        "verdict": "pass",
+        "advisory": false,
+        "proves": "if it passes: the in-sample and out-of-sample regime statistics agree within tolerance, so the IS fit is not obviously regime-specific",
+        "does_not_prove": "with few bars per regime the mean-shift z has low power; the check is mainly sensitive to volatility/shape shifts, and cannot rule out unseen future regimes (crypto regimes differ from the original Chinese-futures sample — that transfer risk is NOT covered here)"
+      },
+      {
+        "name": "feature_drift",
+        "title": "Feature-level OOD drift (PSI / KS)",
+        "statistic": {
+          "feature_drift_available": false
+        },
+        "null_hypothesis": "H0: OOS feature distributions are not shifted relative to the train fold",
+        "verdict": "insufficient",
+        "advisory": true,
+        "proves": "nothing — the record has no feature_drift block",
+        "does_not_prove": "it cannot certify that features are in-distribution on OOS"
+      },
+      {
+        "name": "data_snooping_reuse",
+        "title": "Data snooping / reuse across rounds",
+        "statistic": {
+          "same_bars_reused_across_rounds": true,
+          "n_rounds_on_same_data": 5,
+          "selection_used_oos": false,
+          "effective_hypotheses": 1875
+        },
+        "null_hypothesis": "H0: the same bars were reused for selection across rounds without the reuse being counted in the hypothesis budget (the OOS window has quietly become part of the training set)",
+        "verdict": "warn",
+        "advisory": false,
+        "proves": "if it passes: the record declares no cross-round reuse of the same bars and no selection on the OOS window",
+        "does_not_prove": "it audits only what the record declares; undeclared reuse cannot be detected from a JSON record — pair it with the effective-hypotheses deflation, which at least prices the declared search"
+      },
+      {
+        "name": "hyperparameter_load",
+        "title": "Feature/threshold selection load vs OOS size",
+        "statistic": {
+          "n_features_selected": 0,
+          "n_thresholds_tuned": 0,
+          "oos_bars": 2880,
+          "oos_bars_per_tuned_parameter": 2880.0
+        },
+        "null_hypothesis": "H0: the number of hand-selected features and thresholds is too large relative to the OOS sample for the reported fit to be distinguishable from selection noise",
+        "verdict": "pass",
+        "advisory": false,
+        "proves": "if it passes: the OOS window carries at least ~100 bars per feature/threshold knob that was selected, so per-knob selection noise is small",
+        "does_not_prove": "it is a crude load ratio, not a formal degrees-of-freedom correction; correlated features make the real load smaller, hand-tuning on IS makes the effective load larger"
+      }
+    ],
+    "blocking_reasons": [
+      "deflated_sharpe: check failed — H0: the reported edge is what pure noise, selected as the best of N_eff trials, would produce (best-of-N noise)",
+      "credal_sharpe_bounds: check failed — H0: 0 lies in the credal set of true Sharpes consistent with the evidence (equivalently S_worst <= 0)",
+      "sample_size_adequacy: check failed — H0: with this OOS length the claimed Sharpe is statistically indistinguishable from 0 at 5% significance / 80% power",
+      "cost_sensitivity: check failed — H0: the net edge is zero or negative at a modest multiple of the declared base costs (the gross-to-net gap is the whole story)",
+      "stability: check failed — H0: the strategy is profitable only in a minority of sub-windows (profits are regime luck, not an edge)"
+    ],
+    "required_next_actions": [
+      "re-run the round with the declared purge+embargo gap actually present between IS end and OOS start (check timestamps, not flags)",
+      "audit the signal layer: declare signal_lag_bars and signal_change_rate_per_bar, execute at next_open, and explain any turnover above 1.0 per bar",
+      "report every trial (expressions, thresholds, rounds) and re-estimate the Sharpe with multiple-testing deflation, or pre-register the strategy before touching new data",
+      "the claimed OOS Sharpe is not positive, so no window length makes it detectable — fix the strategy before asking for more data (the minimum detectable Sharpe for this window is 2.442763)",
+      "re-run cost sensitivity to >= 2x base costs and report the gross/net decomposition; if the edge dies at 1x, kill the strategy",
+      "report per-sub-window (half-year / vol-regime) performance; a strategy profitable in < 2/3 of sub-windows is regime luck",
+      "stop reusing the same bars for selection across rounds without counting each round in the hypothesis budget; hold out a truly untouched final window"
+    ],
+    "provenance": {
+      "round_id": "w6-4h-lgbm-linkusdt-pooled",
+      "source": "harness",
+      "created_at": "2026-12-24T09:36:59.714788Z",
+      "record_sha256": "80ad0845e1a94b4c7ea0ae95d61ca7700c350c6a3d88e723725ec05ebc4d3858",
+      "code_version": "0.2.1",
+      "schema_version": "yuka.credal.round-record/1",
+      "record_path": "/home/da/桌面/iflow/yukaCTA/reports/wave6/ml/rounds/records/w6-4h-lgbm-linkusdt-pooled.json",
+      "slice_type": "pooled"
+    },
+    "lcb": {
+      "n_returns": 2880,
+      "n_clusters": 25,
+      "months": [
+        "2022-08",
+        "2022-09",
+        "2022-10",
+        "2022-12",
+        "2023-01",
+        "2023-02",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "point_mean_return_per_bar": -0.0002747566728547211,
+      "point_sharpe": -0.6593866704787583,
+      "bootstrap_mean_return_per_bar": -0.00026990489403466787,
+      "bootstrap_mean_sharpe": -0.6448006377494769,
+      "lcb_mean_return_per_bar": -0.0007055468442626021,
+      "ucb_mean_return_per_bar": 0.0001882802212170922,
+      "lcb_sharpe": -1.6771337613995587,
+      "ucb_sharpe": 0.440447563404859,
+      "p_mean_sharpe_le_zero": 0.835,
+      "underpowered": false,
+      "min_clusters": 6,
+      "n_iter": 2000,
+      "seed": 20261224,
+      "periods_per_year": 2190.0,
+      "method": "monthly-cluster bootstrap (calendar months, resampled with replacement)"
+    }
+  },
+  {
+    "verdict": "reject",
+    "credal_sharpe_lower": -5.483383,
+    "credal_sharpe_upper": 1.798645,
+    "credal_sharpe_lower_name": "S_worst",
+    "credal_sharpe_lower_description": "worst-case annualised Sharpe consistent with the evidence (point estimate minus expected selection bias minus one-sided 95% sampling error)",
+    "point_sharpe": -1.138396,
+    "effective_hypotheses": 1885,
+    "effective_hypotheses_basis": "declared n_trials=1885",
+    "adjusted_p_value": 1.0,
+    "deflated_sharpe_probability": 1e-06,
+    "minimum_detectable_sharpe": 2.398073,
+    "cost_break_even_multiple": null,
+    "stability_fraction_profitable": 0.375,
+    "oos_bars": 2880,
+    "evidence_gaps": [],
+    "checks": [
+      {
+        "name": "deflated_sharpe",
+        "title": "Multiple-testing deflation of the reported Sharpe",
+        "statistic": {
+          "effective_hypotheses": 1885,
+          "effective_hypotheses_basis": "declared n_trials=1885",
+          "deflated_sharpe_probability": 1e-06,
+          "adjusted_p_value": 1.0,
+          "expected_max_noise_sharpe_annual": 2.937041
+        },
+        "null_hypothesis": "H0: the reported edge is what pure noise, selected as the best of N_eff trials, would produce (best-of-N noise)",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: the reported Sharpe exceeds the expected maximum of N_eff noise trials by enough that selection bias alone is unlikely to explain it",
+        "does_not_prove": "it does not prove the edge is causal, will persist, or is free of data snooping beyond the counted trials; N_eff is only as honest as the declared trial counts"
+      },
+      {
+        "name": "credal_sharpe_bounds",
+        "title": "Credal bounds on the true Sharpe",
+        "statistic": {
+          "point_sharpe": -1.138396,
+          "credal_sharpe_lower": -5.483383,
+          "credal_sharpe_upper": 1.798645,
+          "credal_sharpe_lower_name": "S_worst",
+          "se_annual": 0.85597,
+          "selection_bias_sharpe_annual": 2.937041,
+          "oos_bars": 2880
+        },
+        "null_hypothesis": "H0: 0 lies in the credal set of true Sharpes consistent with the evidence (equivalently S_worst <= 0)",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: every distribution of true Sharpe consistent with the observed moments, sample size and selection bias still implies a positive worst case (S_worst > 0)",
+        "does_not_prove": "it does not bound model risk, execution drift, or any bias absent from the record (e.g. unreported trials widen the set further)"
+      },
+      {
+        "name": "credal_win_rate",
+        "title": "Credal (imprecise-prior) bounds on the win rate",
+        "statistic": {
+          "win_rate_available": true,
+          "wins": 1399,
+          "observations": 2880,
+          "win_rate_point": 0.485764,
+          "win_rate_credal_lower": 0.467532,
+          "win_rate_credal_upper": 0.504029,
+          "credal_level": 0.95,
+          "prior_set": [
+            {
+              "prior_alpha": 0.5,
+              "prior_beta": 0.5,
+              "posterior_lower": 0.467532,
+              "posterior_upper": 0.504024,
+              "vacuity": 0.000694
+            },
+            {
+              "prior_alpha": 1.0,
+              "prior_beta": 1.0,
+              "posterior_lower": 0.46754,
+              "posterior_upper": 0.504026,
+              "vacuity": 0.000694
+            },
+            {
+              "prior_alpha": 2.0,
+              "prior_beta": 2.0,
+              "posterior_lower": 0.467557,
+              "posterior_upper": 0.504029,
+              "vacuity": 0.000693
+            }
+          ],
+          "win_rate_vacuity_min": 0.000693,
+          "win_rate_vacuity_max": 0.000694,
+          "sign_robust_at_50pct": false
+        },
+        "null_hypothesis": "H0: the win rate is <= 0.5 for every Beta prior in the ambiguity set (the edge's sign is an artefact of a few large wins)",
+        "verdict": "warn",
+        "advisory": true,
+        "proves": "if it passes: even under the most diffuse prior in the set the win rate is above 50%, so the sign of the edge survives prior imprecision",
+        "does_not_prove": "it says nothing about the *size* of the edge (that is S_worst) and nothing about why the wins occur; a high win rate can coexist with a Sharpe that collapses to zero after costs"
+      },
+      {
+        "name": "sample_size_adequacy",
+        "title": "OOS sample size vs claimed Sharpe",
+        "statistic": {
+          "oos_bars": 2880,
+          "minimum_detectable_sharpe": 2.398073,
+          "t_statistic_sharpe_vs_zero": -1.329949,
+          "oos_bars_needed_for_80pct_power": null
+        },
+        "null_hypothesis": "H0: with this OOS length the claimed Sharpe is statistically indistinguishable from 0 at 5% significance / 80% power",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: the OOS window is long enough for the claimed Sharpe to be distinguishable from zero at the stated confidence and power",
+        "does_not_prove": "it says nothing about whether the Sharpe is genuine (that is the deflation/credal checks) — only that the sample could reveal it"
+      },
+      {
+        "name": "purged_embargo_integrity",
+        "title": "Purge/embargo integrity of the IS/OOS split",
+        "statistic": {
+          "is_start": "2021-12-22T00:00:00+00:00",
+          "is_end": "2022-06-20T00:00:00+00:00",
+          "oos_start": "2022-08-05T08:00:00+00:00",
+          "oos_end": "2025-12-19T08:00:00+00:00",
+          "purge_horizon_bars": 49,
+          "embargo_horizon_bars": 49,
+          "required_gap_bars": 98,
+          "observed_gap_bars": 278.0,
+          "purge_applied_declared": true,
+          "derived_oos_bars": 7392.0,
+          "declared_oos_bars": 2880,
+          "bar_count_drift_fraction": 1.566667
+        },
+        "null_hypothesis": "H0: the IS and OOS windows overlap within the declared purge + embargo horizon (labels near the boundary leak into the test window)",
+        "verdict": "warn",
+        "advisory": false,
+        "proves": "if it passes: the actual timestamps leave at least purge+embargo bars between the end of IS and the start of OOS — no boundary label leakage at the declared horizons",
+        "does_not_prove": "it does not prove the horizon itself is long enough for the label length (that is the caller's modelling choice), nor that features, not just labels, avoid the boundary"
+      },
+      {
+        "name": "cost_sensitivity",
+        "title": "Gross/net collapse and cost robustness",
+        "statistic": {
+          "cost_multiples_tested": [
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            3.0
+          ],
+          "break_even_cost_multiple": null,
+          "break_even_display": "does not break even within tested multiples",
+          "net_sharpe_at_base_cost": -1.138396,
+          "gross_to_net_sharpe_drop_fraction": 0.045753
+        },
+        "null_hypothesis": "H0: the net edge is zero or negative at a modest multiple of the declared base costs (the gross-to-net gap is the whole story)",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: the reported net Sharpe survives at least 2x the declared base costs and the gross->net drop is under 50%",
+        "does_not_prove": "it cannot prove the declared costs are realistic (fee schedule, slippage and impact modelling belong to the producer of the record)"
+      },
+      {
+        "name": "stability",
+        "title": "Profitability across sub-windows",
+        "statistic": {
+          "mode": "declared_subwindows",
+          "n_subwindows": 8,
+          "fraction_profitable": 0.375,
+          "subwindow_values": [
+            0.269856,
+            -0.651275,
+            0.338323,
+            -0.403883,
+            -0.185169,
+            -0.379648,
+            0.073573,
+            -0.406035
+          ]
+        },
+        "null_hypothesis": "H0: the strategy is profitable only in a minority of sub-windows (profits are regime luck, not an edge)",
+        "verdict": "fail",
+        "advisory": false,
+        "proves": "if it passes: the strategy is profitable in at least 2/3 of its sub-windows, so the result is not one lucky regime",
+        "does_not_prove": "sub-windows are still drawn from the same sample; a strategy can be stable and still overfit to the whole period"
+      },
+      {
+        "name": "look_ahead_red_flags",
+        "title": "Look-ahead red flags in the signal layer",
+        "statistic": {
+          "signal_lag_bars": 0,
+          "execution_price": "next_open",
+          "turnover_per_bar": 0.030337,
+          "signal_change_rate_per_bar": 0.02507,
+          "problems": [
+            "signal_lag_bars=0: only defensible with next_open execution; verify fills manually"
+          ]
+        },
+        "null_hypothesis": "H0: the observed turnover/behaviour is inconsistent with the declared signal lag and change rate (the signal layer peeks at the future)",
+        "verdict": "warn",
+        "advisory": false,
+        "proves": "if it passes: the declared lag, execution price and turnover are mutually consistent — no free lunch visible in the reported trading pattern",
+        "does_not_prove": "it cannot prove the absence of look-ahead inside feature construction; it only cross-checks the declared parameters against the observed trading statistics the record reports"
+      },
+      {
+        "name": "regime_transfer",
+        "title": "IS vs OOS regime distribution shift",
+        "statistic": {
+          "regimes": [
+            {
+              "regime": "all",
+              "vol_ratio_oos_over_is": 0.922739,
+              "mean_shift_z": 1.757406,
+              "is_bars": 1079,
+              "oos_bars": 3239
+            },
+            {
+              "regime": "trend_up",
+              "vol_ratio_oos_over_is": 0.94515,
+              "mean_shift_z": 0.620457,
+              "is_bars": 402,
+              "oos_bars": 1586
+            },
+            {
+              "regime": "trend_down",
+              "vol_ratio_oos_over_is": 0.941295,
+              "mean_shift_z": 0.538674,
+              "is_bars": 672,
+              "oos_bars": 1646
+            }
+          ]
+        },
+        "null_hypothesis": "H0: the OOS regime statistics are shifted beyond tolerance relative to IS (volatility ratio outside [0.6, 1.67], or mean shift z > 2.5)",
+        "verdict": "pass",
+        "advisory": false,
+        "proves": "if it passes: the in-sample and out-of-sample regime statistics agree within tolerance, so the IS fit is not obviously regime-specific",
+        "does_not_prove": "with few bars per regime the mean-shift z has low power; the check is mainly sensitive to volatility/shape shifts, and cannot rule out unseen future regimes (crypto regimes differ from the original Chinese-futures sample — that transfer risk is NOT covered here)"
+      },
+      {
+        "name": "feature_drift",
+        "title": "Feature-level OOD drift (PSI / KS)",
+        "statistic": {
+          "feature_drift_available": false
+        },
+        "null_hypothesis": "H0: OOS feature distributions are not shifted relative to the train fold",
+        "verdict": "insufficient",
+        "advisory": true,
+        "proves": "nothing — the record has no feature_drift block",
+        "does_not_prove": "it cannot certify that features are in-distribution on OOS"
+      },
+      {
+        "name": "data_snooping_reuse",
+        "title": "Data snooping / reuse across rounds",
+        "statistic": {
+          "same_bars_reused_across_rounds": true,
+          "n_rounds_on_same_data": 5,
+          "selection_used_oos": false,
+          "effective_hypotheses": 1885
+        },
+        "null_hypothesis": "H0: the same bars were reused for selection across rounds without the reuse being counted in the hypothesis budget (the OOS window has quietly become part of the training set)",
+        "verdict": "warn",
+        "advisory": false,
+        "proves": "if it passes: the record declares no cross-round reuse of the same bars and no selection on the OOS window",
+        "does_not_prove": "it audits only what the record declares; undeclared reuse cannot be detected from a JSON record — pair it with the effective-hypotheses deflation, which at least prices the declared search"
+      },
+      {
+        "name": "hyperparameter_load",
+        "title": "Feature/threshold selection load vs OOS size",
+        "statistic": {
+          "n_features_selected": 0,
+          "n_thresholds_tuned": 0,
+          "oos_bars": 2880,
+          "oos_bars_per_tuned_parameter": 2880.0
+        },
+        "null_hypothesis": "H0: the number of hand-selected features and thresholds is too large relative to the OOS sample for the reported fit to be distinguishable from selection noise",
+        "verdict": "pass",
+        "advisory": false,
+        "proves": "if it passes: the OOS window carries at least ~100 bars per feature/threshold knob that was selected, so per-knob selection noise is small",
+        "does_not_prove": "it is a crude load ratio, not a formal degrees-of-freedom correction; correlated features make the real load smaller, hand-tuning on IS makes the effective load larger"
+      }
+    ],
+    "blocking_reasons": [
+      "deflated_sharpe: check failed — H0: the reported edge is what pure noise, selected as the best of N_eff trials, would produce (best-of-N noise)",
+      "credal_sharpe_bounds: check failed — H0: 0 lies in the credal set of true Sharpes consistent with the evidence (equivalently S_worst <= 0)",
+      "sample_size_adequacy: check failed — H0: with this OOS length the claimed Sharpe is statistically indistinguishable from 0 at 5% significance / 80% power",
+      "cost_sensitivity: check failed — H0: the net edge is zero or negative at a modest multiple of the declared base costs (the gross-to-net gap is the whole story)",
+      "stability: check failed — H0: the strategy is profitable only in a minority of sub-windows (profits are regime luck, not an edge)"
+    ],
+    "required_next_actions": [
+      "re-run the round with the declared purge+embargo gap actually present between IS end and OOS start (check timestamps, not flags)",
+      "audit the signal layer: declare signal_lag_bars and signal_change_rate_per_bar, execute at next_open, and explain any turnover above 1.0 per bar",
+      "report every trial (expressions, thresholds, rounds) and re-estimate the Sharpe with multiple-testing deflation, or pre-register the strategy before touching new data",
+      "the claimed OOS Sharpe is not positive, so no window length makes it detectable — fix the strategy before asking for more data (the minimum detectable Sharpe for this window is 2.398073)",
+      "re-run cost sensitivity to >= 2x base costs and report the gross/net decomposition; if the edge dies at 1x, kill the strategy",
+      "report per-sub-window (half-year / vol-regime) performance; a strategy profitable in < 2/3 of sub-windows is regime luck",
+      "stop reusing the same bars for selection across rounds without counting each round in the hypothesis budget; hold out a truly untouched final window"
+    ],
+    "provenance": {
+      "round_id": "w6-4h-lgbm-avaxusdt-pooled",
+      "source": "harness",
+      "created_at": "2026-12-24T09:37:12.097693Z",
+      "record_sha256": "72bb4c4b2f0b2ca5c83c821713cc214afd72ad31e3f253c890649c6748cb71f3",
+      "code_version": "0.2.1",
+      "schema_version": "yuka.credal.round-record/1",
+      "record_path": "/home/da/桌面/iflow/yukaCTA/reports/wave6/ml/rounds/records/w6-4h-lgbm-avaxusdt-pooled.json",
+      "slice_type": "pooled"
+    },
+    "lcb": {
+      "n_returns": 2880,
+      "n_clusters": 25,
+      "months": [
+        "2022-08",
+        "2022-09",
+        "2022-10",
+        "2022-12",
+        "2023-01",
+        "2023-02",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "point_mean_return_per_bar": -0.0005192188756855475,
+      "point_sharpe": -1.1383963238712769,
+      "bootstrap_mean_return_per_bar": -0.0005043841743372652,
+      "bootstrap_mean_sharpe": -1.0545653145639786,
+      "lcb_mean_return_per_bar": -0.001184005437923902,
+      "ucb_mean_return_per_bar": 0.00012975633840150443,
+      "lcb_sharpe": -2.3039493434073646,
+      "ucb_sharpe": 0.32573521836949215,
+      "p_mean_sharpe_le_zero": 0.9005,
+      "underpowered": false,
+      "min_clusters": 6,
+      "n_iter": 2000,
+      "seed": 20261224,
+      "periods_per_year": 2190.0,
+      "method": "monthly-cluster bootstrap (calendar months, resampled with replacement)"
+    }
+  }
+]

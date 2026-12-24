@@ -4,6 +4,15 @@ data/
 *.csv
 !reports/wave3/matrix/stage_table*.csv
 !reports/wave4/matrix/stage_table*.csv
+!reports/wave5/matrix/*/stage_table.csv
+!reports/wave5/matrix/*/pooled_summary.csv
+!reports/wave5b/matrix/*/stage_table.csv
+!reports/wave5b/matrix/*/pooled_summary.csv
+!reports/wave6/priority/stage_table.csv
+!reports/wave6/priority/pooled_summary.csv
+!reports/wave6/priority/selection_table.csv
+!reports/wave6/ml/stage_table.csv
+!reports/wave6/ml/pooled_summary.csv
 *.zip
 qlib_workflow/records/
 qlib_workflow/home/

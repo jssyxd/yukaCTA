@@ -1,0 +1,30 @@
+{
+  "timeframe": "4h",
+  "n_trials_prior": 457,
+  "n_folds": 9,
+  "n_slices": 252,
+  "n_ok": 250,
+  "n_reconciled": 250,
+  "n_errors": 2,
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "BNBUSDT",
+    "SOLUSDT"
+  ],
+  "strategies": [
+    "bitcoin-momentum-strategy-zenandtheartoftrading",
+    "btc-4h-volume-breakout-momentum-atr-trail",
+    "btc-mean-reversion-rsi-bollinger",
+    "market-regime-transition-map-strategy",
+    "smart-trend-candles-strategy",
+    "stair-reversal-ladder-strategy"
+  ],
+  "folds_source": "/home/da/桌面/iflow/yukaCTA/reports/wave5/folds_4h.json",
+  "lcb": {
+    "method": "monthly-cluster bootstrap",
+    "iterations": 2000,
+    "seed": 20261224
+  },
+  "holdout_excluded": true
+}

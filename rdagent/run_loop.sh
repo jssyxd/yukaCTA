@@ -99,7 +99,11 @@ cd "$WORK_DIR"
 if ! command -v conda >/dev/null 2>&1; then
   export PATH="$REPO_ROOT/rdagent/env/conda-shim:$PATH"
 fi
-"$PY" -m yuka_rdagent.loop "${ARGS[@]}" 2>&1 | tee "$RUN_DIR/driver.log"
+# RD-Agent logs its litellm settings object, which includes the API key, so the
+# driver log is redacted before it is written.
+"$PY" -m yuka_rdagent.loop "${ARGS[@]}" 2>&1 \
+  | perl -pe 's/(?<![A-Za-z0-9])(sk-[A-Za-z0-9_-]{4})[A-Za-z0-9_-]+/$1***REDACTED***/g' \
+  | tee "$RUN_DIR/driver.log"
 
 echo
 echo "== records"

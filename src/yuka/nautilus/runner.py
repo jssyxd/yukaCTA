@@ -161,6 +161,21 @@ def empty_metrics() -> dict:
     }
 
 
+def _count_order_fills(fills: pd.DataFrame) -> int:
+    """Count distinct orders; partial fills of one order share a client id.
+
+    Empty ids are counted as individual fills, never silently dropped.
+    """
+    if fills is None or len(fills) == 0:
+        return 0
+    if "client_order_id" not in fills.columns:
+        return int(len(fills))
+    ids = fills["client_order_id"].astype(str)
+    empty = int((ids.str.len() == 0).sum())
+    nonempty = ids[ids.str.len() > 0]
+    return int(nonempty.nunique()) + empty
+
+
 def _nautilus_series(
     frame: pd.DataFrame,
     target: pd.Series,
@@ -198,7 +213,11 @@ def _nautilus_series(
     fill_count = 0
     fill_turnover_sum = 0.0
     if len(fills) > 0:
-        fill_count = len(fills)
+        # Nautilus may split one market order into multiple partial fills at
+        # the same timestamp; the independent share ledger records one fill
+        # per order.  Count distinct client order ids so n_trades reconciles
+        # without hiding turnover (all partial fill notionals are still summed).
+        fill_count = _count_order_fills(fills)
         close_to_pos = {int(ms): i for i, ms in enumerate(close_ms)}
         equity_by_pos = equity_usdt.to_numpy(dtype="float64")
         for row in fills.itertuples(index=False):

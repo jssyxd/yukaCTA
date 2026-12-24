@@ -1,0 +1,82 @@
+{
+  "schema": "yuka.wave5.microstructure-sample/1",
+  "source": "https://api.cryptohftdata.com/v1/download?file=bybit/2025-09-01/00/<SYM>_trades.parquet and <SYM>_orderbook.parquet",
+  "sample_hour_utc": "2025-09-01T00:00:00Z to 2025-09-01T01:00:00Z",
+  "note": "Pre-holdout sample only. Bybit orderbook file contains incremental level updates (no snapshot); replayed from an empty book. Spread/top-of-book are robust after warmup; depth within bps is an approximate lower bound because levels untouched during the hour may be absent. Costs remain the configured 5.5 bps fee + 2.0 bps slippage baseline.",
+  "symbols": {
+    "BTCUSDT": {
+      "trades": {
+        "rows": 98698,
+        "notional_usdt_sum": 594929216.2439001,
+        "base_volume_sum": 5513.148999999999,
+        "price_first": 108200.0,
+        "price_last": 108170.0,
+        "trade_qty_median": 0.003,
+        "trade_qty_p90": 0.11,
+        "trade_qty_p99": 0.85,
+        "trade_notional_median_usdt": 323.7072,
+        "trade_notional_p90_usdt": 11868.568800000001,
+        "interarrival_ms_median": 0.0,
+        "interarrival_ms_p99": 732.0399999999936,
+        "maker_sell_fraction": 0.5019655920079434
+      },
+      "orderbook": {
+        "rows": 5972138,
+        "cancel_or_zero_updates": 1351059,
+        "cancel_fraction": 0.22622702288527158,
+        "sample_snapshots": 11,
+        "spread_bps_median": 0.00926630765821121,
+        "spread_bps_p90": 0.009283210801876215,
+        "spread_bps_max": 0.009283805469537353,
+        "best_bid_min": 107714.4,
+        "best_bid_max": 108275.9,
+        "levels_median": 495.0,
+        "top10_bid_usdt_median": 460184.2607,
+        "top10_ask_usdt_median": 854062.5264000001,
+        "bid_depth_5bps_usdt_median": 21267681.688100006,
+        "ask_depth_5bps_usdt_median": 18445059.584000003,
+        "bid_depth_10bps_usdt_median": 32577537.2019,
+        "ask_depth_10bps_usdt_median": 32485757.665999997,
+        "bid_depth_25bps_usdt_median": 32577537.2019,
+        "ask_depth_25bps_usdt_median": 32485757.665999997
+      }
+    },
+    "XRPUSDT": {
+      "trades": {
+        "rows": 82657,
+        "notional_usdt_sum": 118497601.8326,
+        "base_volume_sum": 43017650.0,
+        "price_first": 2.7747,
+        "price_last": 2.7613,
+        "trade_qty_median": 9.0,
+        "trade_qty_p90": 1600.0,
+        "trade_qty_p99": 6712.760000000009,
+        "trade_notional_median_usdt": 24.632099999999998,
+        "trade_notional_p90_usdt": 4394.72,
+        "interarrival_ms_median": 0.0,
+        "interarrival_ms_p99": 912.0,
+        "maker_sell_fraction": 0.5190969911804203
+      },
+      "orderbook": {
+        "rows": 5442902,
+        "cancel_or_zero_updates": 57705,
+        "cancel_fraction": 0.010601881128853689,
+        "sample_snapshots": 11,
+        "spread_bps_median": 0.3623254044448883,
+        "spread_bps_p90": 0.36443812751766996,
+        "spread_bps_max": 0.3651967497496979,
+        "best_bid_min": 2.7382,
+        "best_bid_max": 2.7629,
+        "levels_median": 500.0,
+        "top10_bid_usdt_median": 793868.3439,
+        "top10_ask_usdt_median": 859523.6824,
+        "bid_depth_5bps_usdt_median": 1309777.3766,
+        "ask_depth_5bps_usdt_median": 1416510.2678,
+        "bid_depth_10bps_usdt_median": 2954762.5862,
+        "ask_depth_10bps_usdt_median": 3220949.2149,
+        "bid_depth_25bps_usdt_median": 8967387.875000002,
+        "ask_depth_25bps_usdt_median": 8792037.968899999
+      }
+    }
+  }
+}

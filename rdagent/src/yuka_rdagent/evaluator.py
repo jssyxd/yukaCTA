@@ -178,13 +178,20 @@ def evaluate_factor_series(
     ic_oos = information_coefficient(factor.iloc[oos_start:], oos_bars)
 
     m_net = oos_res["metrics"]
-    m_gross = full_res["metrics_gross"]
+    m_gross = oos_res["metrics_gross"]
 
     metrics = pd.Series(dtype="float64", name="0")
     # --- names RD-Agent's feedback summarizer hard-codes -------------------
     metrics["IC"] = ic_is["ic"]
     metrics["1day.excess_return_with_cost.annualized_return"] = float(m_net["cagr"])
     metrics["1day.excess_return_with_cost.max_drawdown"] = float(m_net["max_drawdown"])
+    # RD-Agent's *prompt* templates (scenarios.qlib.prompts:hypothesis_and_feedback,
+    # last_hypothesis_and_feedback, sota_hypothesis_and_feedback) index the result
+    # with the **without_cost** names, so a round-2+ hypothesis generation raises
+    # jinja UndefinedError when they are missing.  Gross == without cost here.
+    m_gross_oos = oos_res["metrics_gross"]
+    metrics["1day.excess_return_without_cost.annualized_return"] = float(m_gross_oos["cagr"])
+    metrics["1day.excess_return_without_cost.max_drawdown"] = float(m_gross_oos["max_drawdown"])
     # --- explicit 1h aliases + the rest of the picture ----------------------
     metrics["1h.net.annualized_return"] = float(m_net["cagr"])
     metrics["1h.net.sharpe"] = float(m_net["sharpe"])
@@ -196,8 +203,8 @@ def evaluate_factor_series(
     metrics["1h.gross.sharpe"] = float(m_gross["sharpe"])
     metrics["1h.gross.annualized_return"] = float(m_gross["cagr"])
     metrics["1h.gross.max_drawdown"] = float(m_gross["max_drawdown"])
-    metrics["1h.turnover_per_bar"] = float(full_res["metrics"]["avg_turnover"])
-    metrics["1h.n_trades"] = float(full_res["n_trades"])
+    metrics["1h.turnover_per_bar"] = float(oos_res["metrics"]["avg_turnover"])
+    metrics["1h.n_trades"] = float(oos_res["n_trades"])
     metrics["IC_rank"] = ic_is["rank_ic"]
     metrics["IC_ir"] = ic_is["ic_ir"]
     metrics["IC_oos"] = ic_oos["ic"]
@@ -232,12 +239,15 @@ def evaluate_factor_series(
             "oos_skew": float(pd.Series(oos_returns).skew()),
             "oos_kurtosis_excess": float(pd.Series(oos_returns).kurt()),
             "wins_oos": int((pd.Series(oos_returns) > 0).sum()),
-            "turnover_per_bar": float(full_res["metrics"]["avg_turnover"]),
+            "turnover_per_bar": float(oos_res["metrics"]["avg_turnover"]),
             "cost_sensitivity": [
                 {
                     "cost_multiple": m,
                     "net_sharpe": float(
-                        run_backtest(bars, signal, fee_bps=fee_bps * m, slippage_bps=slip_bps * m)["metrics"]["sharpe"]
+                        run_backtest(
+                            oos_bars, oos_sig,
+                            fee_bps=fee_bps * m, slippage_bps=slip_bps * m,
+                        )["metrics"]["sharpe"]
                     ),
                 }
                 for m in (0.5, 1.0, 1.5, 2.0, 3.0)

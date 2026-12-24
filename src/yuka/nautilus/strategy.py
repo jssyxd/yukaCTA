@@ -243,6 +243,7 @@ if NAUTILUS_IMPORT_ERROR is None:
                     "notional": qty * price,
                     "commission_usdt": commission,
                     "order_type": str(event.order_type),
+                    "client_order_id": str(getattr(event, "client_order_id", "")),
                 }
             )
 

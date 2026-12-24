@@ -28,7 +28,6 @@ import argparse
 import asyncio
 import json
 import os
-import shutil
 import sys
 from pathlib import Path
 from typing import Any
@@ -154,6 +153,13 @@ try:
     _BOOTSTRAP_CFG = load_config()
     prepare_environment(_BOOTSTRAP_CFG)
     from rdagent.app.qlib_rd_loop.factor import FactorRDLoop as _FactorRDLoopBase
+    from .bridge import install_feedback_patch
+
+    # RD-Agent's feedback summarizer raises `KeyError: 'Current Result'` for
+    # every result shape that is not a Series named "0" (None, a nameless
+    # Series, ...).  Install the shape-agnostic replacement before any round
+    # can reach the feedback step.
+    install_feedback_patch()
     _install_local_embedding_fallback()
 except Exception as exc:  # pragma: no cover - reported by main()
     _BOOTSTRAP_ERROR = exc
@@ -199,6 +205,7 @@ class YukaFactorRDLoop(_FactorRDLoopBase):  # type: ignore[misc,valid-type]
         )
         out = run_dir / f"iteration_{n:03d}.json"
         out.write_text(json.dumps(record, indent=1, default=str), encoding="utf-8")
+        write_round_code(run_dir, n, ctx.get("codes") or {})
         # the incumbent is the best OOS net Sharpe seen so far
         if record["improved_incumbent"]:
             state.data["incumbent"] = {
@@ -223,6 +230,35 @@ def prepare_data(cfg: dict[str, Any]) -> dict[str, Any]:
     return write_factor_data_folder(cfg)
 
 
+def seed_incumbent(cfg: dict[str, Any], run_dir: Path) -> dict[str, Any]:
+    """Make the ported yukaCTA model the round-0 incumbent.
+
+    RD-Agent only develops a baseline experiment when the new experiment has a
+    based experiment, so round 1 of a fresh run has no SOTA at all and its
+    ``improved_incumbent`` flag would be vacuously true.  Measuring the port
+    once up front gives every round -- including round 1 -- the incumbent the
+    README promises.
+    """
+    from .bridge import evaluate_ported_baseline
+    from .evaluator import finite_or_none
+
+    state = RunState(run_dir / "state.json")
+    if state.data.get("incumbent") is not None:
+        return state.data["incumbent"]
+    out = evaluate_ported_baseline(cfg)
+    metrics = {k: finite_or_none(v) for k, v in out["metrics"].items()}
+    incumbent = {"iteration": 0, "label": out["record"]["label"], "metrics": metrics}
+    state.data["incumbent"] = incumbent
+    state.data["baseline"] = incumbent
+    state.save()
+    print(
+        f"[yuka] incumbent seeded with the ported model: OOS net Sharpe "
+        f"{metrics.get('1h.net.sharpe')}",
+        flush=True,
+    )
+    return incumbent
+
+
 def run_loop(cfg: dict[str, Any], iterations: int) -> int:
     """Run RD-Agent's factor loop and write the iteration records."""
     if _BOOTSTRAP_ERROR is not None:
@@ -233,12 +269,12 @@ def run_loop(cfg: dict[str, Any], iterations: int) -> int:
     run_dir = Path(cfg["run_dir"])
     run_dir.mkdir(parents=True, exist_ok=True)
 
+    seed_incumbent(cfg, run_dir)
+
     YukaFactorRDLoop.cfg = cfg
     YukaFactorRDLoop.run_dir = run_dir
     loop = YukaFactorRDLoop(FACTOR_PROP_SETTING)
     asyncio.run(loop.run(loop_n=iterations))
-    # keep the factor code the coder wrote next to the records
-    copy_artifacts(run_dir, run_dir / "workspaces")
     return 0
 
 
@@ -262,16 +298,21 @@ def _next_ctx(run_dir: Path, state: RunState) -> dict[str, Any] | None:
     return None
 
 
-def copy_artifacts(run_dir: Path, dest: Path) -> None:
-    """Copy the RD-Agent workspaces (factor code, result.h5) next to the records."""
-    workspace = Path(os.environ.get("RD_AGENT_WORKSPACE_PATH", ""))
-    if not workspace.exists():
+def write_round_code(run_dir: Path, iteration: int, codes: dict[str, Any]) -> None:
+    """Save the factor code the CoSTEER coder actually ran, next to the record.
+
+    RD-Agent's own workspaces live in a shared, hash-named folder on the local
+    disk (`WORKSPACE_PATH`) and are reused across runs, so the per-round code is
+    taken from the evaluation context instead of from that folder.
+    """
+    if not codes:
         return
+    dest = run_dir / "workspaces" / f"iteration_{iteration:03d}"
     dest.mkdir(parents=True, exist_ok=True)
-    for path in workspace.rglob("factor.py"):
-        target = dest / path.relative_to(workspace)
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(path, target)
+    for name, code in codes.items():
+        if not isinstance(code, str):
+            continue
+        (dest / Path(str(name)).name).write_text(code, encoding="utf-8")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -280,9 +321,28 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--iterations", type=int, default=None, help="number of loop iterations")
     ap.add_argument("--run-dir", default=None, help="where to write iteration_<n>.json")
     ap.add_argument("--skip-data-prep", action="store_true", help="reuse the existing factor data folder")
+    ap.add_argument(
+        "--check-feedback",
+        action="store_true",
+        help="run the feedback-path self check and exit (no LLM call, no data)",
+    )
     args = ap.parse_args(argv)
 
+    if args.check_feedback:
+        if _BOOTSTRAP_ERROR is not None:
+            raise SystemExit(f"could not bootstrap RD-Agent: {_BOOTSTRAP_ERROR}")
+        from .bridge import check_feedback_path
+
+        report = check_feedback_path()
+        print(json.dumps(report, indent=1))
+        print("[yuka] feedback path OK", flush=True)
+        return 0
+
     cfg = load_config(args.config)
+    # the bridge resolves its own config lazily through load_config(), which
+    # only honours RDAGENT_SCENARIO_CONFIG -- without this a --config run
+    # would silently evaluate against the default scenario.
+    os.environ["RDAGENT_SCENARIO_CONFIG"] = cfg["config_path"]
     if args.run_dir:
         cfg["run_dir"] = args.run_dir
     if not cfg.get("run_dir"):

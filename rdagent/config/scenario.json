@@ -10,6 +10,7 @@
   "aux_dir": "/home/da/桌面/iflow/yukaCTA/data/_raw",
   "symbol": "BTCUSDT",
   "timeframe": "1h",
+  "holdout_start": "2025-12-20T00:00:00Z",
   "end": "2025-12-19T23:00:00Z",
   "train_start": "2022-01-01",
   "train_end": "2025-06-30",

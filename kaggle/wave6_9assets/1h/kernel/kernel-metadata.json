@@ -1,0 +1,17 @@
+{
+  "id": "opclown1/yukacta-wave6-9assets-1h-train",
+  "title": "yukacta-wave6-9assets-1h-train",
+  "code_file": "train.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "opclown1/yukacta-wave6-9assets-1h-trainval"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

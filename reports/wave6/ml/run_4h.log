@@ -1,0 +1,91 @@
+ERR yuka_lgbm__SOLUSDT__4h__ml_direct__fold_01: equity must stay positive (compounding account)
+ERR yuka_lgbm__SOLUSDT__4h__ml_direct__fold_03: equity must stay positive (compounding account)
+ERR yuka_lgbm__ADAUSDT__4h__ml_direct__fold_03: equity must stay positive (compounding account)
+ERR yuka_lgbm__LINKUSDT__4h__ml_direct__fold_03: equity must stay positive (compounding account)
+ERR yuka_lgbm__AVAXUSDT__4h__ml_direct__fold_03: equity must stay positive (compounding account)
+ok yuka_lgbm__BTCUSDT__4h__ml_direct__fold_00 sharpe=2.1868592329986885 trades=1 bars=360
+ok yuka_lgbm__BTCUSDT__4h__ml_direct__fold_01 sharpe=-2.9447430525133815 trades=3 bars=360
+ok yuka_lgbm__BTCUSDT__4h__ml_direct__fold_02 sharpe=3.036376750815226 trades=9 bars=360
+ok yuka_lgbm__BTCUSDT__4h__ml_direct__fold_03 sharpe=-3.6417175867721903 trades=3 bars=360
+ok yuka_lgbm__BTCUSDT__4h__ml_direct__fold_04 sharpe=-1.7959953875775665 trades=1 bars=360
+ok yuka_lgbm__BTCUSDT__4h__ml_direct__fold_05 sharpe=-1.9533995253463408 trades=5 bars=360
+ok yuka_lgbm__BTCUSDT__4h__ml_direct__fold_06 sharpe=-0.8524095508663818 trades=1 bars=360
+ok yuka_lgbm__BTCUSDT__4h__ml_direct__fold_07 sharpe=4.1166373098275875 trades=25 bars=360
+ok yuka_lgbm__BTCUSDT__4h__ml_direct__fold_08 sharpe=-3.1040891673361615 trades=2 bars=360
+OK pooled w6-4h-lgbm-btcusdt-pooled sharpe=-1.204683 verdict=reject lcb_sharpe=-2.4232494465365324 clusters=28 folds=9/9
+ok yuka_lgbm__ETHUSDT__4h__ml_direct__fold_00 sharpe=1.73491425534443 trades=1 bars=360
+ok yuka_lgbm__ETHUSDT__4h__ml_direct__fold_01 sharpe=-2.3108786196365005 trades=2 bars=360
+ok yuka_lgbm__ETHUSDT__4h__ml_direct__fold_02 sharpe=2.3920973775202476 trades=13 bars=360
+ok yuka_lgbm__ETHUSDT__4h__ml_direct__fold_03 sharpe=-3.672348086231929 trades=9 bars=360
+ok yuka_lgbm__ETHUSDT__4h__ml_direct__fold_04 sharpe=-2.7806121094774365 trades=1 bars=360
+ok yuka_lgbm__ETHUSDT__4h__ml_direct__fold_05 sharpe=-0.4408063871820315 trades=4 bars=360
+ok yuka_lgbm__ETHUSDT__4h__ml_direct__fold_06 sharpe=-2.6195416991331597 trades=1 bars=360
+ok yuka_lgbm__ETHUSDT__4h__ml_direct__fold_07 sharpe=4.714161364365488 trades=14 bars=360
+ok yuka_lgbm__ETHUSDT__4h__ml_direct__fold_08 sharpe=-2.275805407597617 trades=2 bars=360
+OK pooled w6-4h-lgbm-ethusdt-pooled sharpe=-0.802741 verdict=reject lcb_sharpe=-1.8647256399499483 clusters=28 folds=9/9
+ok yuka_lgbm__BNBUSDT__4h__ml_direct__fold_00 sharpe=1.3381999046142634 trades=1 bars=360
+ok yuka_lgbm__BNBUSDT__4h__ml_direct__fold_01 sharpe=-1.9740532441288658 trades=3 bars=360
+ok yuka_lgbm__BNBUSDT__4h__ml_direct__fold_02 sharpe=-2.6353580539249384 trades=5 bars=360
+ok yuka_lgbm__BNBUSDT__4h__ml_direct__fold_03 sharpe=1.5817850758928538 trades=31 bars=360
+ok yuka_lgbm__BNBUSDT__4h__ml_direct__fold_04 sharpe=0.8390746750699234 trades=1 bars=360
+ok yuka_lgbm__BNBUSDT__4h__ml_direct__fold_05 sharpe=-2.6517278658735814 trades=7 bars=360
+ok yuka_lgbm__BNBUSDT__4h__ml_direct__fold_06 sharpe=-1.3129098131857855 trades=1 bars=360
+ok yuka_lgbm__BNBUSDT__4h__ml_direct__fold_07 sharpe=4.13462227266369 trades=14 bars=360
+ok yuka_lgbm__BNBUSDT__4h__ml_direct__fold_08 sharpe=-2.610861854416396 trades=2 bars=360
+OK pooled w6-4h-lgbm-bnbusdt-pooled sharpe=-0.583176 verdict=reject lcb_sharpe=-1.5852925376144515 clusters=28 folds=9/9
+ok yuka_lgbm__SOLUSDT__4h__ml_direct__fold_00 sharpe=1.6824706632825042 trades=1 bars=360
+ok yuka_lgbm__SOLUSDT__4h__ml_direct__fold_02 sharpe=2.409851987339766 trades=19 bars=360
+ok yuka_lgbm__SOLUSDT__4h__ml_direct__fold_04 sharpe=0.2007518006391721 trades=1 bars=360
+ok yuka_lgbm__SOLUSDT__4h__ml_direct__fold_05 sharpe=-0.7931914005457821 trades=9 bars=360
+ok yuka_lgbm__SOLUSDT__4h__ml_direct__fold_06 sharpe=-1.1515746470239105 trades=1 bars=360
+ok yuka_lgbm__SOLUSDT__4h__ml_direct__fold_07 sharpe=-2.07952211397629 trades=11 bars=360
+ok yuka_lgbm__SOLUSDT__4h__ml_direct__fold_08 sharpe=-2.7047867600809075 trades=2 bars=360
+OK pooled w6-4h-lgbm-solusdt-pooled sharpe=-0.22726 verdict=reject lcb_sharpe=-1.9004833847177882 clusters=22 folds=7/9
+ok yuka_lgbm__XRPUSDT__4h__ml_direct__fold_00 sharpe=-0.48066485755036226 trades=1 bars=360
+ok yuka_lgbm__XRPUSDT__4h__ml_direct__fold_01 sharpe=-1.0284508295358288 trades=6 bars=360
+ok yuka_lgbm__XRPUSDT__4h__ml_direct__fold_02 sharpe=1.879486926897924 trades=11 bars=360
+ok yuka_lgbm__XRPUSDT__4h__ml_direct__fold_03 sharpe=1.4351087565118876 trades=16 bars=360
+ok yuka_lgbm__XRPUSDT__4h__ml_direct__fold_04 sharpe=-2.4905291142276775 trades=1 bars=360
+ok yuka_lgbm__XRPUSDT__4h__ml_direct__fold_05 sharpe=1.0883817813990033 trades=25 bars=360
+ok yuka_lgbm__XRPUSDT__4h__ml_direct__fold_06 sharpe=0.8599769916790492 trades=1 bars=360
+ok yuka_lgbm__XRPUSDT__4h__ml_direct__fold_07 sharpe=2.3753849244895693 trades=10 bars=360
+ok yuka_lgbm__XRPUSDT__4h__ml_direct__fold_08 sharpe=-1.9993140526244775 trades=2 bars=360
+OK pooled w6-4h-lgbm-xrpusdt-pooled sharpe=0.292365 verdict=reject lcb_sharpe=-0.9559144383530506 clusters=28 folds=9/9
+ok yuka_lgbm__DOGEUSDT__4h__ml_direct__fold_00 sharpe=1.5177105907588946 trades=1 bars=360
+ok yuka_lgbm__DOGEUSDT__4h__ml_direct__fold_01 sharpe=-0.33926039690583193 trades=8 bars=360
+ok yuka_lgbm__DOGEUSDT__4h__ml_direct__fold_02 sharpe=2.062047829310745 trades=23 bars=360
+ok yuka_lgbm__DOGEUSDT__4h__ml_direct__fold_03 sharpe=0.08775092870407149 trades=19 bars=360
+ok yuka_lgbm__DOGEUSDT__4h__ml_direct__fold_04 sharpe=-0.45519050627756286 trades=1 bars=360
+ok yuka_lgbm__DOGEUSDT__4h__ml_direct__fold_05 sharpe=-1.503684441011529 trades=5 bars=360
+ok yuka_lgbm__DOGEUSDT__4h__ml_direct__fold_06 sharpe=-1.8083996229245858 trades=1 bars=360
+ok yuka_lgbm__DOGEUSDT__4h__ml_direct__fold_07 sharpe=0.18158832548611392 trades=13 bars=360
+ok yuka_lgbm__DOGEUSDT__4h__ml_direct__fold_08 sharpe=-3.1869054710159994 trades=2 bars=360
+OK pooled w6-4h-lgbm-dogeusdt-pooled sharpe=-0.465959 verdict=reject lcb_sharpe=-1.5549999258791847 clusters=28 folds=9/9
+ok yuka_lgbm__ADAUSDT__4h__ml_direct__fold_00 sharpe=1.7165406987756138 trades=1 bars=360
+ok yuka_lgbm__ADAUSDT__4h__ml_direct__fold_01 sharpe=-0.7749200240307001 trades=2 bars=360
+ok yuka_lgbm__ADAUSDT__4h__ml_direct__fold_02 sharpe=-0.28275647750347405 trades=7 bars=360
+ok yuka_lgbm__ADAUSDT__4h__ml_direct__fold_04 sharpe=-3.3624106795291895 trades=1 bars=360
+ok yuka_lgbm__ADAUSDT__4h__ml_direct__fold_05 sharpe=-0.4307000295834957 trades=3 bars=360
+ok yuka_lgbm__ADAUSDT__4h__ml_direct__fold_06 sharpe=-0.8864962720654963 trades=1 bars=360
+ok yuka_lgbm__ADAUSDT__4h__ml_direct__fold_07 sharpe=-0.39971833974160453 trades=4 bars=360
+ok yuka_lgbm__ADAUSDT__4h__ml_direct__fold_08 sharpe=-3.664900498693023 trades=2 bars=360
+OK pooled w6-4h-lgbm-adausdt-pooled sharpe=-1.017128 verdict=reject lcb_sharpe=-2.2715321025462236 clusters=25 folds=8/9
+ok yuka_lgbm__LINKUSDT__4h__ml_direct__fold_00 sharpe=0.6607391664141604 trades=1 bars=360
+ok yuka_lgbm__LINKUSDT__4h__ml_direct__fold_01 sharpe=-0.828951376875136 trades=4 bars=360
+ok yuka_lgbm__LINKUSDT__4h__ml_direct__fold_02 sharpe=1.8645076176465576 trades=15 bars=360
+ok yuka_lgbm__LINKUSDT__4h__ml_direct__fold_04 sharpe=-2.7031195365241683 trades=1 bars=360
+ok yuka_lgbm__LINKUSDT__4h__ml_direct__fold_05 sharpe=-0.5703000663650346 trades=3 bars=360
+ok yuka_lgbm__LINKUSDT__4h__ml_direct__fold_06 sharpe=-1.16302471847541 trades=1 bars=360
+ok yuka_lgbm__LINKUSDT__4h__ml_direct__fold_07 sharpe=0.4364042130723428 trades=14 bars=360
+ok yuka_lgbm__LINKUSDT__4h__ml_direct__fold_08 sharpe=-2.2490802288945293 trades=2 bars=360
+OK pooled w6-4h-lgbm-linkusdt-pooled sharpe=-0.659387 verdict=reject lcb_sharpe=-1.6771337613995587 clusters=25 folds=8/9
+ok yuka_lgbm__AVAXUSDT__4h__ml_direct__fold_00 sharpe=2.2506973993427106 trades=1 bars=360
+ok yuka_lgbm__AVAXUSDT__4h__ml_direct__fold_01 sharpe=-3.3788193624664298 trades=11 bars=360
+ok yuka_lgbm__AVAXUSDT__4h__ml_direct__fold_02 sharpe=2.746369032566932 trades=17 bars=360
+ok yuka_lgbm__AVAXUSDT__4h__ml_direct__fold_04 sharpe=-2.1839004223841636 trades=1 bars=360
+ok yuka_lgbm__AVAXUSDT__4h__ml_direct__fold_05 sharpe=-0.9233531102256368 trades=5 bars=360
+ok yuka_lgbm__AVAXUSDT__4h__ml_direct__fold_06 sharpe=-2.199580827593333 trades=1 bars=360
+ok yuka_lgbm__AVAXUSDT__4h__ml_direct__fold_07 sharpe=0.9463063099680199 trades=8 bars=360
+ok yuka_lgbm__AVAXUSDT__4h__ml_direct__fold_08 sharpe=-3.417658233736159 trades=2 bars=360
+OK pooled w6-4h-lgbm-avaxusdt-pooled sharpe=-1.138396 verdict=reject lcb_sharpe=-2.3039493434073646 clusters=25 folds=8/9
+wrote /home/da/桌面/iflow/yukaCTA/reports/wave6/ml/4h/stage_table.csv (81 rows), 9 pooled verdicts

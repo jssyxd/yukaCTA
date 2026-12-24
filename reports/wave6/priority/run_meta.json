@@ -1,0 +1,57 @@
+{
+  "round_id": "wave6-priority",
+  "families": [
+    "market_regime_1h",
+    "smart_trend_4h",
+    "market_regime_4h",
+    "smart_trend_1h"
+  ],
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "BNBUSDT",
+    "SOLUSDT",
+    "XRPUSDT",
+    "DOGEUSDT",
+    "ADAUSDT",
+    "LINKUSDT",
+    "AVAXUSDT"
+  ],
+  "sizing_variants": [
+    "full",
+    "vol_target"
+  ],
+  "n_folds": {
+    "1h": 12,
+    "4h": 9
+  },
+  "n_trials_prior": 1796,
+  "n_trials_total": 4136,
+  "n_trials_total_global_corrected": 4343,
+  "holdout_start": "2025-12-20T00:00:00Z",
+  "holdout_excluded": true,
+  "n_slices": 756,
+  "n_ok": 756,
+  "n_reconciled": 756,
+  "n_errors": 0,
+  "n_pooled": 72,
+  "risk_overlay": {
+    "target_vol": 0.1,
+    "max_leverage": 1.0,
+    "vol_window": {
+      "1h": 720,
+      "4h": 180
+    },
+    "guard": {
+      "max_drawdown": 0.2,
+      "recover_at": 0.05,
+      "cooldown_bars": 0
+    }
+  },
+  "lcb": {
+    "method": "monthly-cluster bootstrap",
+    "iterations": 2000,
+    "seed": 20261224
+  },
+  "folds_source": "/home/da/桌面/iflow/yukaCTA/reports/wave5"
+}
