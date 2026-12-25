@@ -1,0 +1,51 @@
+{
+ "incumbent": {
+  "iteration": 0,
+  "label": "ported_yuka_baseline",
+  "metrics": {
+   "IC": null,
+   "1day.excess_return_with_cost.annualized_return": -0.019935360372815847,
+   "1day.excess_return_with_cost.max_drawdown": -0.0695990730839553,
+   "1day.excess_return_without_cost.annualized_return": 0.04341340687588602,
+   "1day.excess_return_without_cost.max_drawdown": -0.06232103436987335,
+   "1h.net.annualized_return": -0.019935360372815847,
+   "1h.net.sharpe": -0.1453990156794613,
+   "1h.net.max_drawdown": -0.0695990730839553,
+   "1h.gross.sharpe": 0.4056294253871464,
+   "1h.gross.annualized_return": 0.03756765318674682,
+   "1h.gross.max_drawdown": -0.15898777949814735,
+   "1h.turnover_per_bar": 0.011700858083179133,
+   "IC_rank": null,
+   "IC_ir": null
+  }
+ },
+ "trial_sharpes": [
+  -0.43939805561245426,
+  -0.9891473552121349
+ ],
+ "n_factor_expressions": 16,
+ "consumed_ctx": [
+  "eval_0000.json",
+  "eval_0001.json"
+ ],
+ "baseline": {
+  "iteration": 0,
+  "label": "ported_yuka_baseline",
+  "metrics": {
+   "IC": null,
+   "1day.excess_return_with_cost.annualized_return": -0.019935360372815847,
+   "1day.excess_return_with_cost.max_drawdown": -0.0695990730839553,
+   "1day.excess_return_without_cost.annualized_return": 0.04341340687588602,
+   "1day.excess_return_without_cost.max_drawdown": -0.06232103436987335,
+   "1h.net.annualized_return": -0.019935360372815847,
+   "1h.net.sharpe": -0.1453990156794613,
+   "1h.net.max_drawdown": -0.0695990730839553,
+   "1h.gross.sharpe": 0.4056294253871464,
+   "1h.gross.annualized_return": 0.03756765318674682,
+   "1h.gross.max_drawdown": -0.15898777949814735,
+   "1h.turnover_per_bar": 0.011700858083179133,
+   "IC_rank": null,
+   "IC_ir": null
+  }
+ }
+}

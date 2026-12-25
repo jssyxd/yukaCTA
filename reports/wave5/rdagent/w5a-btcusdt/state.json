@@ -1,0 +1,36 @@
+{
+ "incumbent": {
+  "iteration": 1,
+  "label": "neg_realized_volatility_16",
+  "metrics": {
+   "IC": -0.00796275761479025,
+   "1day.excess_return_with_cost.annualized_return": -0.05410639554457852,
+   "1day.excess_return_with_cost.max_drawdown": -0.08394114419662924,
+   "1h.net.annualized_return": -0.05410639554457852,
+   "1h.net.sharpe": -1.6534190747048039,
+   "1h.net.max_drawdown": -0.08394114419662924,
+   "1h.net.total_return": -0.06439296487982527,
+   "1h.net.vol": 0.03330696421668933,
+   "1h.net.sortino": -2.310009387293574,
+   "1h.net.hit_rate": 0.47073099699058346,
+   "1h.gross.sharpe": -0.3301712111501633,
+   "1h.gross.annualized_return": -0.014632509345134825,
+   "1h.gross.max_drawdown": -0.11636029603248554,
+   "1h.turnover_per_bar": 0.005851929552095013,
+   "1h.n_trades": 34838.0,
+   "IC_rank": -0.007768203156486796,
+   "IC_ir": -0.21317806905428682,
+   "IC_oos": -0.011603997138148168,
+   "IC_rank_oos": -0.022881935988835343,
+   "IC_full": -0.00861689049330544,
+   "IC_rank_full": -0.012142743712053136
+  }
+ },
+ "trial_sharpes": [
+  -1.0206404244682898
+ ],
+ "n_factor_expressions": 3,
+ "consumed_ctx": [
+  "eval_0000.json"
+ ]
+}
